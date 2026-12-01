@@ -1,6 +1,6 @@
 """Driver for the prior-art comparison table (writes results/prior_art/).
 
-    python3 -m decisive_sat.prior_art_run table --workers 14
+    python3 -m decisive_sat.prior_art_run table --workers N
     python3 -m decisive_sat.prior_art_run crosscheck
     python3 -m decisive_sat.prior_art_run summarize
 """
@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import math
+import os
 import random
 import sys
 import time
@@ -22,7 +23,7 @@ from decisive_sat import prior_art as pa
 from decisive_sat.measures import Budget, BudgetExceeded
 from decisive_sat.tseitin_game import cyclomatic_number, forest_game_value, game_value
 
-OUT = Path("results/prior_art")
+OUT = Path(__file__).resolve().parent.parent / "results" / "prior_art"
 COLUMNS = [
     "family", "graph_id", "class_status", "v", "m", "c", "max_deg", "girth",
     "g_forest", "g_edgeless", "edge_rank", "ed_F", "edge_rank_core", "ed_line_forests", "block_deletion_depth", "ed_F_vertex", "treedepth",
@@ -252,7 +253,7 @@ def main(argv=None) -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["table", "crosscheck", "merge"])
     parser.add_argument("parts", nargs="*")
-    parser.add_argument("--workers", type=int, default=14)
+    parser.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) - 2))
     parser.add_argument("--max-cubic", type=int, default=16)
     parser.add_argument("--min-cubic", type=int, default=4)
     parser.add_argument("--cubic-only", action="store_true")

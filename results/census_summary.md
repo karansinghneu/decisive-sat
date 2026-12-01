@@ -1,5 +1,5 @@
 # Census summary (auto-generated)
-Instances: 668; wall time nans.
+Instances: 668; wall time n/a (rebuilt from census.csv).
 
 `*_frac` = measure / number of used variables. kcert = weak UP-backdoor if SAT, strong if UNSAT.
 

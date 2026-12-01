@@ -9,9 +9,12 @@ An interactive, animated guide for first-time readers (no mathematics or compute
 assumed), written in ASD-STE100 style, is in [`explainer.html`](explainer.html) (a single self-contained
 file; open it in any browser).
 
+Note: the experiment commands below write into `results/` and overwrite the committed results.
+Run them on a separate clone (or use `--results <dir>` where offered) if you want to compare.
+
 ```bash
 python3 -m pytest -q tests                                   # correctness cross-checks (~1 min)
-python3 -m decisive_sat.experiments all --workers 14         # all suites, writes results/ (~1-2 h)
+python3 -m decisive_sat.experiments all --workers N          # all suites, writes results/ (~1-2 h)
 python3 -m decisive_sat.experiments matched --quick          # one suite, small populations
 python3 -m decisive_sat.experiments resummarize              # rebuild census summary from census.csv
 ```
@@ -21,9 +24,10 @@ Prior-art suite (graph parameters vs. the Tseitin games; results in
 
 ```bash
 python3 -m pytest -q tests/test_prior_art.py
-python3 -m decisive_sat.prior_art_run table --workers 14     # writes results/prior_art/computations.csv (~26 CPU-hours)
+python3 -m decisive_sat.prior_art_run table --workers N      # writes results/prior_art/computations.csv (~26 CPU-hours)
+python3 -m decisive_sat.prior_art_run table --cubic-only --max-cubic 12 --out small.csv  # quick check (~4 min)
 python3 -m decisive_sat.prior_art_run crosscheck             # writes results/prior_art/crosscheck_cnf.csv
-python3 -m decisive_sat.prior_art_summary                    # prints the hypothesis checks (summary_raw.txt)
+python3 -m decisive_sat.prior_art_summary                    # prints the hypothesis checks; redirect > results/prior_art/summary_raw.txt to regenerate
 ```
 
 | module | contents |

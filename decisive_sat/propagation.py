@@ -10,7 +10,8 @@ A propagator maps a partial assignment ``(t, f)`` to ``(status, t', f')`` where
 All propagators here are *sound* and *monotone*: once a partial assignment is
 decided, every consistent or inconsistent extension of it is decided too.  The
 search procedures in :mod:`decisive_sat.measures` rely on monotonicity for
-pruning; ``tests/test_propagation.py`` checks it empirically.
+pruning; ``tests/test_core.py::test_propagators_are_sound_and_monotone`` checks it
+empirically.
 
 Which propagator is used is the whole ballgame: with an omniscient
 propagator every formula needs zero decisions, and with no propagation at all

@@ -10,7 +10,7 @@ import math
 from collections import Counter, defaultdict
 from pathlib import Path
 
-OUT = Path("results/prior_art")
+OUT = Path(__file__).resolve().parent.parent / "results" / "prior_art"
 
 
 def load(path: Path = OUT / "computations.csv") -> list[dict]:

@@ -408,7 +408,7 @@ def write_census_summary(rows: list[dict[str, Any]], seconds: float) -> None:
     write_json(RESULTS / "census_summary.json", summary)
     lines = [
         "# Census summary (auto-generated)",
-        f"Instances: {len(rows)}; wall time {seconds:.0f}s.",
+        f"Instances: {len(rows)}; wall time " + (f"{seconds:.0f}s." if seconds == seconds else "n/a (rebuilt from census.csv)."),
         "",
         "`*_frac` = measure / number of used variables. kcert = weak UP-backdoor if SAT, strong if UNSAT.",
         "",

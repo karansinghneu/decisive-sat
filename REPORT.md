@@ -14,6 +14,12 @@ pointers in §1, §4.6 and §5.5, and new references in §10.*
 *Updated 2026-11-30: full proof of Theorem 4.4 added (§4.4, replacing the sketch); the implicit
 hypothesis "no self-loops" is now stated.*
 
+*Corrections 2026-11-30, after an external review:* the Tseitin twins share only *sign-blind* 1-WL
+colours (§1, §4.6, §4.7, §5.7, §7); test count 27, not 17 (§5.2); the backdoor-tree leaf bound
+needs *minimum* backdoors (§3); the binary-search bound needs unsatisfiability (§2.2); the degree-0
+convention in Theorem 4.4; renaming does not change the statistics of balanced formulas (§4.8); the
+NP-hardness corollary is conditional on Lam–Yue and holds for graph input only (§8.1).
+
 ---
 
 ## Contents
@@ -79,8 +85,10 @@ formulas, and it does not give a route to P vs NP.
    constructions:
    * **SAT/UNSAT Tseitin twins** share the entire unsigned variable–clause graph. So every degree,
      connectivity, clustering, spectral and treewidth statistic is identical. They also share every
-     per-variable polarity count and their 1-dimensional Weisfeiler–Leman colours (the invariant that
-     bounds standard graph neural networks). They differ only in which clauses carry which sign
+     per-variable polarity count and their 1-dimensional Weisfeiler–Leman colours on the
+     NeuroSAT-style literal–clause graph (the invariant that bounds standard graph neural networks).
+     In that graph a literal's sign is not a colour, so it cannot tell `x` from `¬x`. Sign-aware
+     colour refinement separates the twins in one round *(correction 2026-11-30)*. They differ only in which clauses carry which sign
      pattern. Yet one is satisfiable and the other is not, and their adaptive K differs:
      k+1 versus Θ(log k) on ladders.
    * **Sign-swap classes.** Formulas that share the unsigned incidence graph, per-variable polarity
@@ -186,7 +194,7 @@ class Q":
 * Q = single variables, P = none: the tree is a tree-like **resolution** refutation (Lovász–Naor–Newman–Wigderson 1995).
 * Q = parities (XORs of variables): **parity decision trees**, i.e. tree-like Res(⊕) (Itsykson–Sokolov).
 * Q = integer linear inequalities: **Stabbing Planes** (Beame et al. 2018).
-* Q = arbitrary predicates: trivial, because `⌈log₂ m⌉` binary-search queries locate a falsified clause.
+* Q = arbitrary predicates: trivial. For unsatisfiable F, `⌈log₂ m⌉` binary-search queries locate a falsified clause (for the decision problem on arbitrary F, `⌈log₂(m+1)⌉`, since "no clause falsified" is also an outcome; corrected 2026-11-30).
 * Adding reuse of intermediate conclusions (DAG proofs, clause learning) turns the tree measures into
   general resolution and CDCL.
 
@@ -240,7 +248,7 @@ propagators, and for arbitrary P it would be at least as strong as major open pr
 | **Strong backdoor** (WGS 2003, Def. 2.4) | min B such that ∀τ the sub-solver decides | **= `sb_P`: the closest formal match to K** | Static set (not adaptive), relative to a sub-solver with four axioms (trichotomy, polynomial time, trivial solvability, self-reducibility). |
 | **Backdoors to tractable classes / deletion backdoors** (Nishimura–Ragde–Szeider 2004; survey Gaspers–Szeider) | sets whose assignment puts F in Horn/2-CNF/... | K with "simplifies to a tractable class" in place of "outcome visible" | The target is membership in a syntactic class; detection is FPT for strong Horn/2-CNF backdoors, W[2]-hard for weak. |
 | **Detection complexity** (Szeider 2005) | cost of finding a size-k backdoor | "is the decisive set findable?" | W[P]-complete for UP, pure literal, and UP+PL, weak and strong, even for 3-CNF (restated as Theorems 1 and 3 in Gaspers–Szeider). |
-| **Backdoor trees** (Samer–Szeider 2008) | min leaves of a decision tree on backdoor variables | = `L_P` (adaptive) | Counts leaves rather than depth. A strong backdoor of size k gives between k+1 and 2^k leaves. |
+| **Backdoor trees** (Samer–Szeider 2008) | min leaves of a decision tree on backdoor variables | = `L_P` (adaptive) | Counts leaves rather than depth. For a monotone sub-solver such as UP, the *minimum* strong backdoor size `sb` and the *minimum* leaf count `L` satisfy `sb + 1 ≤ L ≤ 2^sb` (corrected 2026-11-30: the bound fails for a non-minimum backdoor). |
 | **Backdoor depth / recursive backdoors** (Mählmann–Siebertz–Vigny 2021; Dreier–Ordyniak–Szeider 2024) | adaptive depth with splitting into connected components | ≈ `dt_P` with component splitting | Their Def. 3.1: `srbd = 1 + min_x max_ε srbd(F[x=ε])` if connected, else max over components. Strong detection is FPT (2^{2^{O(k)}}·\|F\|); weak detection is W[2]-hard. Our `dt` does not split components. |
 | **Learning-sensitive backdoors** (Dilkina–Gomes–Sabharwal 2009) | backdoors when clauses learned in earlier branches may be reused | K for CDCL rather than DPLL | Can be **exponentially smaller** than strong backdoors w.r.t. UP (their Thm 1). Order of exploration matters (Cor. 1). |
 | **Restricted branching** (Järvisalo–Junttila 2009) | CDCL branching only on circuit inputs | "decide only the independent variables" | Can require **exponentially longer** runs than unrestricted branching, so small static information ≠ efficient decisions. |
@@ -311,7 +319,9 @@ for **every** static or adaptive UP-based strategy:
 * Tseitin formulas on bounded-degree expanders (Urquhart 1987; Ben-Sasson–Wigderson 2001; exact
   game characterization by Galesi–Talebanfard–Torán 2020);
 * random 3-CNF with Δn clauses, for any constant Δ above threshold, with high probability
-  (Chvátal–Szemerédi 1988; Ben-Sasson–Wigderson 2001);
+  (Chvátal–Szemerédi 1988; Ben-Sasson–Wigderson 2001). Linearity for each *fixed* Δ is the standard
+  statement of these results; the dependence of the constant on Δ was not checked in the primary text
+  (see the caution below);
 * pigeonhole PHP(n+1→n) via size (Haken 1985). A UP-tree of depth d yields a tree-like refutation of
   size ≤ 2^d · poly, so `dt_UP ≥ Ω(n)`, i.e. Ω(√N) in terms of the N = n(n+1) variables. Exact small
   values: PHP(5→4) has `sb_UP = 9` and `dt_UP = 6` over 20 variables.
@@ -327,8 +337,10 @@ instruction not to infer theorems from experiments matters.
 
 Let `G` be a connected graph **without self-loops** (parallel edges allowed) with `m` edges and `v`
 vertices, and let `T(G, χ)` be the direct CNF encoding of "at every vertex, the XOR of incident edge variables equals χ(vertex)": one
-variable per edge, and for each vertex the 2^{d−1} clauses that forbid the wrong-parity assignments
-of its d incident edges. Let `c = m − v + 1` be the cyclomatic number. Then:
+variable per edge, and for each vertex of degree d ≥ 1 the 2^{d−1} clauses that forbid the
+wrong-parity assignments of its d incident edges. A vertex of degree 0 contributes the empty clause
+if its charge is 1 and nothing otherwise; this matters only for G = K₁, the one connected graph with
+such a vertex (convention made explicit 2026-11-30, as in `generators.tseitin`). Let `c = m − v + 1` be the cyclomatic number. Then:
 
 1. `sb_UP(T(G, χ)) = c` for **every** charge χ, satisfiable or not, and regardless of expansion.
 2. For even total charge (SAT): `wb_UP = dt_UP = c` and the minimum independent support is `c`.
@@ -582,7 +594,11 @@ What exactly is matched matters, so each construction states its invariants.
 * **Tseitin twins** (same graph, odd vs even charge).
   * *Identical:* the unsigned variable–clause graph, hence every unsigned structural invariant, local
     or global (degrees, clustering, spectral gap, treewidth, expansion); per-variable polarity counts
-    (4+/4− per variable on cubic graphs); 1-WL colours.
+    (4+/4− per variable on cubic graphs); 1-WL colours of the sign-blind literal–clause graph
+    (`features.literal_clause_graph`: positive and negative literals both have colour `lit`).
+    *Correction 2026-11-30:* with sign-aware initial colours, one round separates them. At the
+    flipped vertex, the clauses forbid patterns with an even number of negations for χ = 1 and an
+    odd number for χ = 0.
   * *Different:* only the multiset of per-clause sign patterns. That multiset reveals the charge
     parity for cubic graphs, a reminder that "superficial statistics" must be specified precisely.
   * *Outcome:* one twin is SAT, one is UNSAT. Static K is equal (= c). Adaptive UP-K differs:
@@ -618,7 +634,8 @@ What exactly is matched matters, so each construction states its invariants.
 * **Formal (indistinguishability).** If `F₁` and `F₂` agree on an invariant `I`, any predictor
   `g(I(F))` errs by at least `|K(F₁) − K(F₂)|/2` on one of them.
   * The twins and sign-swap classes of §4.6 give such pairs for *every* invariant of the unsigned
-    formula structure together with polarity counts. The twins also match on 1-WL colours.
+    formula structure together with polarity counts. The twins also match on sign-blind 1-WL colours
+    (not on sign-aware ones; correction 2026-11-30).
   * Peltonen–Wattenhofer (2026) give SAT/UNSAT pairs indistinguishable even by n-WL.
   * Predictors that use global parameters of the *signed* formula are not ruled out by these pairs.
     They are constrained by the complexity arguments below instead.
@@ -626,8 +643,9 @@ What exactly is matched matters, so each construction states its invariants.
   UP-backdoor of size k is W[P]-complete (Szeider 2005). No polynomial-time exact predictor exists
   unless P = NP.
 * **Encoding attacks** (each machine-checked in the census):
-  * **renaming** (permuting variables and flipping polarities) changes every polarity statistic but
-    leaves every K unchanged;
+  * **renaming** (permuting variables and flipping polarities) can change polarity statistics, but it
+    leaves every K unchanged. It has no effect on the statistics of balanced formulas such as cubic
+    Tseitin (4+/4− per variable), so it is only an attack on unbalanced ones (corrected 2026-11-30);
   * **equivalence padding** multiplies n but leaves K fixed, so K/n → 0 artificially;
   * **irrelevant variables** do the same;
   * an **escape hatch** (add a fresh `y` to every clause) gives `wb = D(f) = 1` but `sb` equal to
@@ -693,7 +711,9 @@ This is pure Python with `numpy` and `networkx`. Main pieces:
 
 ### 5.2 Correctness validation
 
-`python3 -m pytest -q tests` runs 17 tests in under a minute. They check:
+`python3 -m pytest -q tests` runs 27 tests in under a minute (count corrected 2026-11-30; the
+list below covers `test_core.py`; `test_tseitin_game.py` and `test_prior_art.py` check the game
+solvers, Theorem 4.4 and Lemma A, and the prior-art computations). They check:
 
 * fast UP equals naive UP;
 * every propagator is **sound** and **monotone**, and derived literals are implied;
@@ -944,8 +964,9 @@ statistics signature never changes is checked at every step.
 Within a single statistics class, the strong UP-backdoor spans a factor of 3 (2 → 6 at n = 10), and
 satisfiability itself is not fixed. Because the moves preserve the unsigned incidence graph, these
 pairs defeat every predictor built from unsigned structure (local or global) plus polarity and
-negation counts. The 1-WL hash of the signed literal–clause graph does change, so they do not defeat
-WL-based predictors. The Tseitin twins of §4.6 defeat both kinds.
+negation counts. The 1-WL hash of the literal–clause graph does change, so they do not defeat
+WL-based predictors. The Tseitin twins of §4.6 defeat both kinds, but only sign-blind WL
+(NeuroSAT-style); sign-aware WL separates the twins (correction 2026-11-30).
 
 ### 5.8 How large can K be for small UNSAT 3-CNF? (`results/maxk_summary.md`)
 
@@ -1343,7 +1364,7 @@ a verifier *is* choosing a proof system.
     theorems (Laitinen–Junttila–Niemelä 2012; Gwynne–Kullmann 2014). The exact equalities, part 3 for
     UP (`dt_UP = g_forest`), the bounds in part 5 and C1 were still not found.
   * *(Added 2026-11-29.)* The identification `g_edgeless = χ'_r(G) = td(L(G))`, hence **Tseitin
-    resolution depth = edge-ranking number**, and the NP-hardness corollary. It is a one-line
+    resolution depth = edge-ranking number**, and the (conditional) NP-hardness corollary. It is a one-line
     consequence of Galesi–Talebanfard–Torán Thm 10 that they do not state (§8.1).
   * The observation that for Tseitin, satisfiable twins are *harder* than unsatisfiable ones in UP
     decision depth.
@@ -1360,8 +1381,8 @@ a verifier *is* choosing a proof system.
   * Every UP-based K is Θ(n) on expanders.
   * The ladder counterpart has identical local count statistics, identical 1-WL colours and identical
     static K, but adaptive K Θ(log n).
-  * The satisfiable twin shares the entire unsigned structure, the polarity counts and the 1-WL
-    colours, but has a different outcome.
+  * The satisfiable twin shares the entire unsigned structure, the polarity counts and the
+    sign-blind 1-WL colours, but has a different outcome.
   * Gaussian elimination solves all of them with K = 0.
 
   So K is not small, not predictive of hardness, not predictable from local statistics, and not
@@ -1416,10 +1437,14 @@ Galesi–Talebanfard–Torán (GTT) is incomplete.
   1119 exact checks agree (§5.10). With GTT Thm 10, this gives **Tseitin resolution depth = χ'_r(G)**.
   GTT state the width and space analogues (tw(L(G)) + 1 and pw(L(G)) + 1; their Cor. 16 and Cor. 20)
   but never mention treedepth or ranking (full-text grep). No other source stating it was found.
-* **Our corollary:** deciding "Tseitin resolution depth ≤ k" is NP-hard. This combines GTT Thm 10
-  with Lam–Yue (1998), *Edge ranking of graphs is hard*. Only the title and citations of Lam–Yue were
-  seen; **its full text was not accessed**, so the exact hypotheses of their hardness result are
-  unverified. Edge ranking is polynomial on trees (de la Torre–Greenlaw–Schäffer 1995; linear time:
+* **Our corollary (conditional, restated 2026-11-30):** given a graph G, deciding "the resolution
+  depth of T(G, χ) is ≤ k" is NP-hard. This combines GTT Thm 10 with Lam–Yue (1998), *Edge ranking of
+  graphs is hard*. Two caveats:
+  * Only the title and citations of Lam–Yue were seen; **its full text was not accessed**, so the
+    exact hypotheses of their hardness result are unverified. The corollary stands or falls with it.
+  * The input here is the *graph*. If the input is the *CNF*, the formula has Σ 2^{d(x)−1} clauses,
+    so the reduction is polynomial only when the maximum degree is O(log |V|). Hardness for CNF input
+    therefore needs edge ranking to be NP-hard on such graphs, which we have not checked. Edge ranking is polynomial on trees (de la Torre–Greenlaw–Schäffer 1995; linear time:
   Lam–Yue 2001).
 * **`g_forest`: no known parameter found under any name.** The nearest matches are:
   * elimination distance (Bulian–Dawar) of L(G) to line graphs of forests, which agrees up to +1

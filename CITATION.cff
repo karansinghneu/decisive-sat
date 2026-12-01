@@ -5,7 +5,9 @@ authors:
   - family-names: Singh
     given-names: Karan
 repository-code: "https://github.com/karansinghneu/decisive-sat"
-license: MIT
+license:
+  - MIT
+  - CC-BY-4.0
 date-released: 2026-11-29
 keywords:
   - SAT

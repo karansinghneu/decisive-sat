@@ -1,0 +1,30 @@
+Copyright (c) 2026 Karan Singh
+
+The written works and data in this repository — `REPORT.md`, `explainer.html`,
+the Markdown summaries and the data files (`*.csv`, `*.json`) in `results/` —
+are licensed under the Creative Commons Attribution 4.0 International License
+(CC BY 4.0).
+
+You are free to:
+  * Share — copy and redistribute the material in any medium or format;
+  * Adapt — remix, transform, and build upon the material for any purpose,
+    even commercially;
+
+under the following term:
+  * Attribution — you must give appropriate credit, provide a link to the
+    license, and indicate if changes were made. You may do so in any
+    reasonable manner, but not in any way that suggests the licensor endorses
+    you or your use.
+
+No additional restrictions — you may not apply legal terms or technological
+measures that legally restrict others from doing anything the license permits.
+
+This is a human-readable summary. The full legal code is at:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Suggested attribution:
+  Karan Singh, "Decisive Information in SAT: A Falsification-First
+  Investigation of K(F)", 2026, https://github.com/karansinghneu/decisive-sat
+  (CC BY 4.0).
+
+The source code is licensed separately under the MIT License; see `LICENSE`.

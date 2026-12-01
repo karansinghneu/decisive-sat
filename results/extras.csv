@@ -1,0 +1,11 @@
+family,size,n,sb_up,sb_up_seconds,depth_up,depth_up_seconds,wb_up,wb_up_seconds
+php,4,20,9,234.5,6,2.0,,
+circuit-and-chain-false,4,7,3,0.0,2,0.0,1,0.0
+circuit-and-chain-false,6,11,5,0.0,3,0.0,1,0.0
+circuit-and-chain-false,8,15,7,0.0,3,0.0,1,0.0
+circuit-and-chain-false,10,19,9,0.0,4,0.0,1,0.0
+circuit-and-chain-false,12,23,11,0.0,4,0.1,1,0.0
+circuit-and-chain-false,16,31,15,0.9,4,0.4,1,0.0
+circuit-and-chain-false,20,39,,,5,5.4,1,0.0
+circuit-and-chain-false,24,47,,,5,24.7,1,0.0
+circuit-and-chain-false,32,63,,,5,124.1,1,0.0

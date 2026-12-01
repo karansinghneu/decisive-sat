@@ -1,0 +1,15 @@
+pair,member,n,m,sat,sb_up,depth_up,signature,wl_hash,graph_cyclomatic,graph_adaptive_exact
+miter-4,shifted,11,29,False,4,4,925815e0759a,748ace7e2c0b,4,4
+miter-4,random,11,29,False,4,4,925815e0759a,748ace7e2c0b,4,4
+miter-5,shifted,14,37,False,5,5,83f1e0f22719,e1ced1834573,5,5
+miter-5,random,14,37,False,5,5,83f1e0f22719,47405baaa701,5,5
+miter-6,shifted,17,45,False,6,5,d26bc4459549,3f0e78cd291f,6,5
+miter-6,random,17,45,False,6,6,d26bc4459549,3f0e78cd291f,6,6
+miter-7,shifted,20,53,False,7,6,8146c809f860,0906be5be7b6,7,6
+miter-7,random,20,53,False,7,6,8146c809f860,d457b2bd30f3,7,6
+miter-8,shifted,23,,,,,94bc93cd3a71,a1d3b05c8687,8,6
+miter-8,random,23,,,,,94bc93cd3a71,e2bde81167d1,8,7
+miter-10,shifted,29,,,,,66ec88eb9f2a,2ebbe2ae384b,10,7
+miter-10,random,29,,,,,66ec88eb9f2a,ca0215844d9a,10,8
+miter-12,shifted,35,,,,,4078e84cb68c,cff45aa0f386,12,7
+miter-12,random,35,,,,,4078e84cb68c,236ae06b9556,12,9

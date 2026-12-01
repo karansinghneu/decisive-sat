@@ -1,0 +1,186 @@
+rows: 5755
+families: {'cubic': 4681, 'atlas': 996, 'random_cubic': 40, 'circular_ladder': 14, 'mobius_ladder': 8, 'grid': 11, 'named': 5}
+missing g_forest: 2 ['G1252', 'grid5x5']
+missing g_edgeless: 4636 ['cubic14_0', 'cubic14_1', 'cubic14_2', 'cubic14_3', 'cubic14_4', 'cubic14_5', 'cubic14_6', 'cubic14_7', 'cubic14_8', 'cubic14_9', 'cubic14_10', 'cubic14_11']
+missing edge_rank: 4081 ['cubic16_0', 'cubic16_1', 'cubic16_2', 'cubic16_3', 'cubic16_4', 'cubic16_5', 'cubic16_6', 'cubic16_7', 'cubic16_8', 'cubic16_9', 'cubic16_10', 'cubic16_11']
+missing ed_F: 2 ['G1252', 'grid5x5']
+missing edge_rank_core: 4080 ['cubic16_0', 'cubic16_1', 'cubic16_2', 'cubic16_3', 'cubic16_4', 'cubic16_5', 'cubic16_6', 'cubic16_7', 'cubic16_8', 'cubic16_9', 'cubic16_10', 'cubic16_11']
+missing ed_line_forests: 4074 ['cubic16_0', 'cubic16_1', 'cubic16_2', 'cubic16_3', 'cubic16_4', 'cubic16_5', 'cubic16_6', 'cubic16_7', 'cubic16_8', 'cubic16_9', 'cubic16_10', 'cubic16_11']
+missing block_deletion_depth: 4088 ['cubic16_0', 'cubic16_1', 'cubic16_2', 'cubic16_3', 'cubic16_4', 'cubic16_5', 'cubic16_6', 'cubic16_7', 'cubic16_8', 'cubic16_9', 'cubic16_10', 'cubic16_11']
+missing ed_F_vertex: 6 ['ladder13', 'ladder14', 'ladder15', 'ladder16', 'grid4x6', 'grid5x5']
+missing treedepth: 5 ['ladder13', 'ladder14', 'ladder15', 'ladder16', 'grid5x5']
+missing tw: 1 ['ladder16']
+missing pw: 0 []
+missing bisection_width: 8 ['G1', 'ladder12', 'ladder13', 'ladder14', 'ladder15', 'ladder16', 'grid4x6', 'grid5x5']
+missing edge_expansion: 8 ['G1', 'ladder12', 'ladder13', 'ladder14', 'ladder15', 'ladder16', 'grid4x6', 'grid5x5']
+
+## g_edgeless == edge_rank: checked 1119, missing 4636, counterexamples 0
+
+## g_forest == ed_F: checked 5753, missing 2, counterexamples 0
+
+## g_forest == ed_line_forests: checked 1681, missing 4074, counterexamples 36
+  G7 (v=3, m=3, g6 `Bw`): g_forest=1 ed_line_forests=0
+  G130 (v=6, m=7, g6 `E{CW`): g_forest=2 ed_line_forests=1
+  G150 (v=6, m=8, g6 `EJyG`): g_forest=3 ed_line_forests=2
+  G152 (v=6, m=8, g6 `EhNG`): g_forest=3 ed_line_forests=2
+  cubic6_0 (v=6, m=9, g6 `Erow`): g_forest=4 ed_line_forests=3
+  G165 (v=6, m=9, g6 `E~aG`): g_forest=4 ed_line_forests=3
+  G167 (v=6, m=9, g6 `E^eG`): g_forest=4 ed_line_forests=3
+  G172 (v=6, m=9, g6 `Elf_`): g_forest=4 ed_line_forests=3
+
+## g_forest == ed_line_forests + 1: checked 1681, missing 4074, counterexamples 1645
+  G1 (v=1, m=0, g6 `@`): g_forest=0 ed_line_forests=0
+  G3 (v=2, m=1, g6 `A_`): g_forest=0 ed_line_forests=0
+  G6 (v=3, m=2, g6 `Bo`): g_forest=0 ed_line_forests=0
+  G13 (v=4, m=3, g6 `CF`): g_forest=0 ed_line_forests=0
+  G14 (v=4, m=3, g6 `Ck`): g_forest=0 ed_line_forests=0
+  G15 (v=4, m=4, g6 `CN`): g_forest=1 ed_line_forests=1
+  G16 (v=4, m=4, g6 `Cl`): g_forest=1 ed_line_forests=1
+  G29 (v=5, m=4, g6 `D?{`): g_forest=0 ed_line_forests=0
+
+## g_forest == block_deletion_depth: checked 1667, missing 4088, counterexamples 1439
+  G42 (v=5, m=6, g6 `D`{`): g_forest=2 block_deletion_depth=1
+  G47 (v=5, m=7, g6 `Djs`): g_forest=3 block_deletion_depth=2
+  G117 (v=6, m=7, g6 `EtaG`): g_forest=2 block_deletion_depth=1
+  G119 (v=6, m=7, g6 `EtoO`): g_forest=2 block_deletion_depth=1
+  G126 (v=6, m=7, g6 `ERUO`): g_forest=2 block_deletion_depth=1
+  G130 (v=6, m=7, g6 `E{CW`): g_forest=2 block_deletion_depth=1
+  G49 (v=5, m=8, g6 `Df{`): g_forest=4 block_deletion_depth=3
+  G50 (v=5, m=8, g6 `Dl{`): g_forest=4 block_deletion_depth=3
+
+## g_forest == edge_rank_core: checked 1675, missing 4080, counterexamples 1650
+  G7 (v=3, m=3, g6 `Bw`): g_forest=1 edge_rank_core=3
+  G15 (v=4, m=4, g6 `CN`): g_forest=1 edge_rank_core=3
+  G16 (v=4, m=4, g6 `Cl`): g_forest=1 edge_rank_core=3
+  G17 (v=4, m=5, g6 `C|`): g_forest=2 edge_rank_core=4
+  G34 (v=5, m=5, g6 `D@{`): g_forest=1 edge_rank_core=3
+  G35 (v=5, m=5, g6 `Dx_`): g_forest=1 edge_rank_core=3
+  G36 (v=5, m=5, g6 `DJc`): g_forest=1 edge_rank_core=3
+  G37 (v=5, m=5, g6 `DbW`): g_forest=1 edge_rank_core=3
+
+## g_forest as a function of edge_rank_core (cyclic graphs):
+  er_core=3: {1: 45}
+  er_core=4: {1: 9, 2: 33}
+  er_core=5: {2: 60, 3: 31}
+  er_core=6: {3: 103, 4: 45}
+  er_core=7: {3: 1, 4: 117, 5: 96}
+  er_core=8: {4: 1, 5: 107, 6: 197}
+  er_core=9: {5: 1, 6: 202, 7: 264}
+  er_core=10: {7: 172, 8: 64}
+  er_core=11: {8: 20, 9: 41}
+  er_core=12: {9: 1, 10: 22}
+  er_core=13: {11: 10}
+  er_core=14: {12: 5}
+  er_core=15: {13: 2}
+  er_core=16: {14: 1}
+
+## g_forest - ed_line_forests distribution: Counter({0: 1645, 1: 36})
+   examples with difference: ['G7 (v=3, m=3, g6 `Bw`)', 'G130 (v=6, m=7, g6 `E{CW`)', 'G150 (v=6, m=8, g6 `EJyG`)', 'G152 (v=6, m=8, g6 `EhNG`)', 'cubic6_0 (v=6, m=9, g6 `Erow`)']
+
+## block_deletion_depth <= g_forest <= ed_line_forests+1 <= edge_rank_core+1: checked 1667, violations 0
+
+## g_forest <= edge_rank_core: checked 1675, violations 0
+
+## 1+ceil(log2 c) <= g_forest <= c (c>=1): checked 5753, violations 0
+
+## g_forest >= tw: checked 5752, violations 78
+   G3 (v=2, m=1, g6 `A_`) {'g_forest': '0', 'tw': '1'}
+   G6 (v=3, m=2, g6 `Bo`) {'g_forest': '0', 'tw': '1'}
+   G7 (v=3, m=3, g6 `Bw`) {'g_forest': '1', 'tw': '2'}
+   G13 (v=4, m=3, g6 `CF`) {'g_forest': '0', 'tw': '1'}
+   G14 (v=4, m=3, g6 `Ck`) {'g_forest': '0', 'tw': '1'}
+
+## g_forest >= tw when c >= 2: checked 5752, violations 0
+
+## g_forest >= pw when c >= 2: checked 5753, violations 0
+
+## g_forest >= bisection_width: checked 5746, violations 130
+   G3 (v=2, m=1, g6 `A_`) {'g_forest': '0', 'bisection_width': '1'}
+   G6 (v=3, m=2, g6 `Bo`) {'g_forest': '0', 'bisection_width': '1'}
+   G7 (v=3, m=3, g6 `Bw`) {'g_forest': '1', 'bisection_width': '2'}
+   G13 (v=4, m=3, g6 `CF`) {'g_forest': '0', 'bisection_width': '2'}
+   G14 (v=4, m=3, g6 `Ck`) {'g_forest': '0', 'bisection_width': '1'}
+
+## g_forest >= treedepth - 1: checked 5749, violations 145
+   G3 (v=2, m=1, g6 `A_`) {'g_forest': '0', 'treedepth': '2'}
+   G6 (v=3, m=2, g6 `Bo`) {'g_forest': '0', 'treedepth': '2'}
+   G7 (v=3, m=3, g6 `Bw`) {'g_forest': '1', 'treedepth': '3'}
+   G13 (v=4, m=3, g6 `CF`) {'g_forest': '0', 'treedepth': '2'}
+   G14 (v=4, m=3, g6 `Ck`) {'g_forest': '0', 'treedepth': '3'}
+
+## g_forest <= treedepth * ceil(log2 v) (v>=2): checked 5749, violations 0
+
+## g_forest - bisection_width by family: {'atlas': {-3: 2, -2: 10, -1: 113, 0: 243, 1: 324, 2: 228, 3: 74}, 'circular_ladder': {1: 3, 2: 2, 3: 3, 4: 1}, 'cubic': {-1: 2, 1: 52, 2: 1623, 3: 2735, 4: 269}, 'grid': {-1: 1, 0: 1, 1: 1, 2: 1, 3: 3, 4: 2}, 'mobius_ladder': {-1: 1, 1: 2, 2: 2, 3: 2, 4: 1}, 'named': {-1: 1, 1: 3, 3: 1}, 'random_cubic': {2: 9, 3: 26, 4: 5}}
+
+## g_forest >= tw - 1: checked 5752, violations 0
+
+## g_forest <= pw + ... (g_forest <= 2*pw): checked 5753, violations 383
+   G790 (v=7, m=11, g6 `F?B~w`) {'g_forest': '5', 'pw': '2'}
+   G791 (v=7, m=11, g6 `FzTb?`) {'g_forest': '5', 'pw': '2'}
+   G792 (v=7, m=11, g6 `FjtQO`) {'g_forest': '5', 'pw': '2'}
+   G794 (v=7, m=11, g6 `FxMhO`) {'g_forest': '5', 'pw': '2'}
+   G795 (v=7, m=11, g6 `F|eK_`) {'g_forest': '5', 'pw': '2'}
+
+## g_forest >= ed_F_vertex: checked 5748, violations 0
+
+## g_forest >= expansion*v/2 - 1: checked 5746, violations 73
+   G6 (v=3, m=2, g6 `Bo`) {'g_forest': '0', 'edge_expansion': '1.0', 'v': '3'}
+   G7 (v=3, m=3, g6 `Bw`) {'g_forest': '1', 'edge_expansion': '2.0', 'v': '3'}
+   G13 (v=4, m=3, g6 `CF`) {'g_forest': '0', 'edge_expansion': '1.0', 'v': '4'}
+   G29 (v=5, m=4, g6 `D?{`) {'g_forest': '0', 'edge_expansion': '1.0', 'v': '5'}
+   G30 (v=5, m=4, g6 `DBc`) {'g_forest': '0', 'edge_expansion': '0.5', 'v': '5'}
+
+## tw ratios (graphs with c >= 2)
+  cubic: n=4681 g/tw in [1.000 (cubic4_0), 2.667 (cubic16_284)]; g/(tw log2 v) in [0.368 (cubic14_278), 0.667 (cubic16_284)]
+  ALL: n=5673 g/tw in [1.000 (cubic4_0), 3.000 (G1184)]; g/(tw log2 v) in [0.347 (dodecahedron), 1.069 (G1245)]
+  atlas: n=916 g/tw in [1.000 (G17), 3.000 (G1184)]; g/(tw log2 v) in [0.356 (G473), 1.069 (G1245)]
+  random_cubic: n=40 g/tw in [1.500 (rc14_0), 2.333 (rc16_7)]; g/(tw log2 v) in [0.384 (rc18_1), 0.583 (rc16_7)]
+  circular_ladder: n=13 g/tw in [1.333 (ladder3), 2.250 (ladder13)]; g/(tw log2 v) in [0.418 (ladder6), 0.556 (ladder4)]
+  mobius_ladder: n=8 g/tw in [1.250 (mobius4), 2.000 (mobius9)]; g/(tw log2 v) in [0.417 (mobius4), 0.516 (mobius3)]
+  grid: n=10 g/tw in [1.000 (grid2x3), 2.500 (grid2x8)]; g/(tw log2 v) in [0.387 (grid2x3), 0.625 (grid2x8)]
+  named: n=5 g/tw in [1.333 (K3_3), 1.667 (cube_Q3)]; g/(tw log2 v) in [0.347 (dodecahedron), 0.556 (cube_Q3)]
+
+## edge_rank - g_forest - ceil(log2 v)
+  ALL: n=1674 max gap 3 at G270 (v=7, m=6, g6 `F??Fw`), min gap -3
+  atlas: n=994 max gap 3 at G270 (v=7, m=6, g6 `F??Fw`), min gap -1
+  circular_ladder: n=9 max gap -1 at ladder3 (v=6, m=9, g6 `E{Sw`), min gap -3
+  cubic: n=621 max gap 0 at cubic4_0 (v=4, m=6, g6 `C~`), min gap -2
+  grid: n=8 max gap 0 at grid2x3 (v=6, m=7, g6 `EkSg`), min gap -2
+  maxdeg=0: n=1 max gap 0 at G1 (v=1, m=0, g6 `@`), min gap 0
+  maxdeg=1: n=1 max gap 0 at G3 (v=2, m=1, g6 `A_`), min gap 0
+  maxdeg=2: n=10 max gap 0 at G6 (v=3, m=2, g6 `Bo`), min gap 0
+  maxdeg=3: n=776 max gap 1 at G13 (v=4, m=3, g6 `CF`), min gap -3
+  maxdeg=4: n=354 max gap 1 at G29 (v=5, m=4, g6 `D?{`), min gap -2
+  maxdeg=5: n=378 max gap 2 at G77 (v=6, m=5, g6 `E?Bw`), min gap -1
+  maxdeg=6: n=154 max gap 3 at G270 (v=7, m=6, g6 `F??Fw`), min gap -1
+  mobius_ladder: n=8 max gap 0 at mobius3 (v=6, m=9, g6 `ElUg`), min gap -2
+  named: n=4 max gap 0 at K3_3 (v=6, m=9, g6 `EFz_`), min gap -1
+  random_cubic: n=30 max gap -1 at rc14_0 (v=14, m=21, g6 `MgG??QcCokH__OC__`), min gap -2
+  cubic exhaustive, raw edge_rank - g_forest by n: {4: Counter({2: 1}), 6: Counter({2: 1, 3: 1}), 8: Counter({2: 5}), 10: Counter({3: 16, 2: 3}), 12: Counter({3: 57, 2: 28}), 14: Counter({3: 265, 2: 244}), 16: Counter()}
+
+## C1 (ladders)
+  k=3: g_forest=4 C1=4 OK
+  k=4: g_forest=5 C1=5 OK
+  k=5: g_forest=6 C1=6 OK
+  k=6: g_forest=6 C1=6 OK
+  k=7: g_forest=7 C1=7 OK
+  k=8: g_forest=7 C1=7 OK
+  k=9: g_forest=8 C1=8 OK
+  k=10: g_forest=8 C1=8 OK
+  k=11: g_forest=8 C1=8 OK
+  k=12: g_forest=8 C1=8 OK
+  k=13: g_forest=9 C1=9 OK
+  k=14: g_forest=9 C1=9 OK
+  k=15: g_forest=9 C1=9 OK
+  k=16: g_forest=9 C1=9 OK
+
+## Spearman correlation with g_forest, exhaustive cubic graphs at fixed n
+  n=12 (85 graphs) g_forest distribution {5: 15, 6: 60, 7: 10} missing 0; rho: {'tw': 0.52, 'pw': 0.7, 'girth': 0.376, 'bisection_width': 0.979, 'edge_expansion': 0.817, 'treedepth': 0.584, 'edge_rank': 0.724, 'block_deletion_depth': 0.719, 'ed_F_vertex': 0.598}
+    g_forest by tw: {3: {5: 15, 6: 26, 7: 1}, 4: {6: 34, 7: 8}, 5: {7: 1}}
+    g_forest by bisection: {2: {5: 14}, 4: {5: 1, 6: 60}, 6: {7: 10}}
+  n=14 (509 graphs) g_forest distribution {5: 19, 6: 184, 7: 303, 8: 3} missing 0; rho: {'tw': 0.695, 'pw': 0.668, 'girth': 0.296, 'bisection_width': 0.966, 'edge_expansion': 0.872, 'treedepth': 0.556, 'edge_rank': 0.699, 'block_deletion_depth': 0.709, 'ed_F_vertex': 0.384}
+    g_forest by tw: {3: {5: 19, 6: 138, 7: 29}, 4: {6: 46, 7: 255}, 5: {7: 19, 8: 3}}
+    g_forest by bisection: {1: {5: 10}, 3: {5: 9, 6: 176}, 5: {6: 8, 7: 303}, 7: {8: 3}}
+  n=16 (4060 graphs) g_forest distribution {5: 26, 6: 470, 7: 2533, 8: 1031} missing 0; rho: {'tw': 0.687, 'pw': 0.791, 'girth': 0.328, 'bisection_width': 0.939, 'edge_expansion': 0.856, 'treedepth': 0.684, 'ed_F_vertex': 0.623}
+    g_forest by tw: {3: {5: 26, 6: 409, 7: 486, 8: 4}, 4: {6: 61, 7: 2047, 8: 533}, 5: {8: 494}}
+    g_forest by bisection: {2: {5: 22, 6: 259}, 4: {5: 4, 6: 211, 7: 2522}, 6: {7: 11, 8: 1031}}

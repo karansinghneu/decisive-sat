@@ -1,0 +1,13 @@
+pair,member,cyclomatic,n,m,sat,sb_up,depth_up,signature,wl_hash,variable_signature,wb_up
+tseitin-ladder-3,odd,4,9,24,False,4,4,fa2535f2223d,fe4f2e73676d,fac1ce7c2532,
+tseitin-ladder-3,even,4,9,24,True,4,4,a225c50649e5,fe4f2e73676d,fac1ce7c2532,4
+tseitin-ladder-4,odd,5,12,32,False,5,5,44a95107813f,21b2b226a6d8,3f1f37484fa5,
+tseitin-ladder-4,even,5,12,32,True,5,5,81530f181deb,21b2b226a6d8,3f1f37484fa5,5
+tseitin-ladder-5,odd,6,15,40,False,6,6,703c64c58f97,0a0ed374cf4a,073d1e8bd158,
+tseitin-ladder-5,even,6,15,40,True,6,6,1914833f45f2,0a0ed374cf4a,073d1e8bd158,6
+tseitin-regular3-6,odd,4,9,24,False,4,4,fa2535f2223d,fe4f2e73676d,fac1ce7c2532,
+tseitin-regular3-6,even,4,9,24,True,4,4,a225c50649e5,fe4f2e73676d,fac1ce7c2532,4
+tseitin-regular3-8,odd,5,12,32,False,5,5,44a95107813f,21b2b226a6d8,3f1f37484fa5,
+tseitin-regular3-8,even,5,12,32,True,5,5,81530f181deb,21b2b226a6d8,3f1f37484fa5,5
+tseitin-regular3-10,odd,6,15,40,False,6,6,703c64c58f97,0a0ed374cf4a,073d1e8bd158,
+tseitin-regular3-10,even,6,15,40,True,6,6,1914833f45f2,0a0ed374cf4a,073d1e8bd158,6

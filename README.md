@@ -52,4 +52,4 @@ All reported measures are exact; a search that exceeds its budget is recorded as
 License: the source code in `decisive_sat/` and `tests/` is MIT ([`LICENSE`](LICENSE)). The written
 works (`REPORT.md`, `explainer.html`, the Markdown summaries in `results/`) and the data files in
 `results/` (`*.csv`, `*.json`, `*.g6`) are CC BY 4.0 ([`LICENSE-docs`](LICENSE-docs)). Cite: see
-[`CITATION.cff`](CITATION.cff).
+[`CITATION.cff`](CITATION.cff). Archived on Zenodo: [doi:10.5281/zenodo.24708367](https://doi.org/10.5281/zenodo.24708367) (release v1.0).

@@ -4,6 +4,7 @@ title: "Decisive Information in SAT: A Falsification-First Investigation of K(F)
 authors:
   - family-names: Singh
     given-names: Karan
+doi: "10.5281/zenodo.24708367"
 repository-code: "https://github.com/karansinghneu/decisive-sat"
 license:
   - MIT

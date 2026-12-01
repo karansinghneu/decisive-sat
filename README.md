@@ -44,5 +44,7 @@ python3 -m decisive_sat.prior_art_summary                    # prints the hypoth
 All reported measures are exact; a search that exceeds its budget is recorded as missing
 (`*_timeout`), never estimated.
 
-License: code MIT ([`LICENSE`](LICENSE)); report, explainer and data CC BY 4.0
-([`LICENSE-docs`](LICENSE-docs)). Cite: see [`CITATION.cff`](CITATION.cff).
+License: the source code in `decisive_sat/` and `tests/` is MIT ([`LICENSE`](LICENSE)). The written
+works (`REPORT.md`, `explainer.html`, the Markdown summaries in `results/`) and the data files in
+`results/` (`*.csv`, `*.json`, `*.g6`) are CC BY 4.0 ([`LICENSE-docs`](LICENSE-docs)). Cite: see
+[`CITATION.cff`](CITATION.cff).

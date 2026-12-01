@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----------------------------------------------------------------------------
-
-This MIT License applies to the source code in `decisive_sat/` and `tests/`.
-
-The written works — `REPORT.md`, `explainer.html`, and the Markdown summaries
-in `results/` — are licensed separately under the Creative Commons Attribution
-4.0 International License (CC BY 4.0). See `LICENSE-docs`.
-
-The data files in `results/` (`*.csv`, `*.json`) are also released under
-CC BY 4.0.

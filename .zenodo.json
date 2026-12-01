@@ -1,0 +1,8 @@
+{
+  "title": "Decisive Information in SAT: A Falsification-First Investigation of K(F)",
+  "upload_type": "software",
+  "description": "<p>Research report, code and data on decisive information in SAT. Main results: exact unit-propagation backdoor and decision-tree depth for Tseitin formulas, characterised by an edge-deletion game g_forest (Theorem 4.4, full proof); the SAT/UNSAT twin asymmetry; and the exact value of g_forest on circular ladders, g = 2 + ceil(log2 k) + ceil(log2(k/3)) (Theorem C1, full proof). Includes an independent solver and machine checks.</p><p>Licences: source code MIT; report, explainer and data CC BY 4.0 (see README).</p>",
+  "creators": [{"name": "Singh, Karan"}],
+  "license": "MIT",
+  "keywords": ["SAT", "unit propagation", "backdoors", "Tseitin formulas", "proof complexity", "edge ranking", "graph searching"]
+}

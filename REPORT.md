@@ -20,6 +20,14 @@ needs *minimum* backdoors (§3); the binary-search bound needs unsatisfiability 
 convention in Theorem 4.4; renaming does not change the statistics of balanced formulas (§4.8); the
 NP-hardness corollary is conditional on Lam–Yue and holds for graph input only (§8.1).
 
+*Updated 2026-11-30 (later): conjecture C1 is now **Theorem C1** (§6, with full proof):
+`g_forest(C_k × K₂) = 2 + ⌈log₂ k⌉ + ⌈log₂(k/3)⌉` for every k ≥ 3, and `g_forest(P_L × K₂) =
+⌈log₂ L⌉ + ⌈log₂(L/3)⌉` for L ≥ 2. The proof uses a weight (potential) function and a halving
+lemma. It was written during an independent audit and has **not yet had an external reader**.
+Exact values were recomputed to k = 34 (segments to L = 36) by a second solver written from scratch
+(`independent/ladders/`). Pointers updated in §1, §4.6, §5.5, §5.10, §8, §8.1 and §9; S4's lower
+bound is superseded.*
+
 ---
 
 ## Contents
@@ -114,7 +122,8 @@ formulas, and it does not give a route to P vs NP.
      exactly the value of an edge-deletion game. Both are computable exactly, and both facts were
      machine-checked.
    * Adaptivity matters exponentially: static Θ(n) versus adaptive Θ(log n) on ladders and on
-     AND-chains.
+     AND-chains. On circular ladders with k rungs the exact values are proved: k + 1 versus
+     `2 + ⌈log₂ k⌉ + ⌈log₂(k/3)⌉` (Theorem C1, §6; added 2026-11-30).
 
 6. **P vs NP.** Proving that K is small for *all* formulas is either **false** (for unit propagation
    or any bounded-width inference) or a **major collapse** (for an arbitrary efficient propagator):
@@ -136,6 +145,9 @@ formulas, and it does not give a route to P vs NP.
    Galesi–Talebanfard–Torán apparently do not state this identification, and with their Thm 10 it
    gives: Tseitin resolution depth = edge-ranking number. C1 is now verified exactly for ladders
    k ≤ 16. In all tested graphs with c ≥ 2, `tw ≤ g_forest`; this is now proved (S5, §6).)*
+   *(Update 2026-11-30: C1 is now proved for all k, with the closed form
+   `2 + ⌈log₂ k⌉ + ⌈log₂(k/3)⌉` (Theorem C1, §6). The proof has not yet had an external reader.
+   Exact values were independently recomputed to k = 34.)*
 
 ---
 
@@ -603,7 +615,8 @@ What exactly is matched matters, so each construction states its invariants.
     parity for cubic graphs, a reminder that "superficial statistics" must be specified precisely.
   * *Outcome:* one twin is SAT, one is UNSAT. Static K is equal (= c). Adaptive UP-K differs:
     `dt_UP(even) = c` while `dt_UP(odd) = g_forest(G)`. On circular ladders with k rungs this is
-    **k+1 versus Θ(log k)**; the exact optimum matches 2 log₂ k + O(1) for k ≤ 16 (S4, C1; k = 15, 16 added 2026-11-29, §5.10).
+    **k+1 versus 2 + ⌈log₂ k⌉ + ⌈log₂(k/3)⌉ = 2 log₂ k + O(1)**, for every k ≥ 3 (Theorem C1, §6,
+    proved 2026-11-30; exact search agrees for k ≤ 34, §5.5).
 * **Ladder vs expander.** `T(circular ladder C_k × K₂, odd)` versus `T(random cubic graph on 2k
   vertices, odd)`, on non-isomorphic graphs.
   * *Identical:* the coarse count signature, i.e. sizes, clause widths, per-variable polarity
@@ -611,8 +624,8 @@ What exactly is matched matters, so each construction states its invariants.
     k = 4, 5, 6, 8, 10).
   * *Different:* global graph invariants. For example, clustering is 0.33 vs 0.43, spectral gap is
     0.35 vs 0.28, and the treewidth upper bound is 5 vs 4 at k = 5.
-  * *Outcome:* static K is identical (k+1). Adaptive K is **Θ(log k) versus Θ(k)**: the ladder upper
-    bound is the explicit strategy (S4), and the expander lower bound is F3 plus expander width lower
+  * *Outcome:* static K is identical (k+1). Adaptive K is **Θ(log k) versus Θ(k)**: the ladder value
+    is exact (Theorem C1, §6), and the expander lower bound is F3 plus expander width lower
     bounds. Resolution size is polynomial versus exponential. The pair therefore refutes predictors
     built from *local counts*, not predictors built from global parameters such as treewidth or
     expansion. Those are exactly the parameters theory ties to adaptive K (S2), and they are hard to
@@ -861,8 +874,9 @@ The values below come from the graph-level game solvers. They were validated aga
 exhaustive search wherever both run (§5.2). "Exact" is the true optimum. Strategy values are
 explicit, valid upper bounds.
 
-**Circular ladders (odd charge).** Static K grows linearly. Adaptive K matches the binary-search
-strategy exactly wherever exact search finishes, i.e. ≈ 2 log₂ k.
+**Circular ladders (odd charge).** Static K grows linearly. Adaptive K equals the value of the
+binary-search strategy, `2 + ⌈log₂ k⌉ + ⌈log₂(k/3)⌉`, for **every** k ≥ 3 (Theorem C1, §6; proved
+2026-11-30). Exact search agrees wherever it finishes.
 
 | rungs k | edges m | static K = cyclomatic | lower bound 1+⌈log₂c⌉ | adaptive K (exact) | ladder strategy (upper) |
 |---|---|---|---|---|---|
@@ -880,11 +894,18 @@ strategy exactly wherever exact search finishes, i.e. ≈ 2 log₂ k.
 | 14 | 42 | 15 | 5 | 9 | 9 |
 | 15 | 45 | 16 | 5 | 9 | 9 |
 | 16 | 48 | 17 | 6 | 9 | 9 |
-| 32 | 96 | 33 | 7 | – | 11 |
-| 128 | 384 | 129 | 9 | – | 15 |
-| 512 | 1536 | 513 | 11 | – | 19 |
+| 32 | 96 | 33 | 7 | 11 (independent solver) | 11 |
+| 128 | 384 | 129 | 9 | 15 (Theorem C1) | 15 |
+| 512 | 1536 | 513 | 11 | 19 (Theorem C1) | 19 |
 
 *(Rows k = 15, 16 added 2026-11-29 from `results/prior_art/computations.csv`; see §5.10.)*
+*(2026-11-30: a second exact solver, written from scratch and sharing no code with `decisive_sat/`
+(`independent/ladders/gsolver.py`: kernel multigraphs, `pynauty` canonical forms and edge orbits,
+iterative deepening, no ladder-specific pruning), computed every k = 3..34 and every segment
+P_L × K₂ with L = 2..36. All values equal the formula (`independent/ladders/circ.log`, `seg.log`).
+The solver was validated against literal brute force on 187 graphs and against a third, plain
+solver for k ≤ 16 and L ≤ 18. The entries for k = 128 and 512 follow from Theorem C1, not from
+search.)*
 
 **Random cubic graphs (odd charge; three graphs per size for exact values, two for strategy bounds).**
 Local count statistics and 1-WL colours are identical to the ladders with the same vertex count;
@@ -905,7 +926,7 @@ global invariants such as expansion and treewidth differ (§4.6).
 
 Compare equal edge counts:
 * **m = 30:** ladder (k = 10) needs 8 adaptive decisions; the random cubic graphs need 7, 9 and 9.
-* **m ≈ 768:** the ladder strategy uses **17** decisions (k = 256), while bisection uses 174/174 on
+* **m ≈ 768:** the ladder strategy uses **17** decisions (k = 256; exact by Theorem C1), while bisection uses 174/174 on
   random cubic graphs. That bisection figure is only an upper bound. The lower bound is the theorem
   in §4.3: linear, via expansion and resolution width.
 
@@ -1063,7 +1084,8 @@ left blank, never estimated.
   bowtie, Petersen, wheel W₆, triangle with 4 pendant edges): brute-force `dt_UP` of the odd Tseitin
   CNF equals `g_forest`, and `dt_none` equals `g_edgeless = χ'_r`.
 * **C1** for k = 3..16: `g_forest(ladder_k) = min(k+1, 2+s(k))` = 4, 5, 6, 6, 7, 7, 8, 8, 8, 8, 9, 9,
-  9, 9.
+  9, 9. *(2026-11-30: C1 is now proved for all k (Theorem C1, §6). An independent solver extends the
+  exact values to k = 34 and to segments with L ≤ 36 (§5.5, `independent/ladders/`).)*
 * `1 + ⌈log₂ c⌉ ≤ g_forest ≤ c` for c ≥ 1: 5753 graphs.
 
 **Identities that fail (smallest counterexample first).**
@@ -1153,6 +1175,8 @@ Proved or cited, and true:
     the robber's segment in the middle with 2 queries, or delete its L − 1 cycle-closing edges.
 
   So adaptive K is Θ(log k) while static K is k + 1.
+  *(2026-11-30: superseded by Theorem C1 below. The upper bound is exact, and the lower bound
+  `1 + ⌈log₂(k+1)⌉`, about log₂ k, is only about half of the true value 2 log₂ k + O(1).)*
 * **S5 (treewidth lower bound; added 2026-11-29).** Here `tw(G)` is the treewidth of the *graph* G,
   not the primal treewidth of its Tseitin formula. For every graph G:
   * (a) `tw(G) ≤ g_forest(G) + 1`;
@@ -1193,11 +1217,192 @@ Proved or cited, and true:
     tw = 2 and `g_forest = n`.
   * `pw ≤ g_forest` (c ≥ 2) also holds in all data, but is not proved.
 
+* **Theorem C1 (ladder formula; conjectured in the first version of this report, proved
+  2026-11-30).** Let `Λ_k = C_k × K₂` be the circular ladder with k ≥ 3 rungs, and write P_L for the
+  ladder segment `P_L × K₂` with L rungs. With s as in S4,
+
+      g_forest(Λ_k) = 2 + s(k) = 2 + ⌈log₂ k⌉ + ⌈log₂(k/3)⌉     (k ≥ 3),
+      g_forest(P_L) =     s(L) =     ⌈log₂ L⌉ + ⌈log₂(L/3)⌉     (L ≥ 2).
+
+  For k = 3..16 this gives 4, 5, 6, 6, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9. In general
+  `2 log₂ k + 2 − log₂ 3 ≤ g_forest(Λ_k) < 2 log₂ k + 4 − log₂ 3`.
+  * *Simplification.* The `min(k+1, ·)` branch of S4 is never strictly needed. By definition
+    s(L) ≤ L − 1, so 2 + s(k) ≤ k + 1, with equality exactly for k ≤ 5. Inside s, the halving
+    branch is strictly smaller than L − 1 from L = 6 on (it ties at L = 4, 5).
+  * *S4's lower bound is superseded:* `1 + ⌈log₂(k+1)⌉` is about half of the true value.
+  * *Status (honest caveats).* The proof below is a hand proof, written 2026-11-30 during an
+    independent audit of this report. It has **not yet had an external reader**. The least formal
+    step in the first draft was the Ring case of the structure lemma ("no dangling rim path"); it is
+    written out in full below (Step 3). The following ingredients were also machine-checked. These
+    checks are evidence, not part of the proof; the code is in `independent/ladders/` and shares no
+    code with `decisive_sat/`.
+    * The arithmetic facts (A3)–(A5) with exact integers: (A3) and (A4) for M ≤ 1500, (A5) for
+      L < 30000 (`arith_check.py`; 0 failures).
+    * The structure lemma (with assertions on the formula for c(B) in each type) and the transition
+      lemma, for every component and every edge: exhaustively on all 2^{3k} subgraphs of Λ_k for
+      k = 3, 4, 5, 6 (299,520 subgraphs), and on 27,000 random subgraphs for k = 7, 8, 10, 12, 16, 20
+      (`potential_check.py`; 0 failures, 0 assertion errors).
+    * The bound `g ≥ ⌈log₂ F⌉` of Step 5 against exact g on 3,017 random components of subgraphs of
+      Λ_k, k ∈ {4, 6, 8, 10, 12}: 0 violations, equality in 2,940 (`pc_gb.log`).
+    * The theorem itself against exact search that uses no ladder-specific bound: k = 3..34 and
+      L = 2..36 (`gsolver.py`), k ≤ 16 and L ≤ 18 (`solver_plain.py`), and k ≤ 16 with this repo's
+      `tseitin_game.forest_game_value` (§5.10). The optimal first moves found by the solver are
+      exactly the strategy of Step 1: cut a rim edge, then the parallel or the opposite rim edge
+      at the midpoint. Just below a jump of s (e.g. k = 6, 8, 12) these are the only optimal moves
+      (`moves.log`).
+
+  *Proof.* Write `g = g_forest` and use the recursive form of the game (§4.4, S5). Facts used:
+  g(H) is the maximum over the components of H; g(C) = 0 iff C is a tree, so g(C) ≥ 1 if C has a
+  cycle; `g(C) ≤ 1 + g(C − e)` for every edge e of a connected C with a cycle; `g ≤ c`
+  (Theorem 4.4(5)); and subgraph monotonicity (S5). c(·) is the cyclomatic number.
+
+  **Notation.** In Λ_k the columns are i ∈ Z_k. Column i has the vertices u_i, v_i and the *rung*
+  `r_i = u_i v_i`. *Gap* i (between columns i and i+1) holds the two *rim edges*
+  `t_i = u_i u_{i+1}` and `b_i = v_i v_{i+1}`. For k ≥ 3, Λ_k is simple. `P_L = Λ_L − t_{L−1} −
+  b_{L−1}` (columns 0..L−1 in a row; P_1 is one rung and P_2 is a 4-cycle). For 2 ≤ L ≤ k, P_L is a
+  subgraph of Λ_k (columns 0..L−1).
+
+  **Step 1 (upper bound).** `g(P_L) ≤ s(L)` for L ≥ 1 and `g(Λ_k) ≤ 2 + s(k)`.
+  * g(P_1) = 0 = s(1), and `g(P_L) ≤ c(P_L) = L − 1`.
+  * For L ≥ 2, let h = ⌈L/2⌉. `P_L − t_{h−1}` is connected, and deleting `b_{h−1}` as well leaves
+    the disjoint segments on columns 0..h−1 and h..L−1, i.e. P_h and P_{L−h}. So
+    `g(P_L) ≤ 1 + g(P_L − t_{h−1}) ≤ 2 + max(g(P_h), g(P_{L−h})) = 2 + g(P_h)`. The last step is
+    monotonicity, since L − h ≤ h. (If `P_L − t_{h−1}` is a tree, the middle term is 0 and the bound
+    holds trivially.) By induction on L, `g(P_L) ≤ min(L − 1, 2 + s(h)) = s(L)`.
+  * `Λ_k − t_{k−1}` is connected and has a cycle, and `Λ_k − t_{k−1} − b_{k−1} = P_k`. So
+    `g(Λ_k) ≤ 2 + g(P_k) ≤ 2 + s(k)`.
+
+  **Step 2 (the weight function f).** Define f on reals x ≥ 1 by `f(x) = 2(x − 1)` on [1, 3] and
+  `f(x) = 2^{j+2}(x − 2^{j+1})` on [3·2^j, 3·2^{j+1}] for j ≥ 0.
+  * (A1) f is continuous (at x = 3·2^{j+1} both pieces give 4^{j+2}), increasing, piecewise linear
+    and **convex**: its slopes are 2, 4, 8, … . Integer values: f(1..8) = 0, 2, 4, 8, 12, 16, 24, 32.
+  * (A2) `f(x) = 4 f(x/2)` for x ≥ 3. On [3, 6], f(x) = 4x − 8 and f(x/2) = x − 2. For x in
+    [3·2^j, 3·2^{j+1}] with j ≥ 1, x/2 lies in [3·2^{j−1}, 3·2^j] and `f(x/2) = 2^j(x − 2^{j+1})`.
+  * (A3, rung) `2 f(M − 1) ≥ f(M)` for integers M ≥ 3. For M = 3, 4, 5 directly: 2·2 ≥ 4, 2·4 ≥ 8,
+    2·8 ≥ 12. For M ≥ 6, let M ∈ [3·2^j, 3·2^{j+1}] with j ≥ 1. By convexity,
+    `f(M) − f(M − 1) ≤ 2^{j+2}`. Since M − 1 ≥ 3·2^j − 1 and the slope below 3·2^j is 2^{j+1},
+    `f(M − 1) ≥ 4^{j+1} − 2^{j+1} ≥ 2^{j+2}` (j ≥ 1). So `f(M) ≤ 2 f(M − 1)`.
+  * (A4, split) `2(f(x) + f(M − x)) ≥ f(M)` for integers M ≥ 3 and 1 ≤ x ≤ M − 1. By convexity,
+    `f(x) + f(M − x) ≥ 2 f(M/2)` (M/2 ≥ 1.5 lies in the domain), and `4 f(M/2) = f(M)` by (A2).
+  * (A5, closed form) `⌈log₂ f(L)⌉ = s(L) = ⌈log₂ L⌉ + ⌈log₂(L/3)⌉` for integers L ≥ 2.
+    * Let a(2m+1) = 2^{m+1} and a(2m) = 3·2^{m−1}, so a(1), a(2), … = 2, 3, 4, 6, 8, 12, … and
+      a(t+2) = 2a(t). Then f(a(t)) = 2^t, and f is strictly increasing, so
+      `⌈log₂ f(L)⌉ = min{t : L ≤ a(t)} =: t(L)`.
+    * t(L) = L − 1 = s(L) for L = 2, 3 (and also for L = 4, 5).
+    * For L ≥ 4 let h = ⌈L/2⌉ ≥ 2 and assume s(h) = t(h). Then `2 + s(h) ≤ 2 + (h − 1) ≤ L − 1`,
+      so `s(L) = 2 + s(h)`. Also `h ≤ a(t) ⇔ L ≤ 2a(t) = a(t + 2)` (a(t) is an integer for t ≥ 1),
+      and t(L) ≥ 3 because L > a(2) = 3. Hence `t(L) = 2 + t(h) = s(L)`.
+    * For L ∈ (3·2^j, 2^{j+2}] both sides equal 2j + 3, and for L ∈ (2^{j+2}, 3·2^{j+1}] both sides
+      equal 2j + 4 (j ≥ 0). L = 2, 3 give 1 and 2.
+
+  **Step 3 (structure lemma).** Let H ⊆ Λ_k (k ≥ 3). A *cyclic block* of H is a connected
+  component B of H minus its bridges with c(B) ≥ 1. Every cycle of H lies in exactly one cyclic
+  block, and the cyclic blocks are 2-edge-connected. Two consequences are used below: (i) every
+  vertex of B has degree ≥ 2 in B (the only edge at a vertex of degree 1 is a bridge); (ii) every
+  non-empty edge cut of B has at least 2 edges. Let n_i ∈ {0, 1, 2} be the number of rim edges of B
+  in gap i. Then B is of exactly one of three types:
+  * **(Open)** Some n_j = 0.
+    * Cutting Λ_k at gap j leaves a segment with columns j+1, …, j+k in a row, and B lies in it.
+      Since B is connected and edges join only equal or adjacent columns, the columns of B form an
+      interval [a, b] of this row. a < b, since one column holds at most one edge and B has a cycle.
+    * For a ≤ i < b, the rim edges in gap i form an edge cut of B: they separate the columns up
+      to i from the columns after i. By (ii), n_i = 2.
+    * u_a has only the B-edges t_a and possibly r_a, so r_a ∈ B by (i). In the same way r_b ∈ B.
+    * So B is the segment on columns a..b with both rims and M ≥ 2 rungs, including r_a and r_b:
+      a subdivided P_M with c(B) = M − 1. **Weight** `w(B) = f(M)`.
+  * **(Full)** All n_i = 2. Then B contains both rim cycles and R rungs, and
+    c(B) = (2k + R) − 2k + 1 = R + 1. R ≥ 1 because B is connected, and R ≠ 1 because a single rung
+    would be a bridge. So R ≥ 2. **Weight** `w(B) = 4 f(R)`.
+  * **(Ring)** All n_i ≥ 1, and `Z = {i : n_i = 1}` is not empty.
+    * The gaps in Z cut the cyclic sequence of columns into |Z| *arcs*: maximal runs of consecutive
+      columns with no Z-gap inside. (If |Z| = 1, the single arc has all k columns, and its two ends
+      are separated by the Z-gap.) Every gap inside an arc has n_i = 2. Each column carries a vertex
+      of B, because each gap carries an edge of B. Let M_s be the number of rungs of B in arc s.
+    * *An arc with ≥ 2 columns is a block of full ladder.* Let a be its first column. The Z-gap
+      a − 1 holds exactly one of t_{a−1}, b_{a−1}; say t_{a−1}. Then v_a is in B (b_a is in B,
+      because gap a is inside the arc), and its only possible B-edges are b_a and r_a. By (i),
+      r_a ∈ B. In the same way the last column of the arc carries a rung. So the arc is a subdivided
+      P_{M_s} with full rims and both end rungs, and M_s ≥ 2. We call it a *block*.
+    * *An arc with 1 column i is part of a path.* B has exactly one edge in gap i − 1 and one in
+      gap i, with endpoints x, y ∈ {u_i, v_i}. If r_i ∉ B, then x and y have no other B-edges, so
+      x = y by (i) (M_s = 0). If r_i ∈ B, then both ends of r_i need a second B-edge, so x ≠ y and
+      the path enters on one rim, crosses r_i and leaves on the other (M_s = 1).
+    * So there is *no dangling rim path*: B is a cyclic chain of blocks, joined by paths that
+      consist of the Z-gap edges and the single-column arcs. Call the edges of these paths
+      (Z-gap edges, and rungs of arcs with M_s = 1) *connectors*. Each block is
+      2-edge-connected, and deleting any one connector leaves the blocks joined in a row by bridges.
+      Hence `c(B) = 1 + Σ_{M_s ≥ 2} (M_s − 1)`.
+    * **Weight** `w(B) = 2 Σ_{M_s ≥ 2} f(M_s)` if there is at least one block, and `w(B) = 2` if
+      there is none (then B is a single cycle).
+
+  For H ⊆ Λ_k define `F(H) = Σ w(B)` over the cyclic blocks B of H (F = 0 for a forest). Then:
+  * `F(P_L) = f(L)` (one Open block with M = L), and `F(Λ_k) = 4 f(k)` (one Full block with R = k).
+  * Every weight lies in {2} ∪ [4, ∞), and w(B) = 2 iff B is a single cycle. Indeed, an Open B has
+    w = f(M) = 2 iff M = 2 (a subdivided 4-cycle) and w ≥ f(3) = 4 otherwise; a Full B has
+    w ≥ 4 f(2) = 8; a Ring has w = 2 iff it has no block (then c(B) = 1) and w ≥ 2 f(2) = 4
+    otherwise.
+  * So for connected H with a cycle, F(H) ≥ 2, and F(H) < 4 iff H has exactly one cyclic block
+    and it is a single cycle.
+
+  **Step 4 (transition lemma).** If H ⊆ Λ_k is connected, F(H) ≥ 4 and e ∈ E(H), then some
+  component H' of H − e has `F(H') ≥ F(H)/2`.
+  * *e is a bridge of H.* Each cyclic block of H lies on one side of e and is unchanged. So the two
+    components of H − e have weights that add up to F(H), and the larger one has at least F(H)/2.
+  * *e lies in the cyclic block B.* Then H − e is connected. Its cyclic blocks are the other cyclic
+    blocks of H, unchanged, plus the cyclic blocks of B − e, because every cycle lies in one
+    cyclic block. If B is a single cycle, F drops by 2, and `F − 2 ≥ F/2` because F ≥ 4. Otherwise
+    it suffices to show that the cyclic blocks of B − e have total weight ≥ w(B)/2. Each new cyclic
+    block is classified by its own counts n_i. Deleting e can leave dangling rim paths; these are
+    bridges of B − e and are not part of any new cyclic block.
+    * **Open, M ≥ 3.**
+      * e = a rung. B − e has one cyclic block, Open with M − 1 rungs. (If e was an end rung, the
+        end columns up to the next rung become dangling.) Weight `f(M − 1) ≥ f(M)/2` by (A3).
+      * e = a rim edge in gap i, a ≤ i < b. The other rim edge in gap i becomes a bridge. The left
+        part has x ≥ 1 rungs (r_a) and the right part has M − x ≥ 1 rungs (r_b). Each part is Open
+        with its number of rungs if that is ≥ 2, and acyclic otherwise. Weight
+        `f(x) + f(M − x) ≥ f(M)/2` by (A4), with f(1) = 0.
+    * **Full, R ≥ 2.**
+      * e = a rim edge, say t_i. The stretches of top rim between gap i and the nearest rung on
+        each side (if any) become dangling. What remains is a Ring with one block of R rungs (the long
+        way round, from the first rung after gap i to the last rung before it), closed by the bottom
+        rim through gap i. Weight `2 f(R) = w(B)/2`.
+      * e = a rung, R ≥ 3. B − e is Full with R − 1 rungs. Weight `4 f(R − 1) ≥ 2 f(R) = w(B)/2` by
+        (A3).
+      * e = a rung, R = 2. The other rung becomes a bridge between the two rim cycles, which are
+        single cycles. Weight 2 + 2 = 4 = 4 f(2)/2 = w(B)/2.
+    * **Ring with at least one block** (every edge of B is a connector, a rung of a block, or a rim
+      edge inside a block).
+      * e = a connector. The ring opens: B − e is a row of the blocks joined by bridges, and each
+        block is now Open with M_s rungs. Weight `Σ f(M_s) = w(B)/2`.
+      * e = a rung of a block with M_s ≥ 3. That block becomes a block with M_s − 1 rungs (if e was
+        an end rung, the end column joins the connecting path and a rim stub becomes dangling). The
+        rest is unchanged. Loss `2 f(M_s) − 2 f(M_s − 1) ≤ f(M_s) ≤ w(B)/2`, by (A3) and
+        w(B) ≥ 2 f(M_s).
+      * e = a rim edge inside a block with M_s ≥ 3. Its gap becomes a Z-gap, and the block splits
+        into parts with x and M_s − x rungs (a part with 1 rung becomes part of a connecting path).
+        B − e is still a Ring. Loss `2 f(M_s) − 2(f(x) + f(M_s − x)) ≤ f(M_s) ≤ w(B)/2` by (A4).
+      * e = a rung or rim edge of a block with M_s = 2. The block becomes part of a connecting path,
+        and the loss is 2 f(2) = 4. If B has ≥ 2 blocks, w(B) ≥ 8 and the loss is ≤ w(B)/2. If it
+        is the only block, w(B) = 4 and B − e is a single cycle with weight 2 = w(B)/2.
+
+    In every case the claim holds. ∎ (Step 4)
+
+  **Step 5 (potential lower bound).** For every connected H ⊆ Λ_k with a cycle,
+  `g(H) ≥ ⌈log₂ F(H)⌉`. Induction on |E(H)|.
+  * If F(H) < 4, then F(H) = 2 (Step 3), and g(H) ≥ 1 = log₂ 2.
+  * Otherwise let e* be an optimal first move, so `g(H) = 1 + g(H − e*) ≥ 1 + g(H')` for the
+    component H' of Step 4. `F(H') ≥ F(H)/2 ≥ 2`, so H' has a cycle, and by induction
+    `g(H') ≥ log₂ F(H') ≥ log₂ F(H) − 1`. So g(H) ≥ log₂ F(H), and g(H) is an integer.
+
+  **Step 6 (conclusion).**
+  * `g(Λ_k) ≥ ⌈log₂ 4 f(k)⌉ = 2 + ⌈log₂ f(k)⌉ = 2 + s(k)`, by Step 5 and (A5).
+  * For L ≥ 2, apply Step 5 to P_L ⊆ Λ_{max(L,3)}: `g(P_L) ≥ ⌈log₂ f(L)⌉ = s(L)`.
+  * With Step 1, both are equalities, and (A5) gives the closed forms. ∎
+
 Conjectures supported by exact data (not proved):
 
-* **C1 (ladder formula).** The S4 upper bound is exact: `g_forest(ladder_k) = min(k+1, 2 + s(k))`, so
-  `g_forest = 2 log₂ k + O(1)`. It matches the exact optimum for every k ≤ 16 (§5.5; k = 15, 16 added
-  2026-11-29, §5.10).
+* **C1 (ladder formula)**: *proved 2026-11-30; now Theorem C1 above.* It was stated as
+  `g_forest(ladder_k) = min(k+1, 2 + s(k))`; the `min` is never strictly needed.
 * **C2 (miters).** For XOR-chain miters with a random input order, the adaptive UP depth grows
   linearly in the number of inputs. With the ladder-like order it grows as Θ(log). This would follow
   from expansion of random matchings plus F3. The strategy upper bounds in §5.5 are consistent with it.
@@ -1366,6 +1571,11 @@ a verifier *is* choosing a proof system.
   * *(Added 2026-11-29.)* The identification `g_edgeless = χ'_r(G) = td(L(G))`, hence **Tseitin
     resolution depth = edge-ranking number**, and the (conditional) NP-hardness corollary. It is a one-line
     consequence of Galesi–Talebanfard–Torán Thm 10 that they do not state (§8.1).
+  * *(Added 2026-11-30.)* **Theorem C1**: the exact value
+    `g_forest(C_k × K₂) = 2 + ⌈log₂ k⌉ + ⌈log₂(k/3)⌉`, i.e. the exact adaptive UP decision depth of
+    odd Tseitin formulas on circular ladders, proved by a weight (potential) function and a halving
+    lemma (§6). The search of §8.1 did not find it, and it differs from the known vertex-rank formula
+    of P₂ × P_n. The proof has not yet had an external reader.
   * The observation that for Tseitin, satisfiable twins are *harder* than unsatisfiable ones in UP
     decision depth.
   * **Matched-statistics adversarial benchmarks** with exact decisive measures, as a test harness for
@@ -1389,14 +1599,14 @@ a verifier *is* choosing a proof system.
   intrinsic to the problem.
 * **Is there a publishable question?** Yes, a modest one: a short paper or workshop note on
   "unit-propagation decision depth of parity formulas as a graph game", possibly with the complexity
-  of computing `g_forest`, exact values for graph families, and the twin asymmetry. It is **not**
-  a P vs NP result.
-* **Smallest concrete theorem to attempt.** Prove Conjecture C1, and prove
-  `Ω(tw(G)) ≤ g_forest(G) ≤ O(tw(G)·log v)` for bounded-degree G.
+  of computing `g_forest`, exact values for graph families (now including the proved ladder formula,
+  Theorem C1), and the twin asymmetry. It is **not** a P vs NP result.
+* **Smallest concrete theorem to attempt.** Prove Conjecture C1 (done 2026-11-30: Theorem C1,
+  §6), and prove `Ω(tw(G)) ≤ g_forest(G) ≤ O(tw(G)·log v)` for bounded-degree G.
   * The lower bound is now proved, in the form `tw ≤ g_forest + 1` for every G (S5, 2026-11-29). The
     upper bound needs bounded degree: the friendship graph has tw = 2 and `g_forest = n` (C3).
   * The upper bound should follow from balanced separators.
-  * C1 is a self-contained combinatorics exercise.
+  * The other natural open problem is the complexity of `g_forest`: is it NP-hard (§8.1, §9)?
 
 ### 8.1 Prior-art check (2026-11-29)
 
@@ -1424,7 +1634,7 @@ Galesi–Talebanfard–Torán (GTT) is incomplete.
 * **(C) `1 + ⌈log₂ c⌉ ≤ g_forest ≤ c`, ladder values and C1: not found.** The ladder formula is not
   the known vertex-rank formula of P₂ × P_n: for k = 1..32, C1 gives 2, 3, 4, 5, 6, 6, 7, 7, 8, 8, …
   against 2, 3, 4, 4, 5, 5, 6, 6, 6, 6, …. The prism edge ranks (7, 9, 9 for k = 4, 5, 6) exceed
-  `g_forest` (5, 6, 6).
+  `g_forest` (5, 6, 6). *(2026-11-30: C1 is now proved, Theorem C1 in §6.)*
 * **(D) SAT/UNSAT twin asymmetry: not found as stated.** Related SAT-side hardness results concern
   size or branching-program representations, not UP decision depth:
   * Glinskih–Itsykson (MFCS 2017; ToCS 2021);
@@ -1465,7 +1675,7 @@ Galesi–Talebanfard–Torán (GTT) is incomplete.
     far as we found.
 
 **Effect on the novelty bullets above.** The UP-side content (B, C, D, the exact equalities in A,
-C1, S5) and the edge-ranking identification remain candidates for a short note. The upper bound in
+C1 (now Theorem C1), S5) and the edge-ranking identification remain candidates for a short note. The upper bound in
 (A) must be credited to Laitinen–Junttila–Niemelä and Gwynne–Kullmann. Any note should present
 `g_forest` as an edge-deletion elimination distance (of L(G) to line graphs of forests, up to +1) and
 cite Bulian–Dawar and the ranking literature.
@@ -1498,7 +1708,8 @@ Suggested steps:
    width is the best predictor on cubic graphs; the gap test holds with excess ≤ 0 on cubic graphs
    with ≤ 14 vertices.
 3. **Prove the small things.**
-   * C1 (ladders) by induction on segments.
+   * C1 (ladders): *done 2026-11-30* (Theorem C1, §6), by a weight-function (potential) argument
+     rather than a plain induction on segments; exact values independently confirmed to k = 34.
    * The lower bound `1 + ⌈log₂ c⌉` (done).
    * `tw ≤ g_forest + 1`, and `tw ≤ g_forest` for c ≥ 2 (done 2026-11-29, S5).
    * `g_forest(G) ≥ (edge expansion)·(v/2) − O(1)` by a giant-component argument.
@@ -1510,6 +1721,9 @@ Suggested steps:
    **Open problem: is computing `g_forest` NP-hard?** Known upper bound: `2^{O(c)}·poly` time, because
    `g_forest` depends only on the 2-core with degree-2 vertices suppressed (≤ 3(c − 1) edges). The
    Lam–Yue reduction does not transfer, because its base case is "edgeless", not "forest".
+   *Status 2026-11-30:* with C1 proved, the two main open problems here are (i) whether computing
+   `g_forest` is NP-hard, and (ii) the upper bound `g_forest = O(tw·log v)` for graphs of bounded
+   degree (C3, §8).
 5. **Change the propagator.** Repeat with `P = UP + Gaussian elimination` restricted to *local* XOR
    reasoning (e.g. Gaussian elimination only within windows of size w). This interpolates between
    `g_forest` and 0, and is a toy model of what hybrid solvers such as CryptoMiniSat buy.

@@ -1,0 +1,17 @@
+plain seg k=2 value=1 pred=1 time=0.0s
+plain seg k=3 value=2 pred=2 time=0.0s
+plain seg k=4 value=3 pred=3 time=0.0s
+plain seg k=5 value=4 pred=4 time=0.0s
+plain seg k=6 value=4 pred=4 time=0.0s
+plain seg k=7 value=5 pred=5 time=0.0s
+plain seg k=8 value=5 pred=5 time=0.0s
+plain seg k=9 value=6 pred=6 time=0.0s
+plain seg k=10 value=6 pred=6 time=0.1s
+plain seg k=11 value=6 pred=6 time=0.2s
+plain seg k=12 value=6 pred=6 time=0.0s
+plain seg k=13 value=7 pred=7 time=0.1s
+plain seg k=14 value=7 pred=7 time=0.7s
+plain seg k=15 value=7 pred=7 time=1.0s
+plain seg k=16 value=7 pred=7 time=1.4s
+plain seg k=17 value=8 pred=8 time=3.7s
+plain seg k=18 value=8 pred=8 time=32.5s

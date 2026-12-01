@@ -44,6 +44,7 @@ python3 -m decisive_sat.prior_art_summary                    # prints the hypoth
 | `prior_art.py` | exact graph parameters for the prior-art comparison (edge ranking, edge elimination distance to forests, treedepth, exact treewidth/pathwidth, bisection width, ...) and an isomorph-free connected-cubic-graph generator (checked against OEIS A002851) |
 | `prior_art_run.py` | driver for the prior-art table (`table`, `crosscheck`, `merge`); writes `results/prior_art/` |
 | `prior_art_summary.py` | hypothesis checks over `results/prior_art/computations.csv` |
+| `independent/ladders/` | separate code (shares nothing with `decisive_sat/`; needs `pynauty`, not in `requirements.txt`): a second exact `g_forest` solver, brute-force validation, ladder values to k = 34, and machine checks of the proof of Theorem C1; see its [`README.md`](independent/ladders/README.md) |
 
 All reported measures are exact; a search that exceeds its budget is recorded as missing
 (`*_timeout`), never estimated.

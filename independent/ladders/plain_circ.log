@@ -1,0 +1,14 @@
+plain circ k=3 value=4 pred=4 time=0.0s
+plain circ k=4 value=5 pred=5 time=0.0s
+plain circ k=5 value=6 pred=6 time=0.0s
+plain circ k=6 value=6 pred=6 time=0.1s
+plain circ k=7 value=7 pred=7 time=0.2s
+plain circ k=8 value=7 pred=7 time=0.7s
+plain circ k=9 value=8 pred=8 time=2.3s
+plain circ k=10 value=8 pred=8 time=13.9s
+plain circ k=11 value=8 pred=8 time=21.8s
+plain circ k=12 value=8 pred=8 time=5.3s
+plain circ k=13 value=9 pred=9 time=16.4s
+plain circ k=14 value=9 pred=9 time=112.9s
+plain circ k=15 value=9 pred=9 time=189.9s
+plain circ k=16 value=9 pred=9 time=250.2s

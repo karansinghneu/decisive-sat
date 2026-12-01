@@ -1,0 +1,10 @@
+gbound k=4 components=285 violations=0 tight=285
+gbound k=4 components=300 violations=0 tight=300
+gbound k=6 components=292 violations=0 tight=292
+gbound k=6 components=298 violations=0 tight=298
+gbound k=8 components=308 violations=0 tight=303
+gbound k=8 components=302 violations=0 tight=295
+gbound k=10 components=308 violations=0 tight=291
+gbound k=10 components=300 violations=0 tight=289
+gbound k=12 components=324 violations=0 tight=306
+gbound k=12 components=300 violations=0 tight=281

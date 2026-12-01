@@ -13,4 +13,5 @@ venv/
 
 # Local run artefacts
 *.log
+!independent/ladders/*.log
 results/prior_art/explainer_backup_*.html

@@ -277,6 +277,8 @@ footer { padding: 30px 0 60px; color: var(--muted); font-size: 14.5px; }
       <p>On 29 November 2026, the computer calculated the game exactly on more than 5,700 diagrams. "We tested the game on thousands of diagrams" in Section 5b shows the results.</p></div></div>
     <div class="step reveal"><div class="dot">10</div><div class="card"><h3>We wrote the full proof of the main result</h3>
       <p>On 30 November 2026, we replaced the short outline of the main result with a full proof. A computer also checked each step of the proof on 165,240 small cases. It found no errors. Section 6b tells which results have a proof.</p></div></div>
+    <div class="step reveal"><div class="dot">11</div><div class="card"><h3>We proved the ladder formula</h3>
+      <p>Also on 30 November 2026, we wrote a proof of the cut-in-half formula for <b>all</b> round ladders. Before, we had only tests up to 16 steps. A second program calculated the exact values up to 34 steps. This program is separate: it does not use any part of our first program. All values agree with the formula. No expert has checked this proof yet.</p></div></div>
   </div>
 </section>
 
@@ -305,7 +307,7 @@ footer { padding: 30px 0 60px; color: var(--muted); font-size: 14.5px; }
     <li class="reveal"><span class="ic new">★</span><b>A link: that game gives the "edge-ranking number".</b> <span class="badge nf">Not found</span>
       <p>The edge-ranking number is an existing measure of a diagram. Mathematicians studied it before, for other reasons. We found this link ourselves. The 2020 paper of Galesi, Talebanfard and Torán does not state it.</p></li>
     <li class="reveal"><span class="ic new">★</span><b>The formula for round ladders.</b> <span class="badge nf">Not found</span>
-      <p>Papers give formulas for other measures on ladders. Those formulas give different numbers. Our tests show that our formula is correct up to 16 steps.</p></li>
+      <p>Papers give formulas for other measures on ladders. Those formulas give different numbers. Our tests show that our formula is correct up to 34 steps. On 30 November 2026, we also wrote a proof for all ladders (Section 6b).</p></li>
     <li class="reveal"><span class="ic new">★</span><b>A solvable puzzle can need more key switches than its impossible twin.</b> <span class="badge nf">Not found as stated</span>
       <p>Some papers show that solvable dot-and-line puzzles are difficult for other types of solvers. They do not compare the two twins.</p></li>
   </ul>
@@ -337,7 +339,7 @@ footer { padding: 30px 0 60px; color: var(--muted); font-size: 14.5px; }
     <div class="lsteps" aria-label="Ladders with 3 to 16 steps. All values agree with our formula.">
       <span>3<b>✓ 4</b></span><span>4<b>✓ 5</b></span><span>5<b>✓ 6</b></span><span>6<b>✓ 6</b></span><span>7<b>✓ 7</b></span><span>8<b>✓ 7</b></span><span>9<b>✓ 8</b></span><span>10<b>✓ 8</b></span><span>11<b>✓ 8</b></span><span>12<b>✓ 8</b></span><span>13<b>✓ 9</b></span><span>14<b>✓ 9</b></span><span>15<b>✓ 9</b></span><span>16<b>✓ 9</b></span>
     </div>
-    <p class="note">Top: the number of steps. Bottom: the value of the game. ✓: the formula gives the same value. The formula is still not proved for all ladders.</p>
+    <p class="note">Top: the number of steps. Bottom: the value of the game. ✓: the formula gives the same value. Update, 30 November 2026: a second, separate program calculated the values up to 34 steps. All values agree with the formula. The formula now has a proof for all ladders (Section 6b).</p>
   </div>
   <div class="tgrid">
     <div class="card yes reveal"><b class="h">The game when the helper does nothing</b>
@@ -616,7 +618,7 @@ footer { padding: 30px 0 60px; color: var(--muted); font-size: 14.5px; }
     <div class="bars" id="bigBars">
       <div class="row"><span>512 steps: fixed key list</span><div class="track"><div class="fill grey" data-lv="513" data-max="513"></div></div><span class="val">513</span></div>
       <div class="row"><span>512 steps: solvable twin, flexible</span><div class="track"><div class="fill green" data-lv="513" data-max="513"></div></div><span class="val">513</span></div>
-      <div class="row"><span>512 steps: impossible, flexible (at most)</span><div class="track"><div class="fill" data-lv="19" data-max="513"></div></div><span class="val">19</span></div>
+      <div class="row"><span>512 steps: impossible, flexible (exact, proved)</span><div class="track"><div class="fill" data-lv="19" data-max="513"></div></div><span class="val">19</span></div>
     </div>
     <div class="key"><b class="t">Why does the solvable twin use more key switches?</b>To show that a puzzle is impossible, the solver must find one small problem area. To show that a puzzle is solvable, the solver must check every area.</div>
     <p>Part of this result is known. In 2018, Galesi, Talebanfard and Torán found K for impossible dot-and-line puzzles when the solver has no helper. Their answer is a game on the diagram, with cops and a robber. Our result for the basic helper is a small change to their game. We did not find it in the scientific literature, but experts possibly know it. This result alone is too small for a scientific paper. Section 5b gives the results of a second, larger search.</p>
@@ -624,7 +626,7 @@ footer { padding: 30px 0 60px; color: var(--muted); font-size: 14.5px; }
       <ul>
         <li>Take any Tseitin formula on a connected graph. Its smallest strong backdoor for unit propagation is the cyclomatic number (edges − vertices + 1). This is true for solvable and impossible formulas. For the solvable formula, the flexible value is also the cyclomatic number.</li>
         <li>For the impossible formula, the flexible value is the "edge elimination distance to forests" of the graph. With no helper, it is the value of the resolution-depth game of Galesi, Talebanfard and Torán (<a href="https://doi.org/10.1145/3378667">SAT 2018, Theorem 8, and ACM TOCT 2020</a>). This link is known. We also checked it on 60 random graphs. That value is also the edge-ranking number of the graph (the treedepth of its line graph). Galesi, Talebanfard and Torán do not state this second link. We found it in the search of 29 November 2026 (Section 5b).</li>
-        <li>For ladders up to 16 steps, the cut-in-half strategy gives the true smallest value (tests of 29 November 2026, Section 5b). For larger ladders, it gives an upper limit. A general proof does not exist yet.</li>
+        <li>For every round ladder with k ≥ 3 steps, the cut-in-half strategy gives the true smallest value: 2 + ⌈log₂ k⌉ + ⌈log₂(k/3)⌉. (⌈x⌉ is x, rounded up.) The proof (30 November 2026) gives a weight to each part of the diagram that still has loops. After each cut, the worse part keeps at least half of the weight. The proof is in <code>REPORT.md</code>, Section 6 (Theorem C1). No expert has checked this proof yet. A second, separate program calculated the exact values up to 34 steps.</li>
         <li>Lower limit for the flexible value: 1 + ⌈log₂(number of loops)⌉.</li>
       </ul>
     </details>
@@ -646,7 +648,7 @@ footer { padding: 30px 0 60px; color: var(--muted); font-size: 14.5px; }
     <div class="card yes"><b class="h">✓ Proved: the limits of the game</b><p>The game needs at least 1 + ⌈log₂(loops)⌉ cuts and not more than one cut for each loop.</p></div>
     <div class="card yes"><b class="h">✓ Proved: the treewidth limit</b><p>The game value is never smaller than the treewidth minus 1. If the diagram has 2 or more loops, it is never smaller than the treewidth. Proof in <code>REPORT.md</code>, Section 6 (S5).</p></div>
     <div class="card yes"><b class="h">✓ Proved: the friendship diagram</b><p>Triangles that share one dot need one cut for each triangle, although the treewidth is only 2.</p></div>
-    <div class="card obs"><b class="h">◐ Tested, not proved: the ladder formula</b><p>The cut-in-half formula gives the exact value for round ladders up to 16 steps. A proof for all ladders does not exist yet.</p></div>
+    <div class="card yes"><b class="h">✓ Proved: the ladder formula</b><p>For a round ladder with k steps, the game needs exactly 2 + ⌈log₂ k⌉ + ⌈log₂(k/3)⌉ cuts (⌈x⌉ is x, rounded up). This is approximately 2 × log₂ k. The cut-in-half strategy is the best strategy. Proof in <code>REPORT.md</code>, Section 6 (Theorem C1), written on 30 November 2026. <b>No expert has checked this proof yet.</b> A second, separate program calculated the exact values up to 34 steps. All values agree.</p></div>
     <div class="card obs"><b class="h">? Not known: is the result new?</b><p>We did not find these results in the scientific literature. Only an expert can confirm that they are new. Mathematics cannot answer this question.</p></div>
   </div>
   <p class="note reveal">The proof has one small condition: a line must connect two different dots. A line that goes from a dot back to the same dot (a "self-loop") is not permitted. Our program never makes such lines.</p>
@@ -657,8 +659,10 @@ footer { padding: 30px 0 60px; color: var(--muted); font-size: 14.5px; }
   <div class="card reveal">
     <ol>
       <li>Ask an expert on dot-and-line puzzles to check our search for earlier research (Section 5b).</li>
-      <li>Write mathematical proofs for the patterns in the data. An example: the cut-in-half pattern for all ladders. Tests show it for ladders up to 16 steps. A proof for all ladders does not exist yet. Another example: an upper limit from treewidth for diagrams in which each dot has few lines. (The main result and the lower limit from treewidth now have proofs. Section 6b tells more.)</li>
-      <li>If the results are new, write a short note about them. For a scientific paper, a stronger result is necessary, for example an exact formula for all ladders.</li>
+      <li>Ask an expert to check the proof of the ladder formula. Nobody outside this work has read it yet.</li>
+      <li>Write mathematical proofs for the patterns in the data. An example: an upper limit from treewidth for diagrams in which each dot has few lines. (The main result, the lower limit from treewidth and the ladder formula now have proofs. Section 6b tells more.)</li>
+      <li>Find out if it is difficult for a computer to calculate the game value for all diagrams. In technical words: is this calculation "NP-hard"? We did not find the answer in the scientific literature.</li>
+      <li>If the results are new, write a short note about them. The exact formula for all ladders now has a proof. This makes a note stronger.</li>
       <li>Stop the work on P versus NP. This direction gives no new method.</li>
     </ol>
     <p>For experts: the file <code>REPORT.md</code> contains all technical details, the data and more than 60 references.</p>
@@ -666,7 +670,7 @@ footer { padding: 30px 0 60px; color: var(--muted); font-size: 14.5px; }
   <h3>Limits of this work</h3>
   <div class="card reveal">
     <ul>
-      <li>Our program can test only small puzzles, with up to approximately 22 switches. For dot-and-line puzzles, a faster program calculated the game on diagrams with up to 48 lines. It did not finish on some large diagrams.</li>
+      <li>Our program can test only small puzzles, with up to approximately 22 switches. For dot-and-line puzzles, a faster program calculated the game on diagrams with up to 48 lines. It did not finish on some large diagrams. A second program calculated round ladders with up to 102 lines (34 steps).</li>
       <li>We tested four types of helpers. Real solvers also learn from their mistakes. We did not test this.</li>
       <li>Some of our searches give only lower limits. The true values can be larger.</li>
       <li>For some scientific papers, we checked only the title, the authors and the year.</li>
@@ -731,6 +735,7 @@ footer { padding: 30px 0 60px; color: var(--muted); font-size: 14.5px; }
   <p>Updated on 27 October 2026: Result 6 has an update about the Exponential Time Hypothesis.</p>
   <p>Updated on 29 November 2026: new Section 5b (a search for earlier research) and two corrections in "Limits of this work".</p>
   <p>Updated again on 29 November 2026: tests of the game on thousands of diagrams (Section 5b).</p>
+  <p>Updated on 30 November 2026: a full proof of the main result, and a proof of the ladder formula (Sections 5, 5b, 6b and 7).</p>
 </footer>
 
 <script>

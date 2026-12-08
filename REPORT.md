@@ -751,18 +751,27 @@ lacks, both candidates for upstreaming.
    auxiliary-variable gate encoding the auxiliary variables carry their own obstructions and the bound
    need not survive.
 3. *This bounds decisive information, not proof size.* `sb_gauss`/`cov` bound the size of a
-   **backdoor** (a decisive set), not the length of a Res(⊕) refutation. A separate investigation shows
-   the two come apart sharply: these nonlinearly-perturbed formulas are in fact *easy* for Res(⊕) (= a
-   CDCL + Gaussian-elimination solver) — bounded-degree perturbed Tseitin has polynomial-size Res(⊕)
-   refutations, controlled by a projection dimension `D(G, W)` strictly smaller than `cov` (e.g. the
-   friendship graph has `cov = 2k − 1` but `D = k`). So Theorem 4.10 is a statement about *decisive
-   information* in the sense of this report, consistent with §4.8's "large K but easy", and must **not**
-   be read as a proof-complexity hardness claim. The hard-for-Res(⊕) frontier lies in *lifting* (fresh
-   gadget variables), not variable-reusing perturbation.
+   **backdoor** (a decisive set), not the length of a Res(⊕) refutation (= a CDCL + Gaussian-elimination
+   solver), and the two come apart. When the nonlinear structure is *small* — residual projection
+   dimension `D(G, W) = O(log n)`, e.g. `O(1)` nonlinear vertices — `T(G, χ, W)` has polynomial-size
+   Res(⊕) refutations despite large `cov` (friendship graph: `cov = 2k − 1` but `D = k`). But
+   perturbation is **not** uniformly easy: a full stifling lift `Ts_G ∘ g` (each edge replaced, in the
+   direct encoding, by a constant-size non-affine gadget — itself a bounded-degree *multigraph*
+   perturbation) needs tree-like Res(⊕) size `2^{Θ(g_edgeless(G))}`, i.e. `2^{Θ(n)}` on expanders,
+   where `g_edgeless` is this report's edge-ranking / line-graph-treedepth parameter (§4.4(3), §8.1).
+   So the decisive parameter governing *tree-like* Res(⊕) hardness of lifted/perturbed Tseitin is
+   `g_edgeless` (= `dt_none`), not `cov` — and "lifting" is a special case of perturbation, not a
+   separate regime. Theorem 4.10 is therefore a statement about *decisive information* in the sense of
+   this report, consistent with §4.8's "large K but easy", and must **not** be read as a proof-complexity
+   hardness claim either way. (The tree-like lower bound specializes Chattopadhyay–Mande–Sanyal–Sherif,
+   ITCS 2023, Thm 1.2; whether *any* bounded-degree perturbed Tseitin is hard for full dag-like Res(⊕)
+   is open.)
 
 Provenance: the pencil proof and exhaustive small-graph corroboration are in the companion
 investigation (`investigations/characterize-how-injecting-nonlinear-vertex-cons/`); the Res(⊕)
-negative result is in `investigations/hard-instances-for-up-gauss-resolution-over-parities/`.
+collapse result is in `investigations/hard-instances-for-up-gauss-resolution-over-parities/`, and the
+tree-like `g_edgeless` characterization (with lifting ⊆ perturbation) in
+`investigations/decisive-parameter-lower-bound-lifted-tseitin/`.
 
 ---
 

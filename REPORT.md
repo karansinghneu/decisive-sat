@@ -28,6 +28,14 @@ Exact values were recomputed to k = 34 (segments to L = 36) by a second solver w
 (`independent/ladders/`). Pointers updated in §1, §4.6, §5.5, §5.10, §8, §8.1 and §9; S4's lower
 bound is superseded.*
 
+*Updated 2026-12-07: new §4.10 extends Theorem 4.4's `sb_gauss = 0` to Tseitin systems with
+non-affine ("nonlinear") vertex constraints: when every nonlinear vertex lies on the 2-core,
+`sb_gauss ≤ cov(G, W)` (a 2-core edge-covering number), with the single-vertex law
+`sb_gauss ≤ min(d_v − 1, c)`. This extension has been **fully machine-checked in Lean 4 / Mathlib
+(0 `sorry`s, standard axioms only)**; a companion development is in `decisive_sat_lean/`. Honest
+scope and a separate negative result (the bound does **not** transfer to Res(⊕) proof size) are stated
+in §4.10.*
+
 ---
 
 ## Contents
@@ -696,6 +704,65 @@ What exactly is matched matters, so each construction states its invariants.
 * **SAT is not easier than UNSAT under UP-depth.** The satisfiable Tseitin twin needs `c` adaptive
   decisions, while its unsatisfiable twin on a ladder needs only O(log c). Refutation can localize to
   one bad region; certification of satisfaction must touch every region.
+
+### 4.10 Extension: nonlinear perturbation of the parity system (proved; machine-checked in Lean)
+
+Theorem 4.4 characterises the *pure* parity system, where `sb_gauss = 0` because the whole formula is
+one GF(2) system that Gaussian elimination decides. What happens when a *few of the vertex constraints
+are not parities*? Replace the XOR at a chosen set `W ⊆ V` of vertices by an arbitrary **non-affine**
+Boolean function of that vertex's incident edges, keeping the direct ("forbid") CNF encoding and the
+same edge variables; call the result `T(G, χ, W)` (so `T(G, χ, ∅)` is the Tseitin formula of §4.4).
+This is the natural "a puzzle whose rules are *mostly* linear" object. Write `C` for the 2-core edge
+set, `d_v` for the number of `v`'s incident edges in `C`, and define the **2-core covering number**
+
+> `cov(G, W) = min { |S| : S ⊆ C and every v ∈ W has ≤ 1 incident 2-core edge outside S }`
+
+(equivalently, `S` deletes `≥ d_v − 1` of each nonlinear vertex's `d_v` incident 2-core edges). The
+engine is UP + GF(2) Gaussian elimination, and `sb_gauss` is its strong-backdoor number as in §4.4 Part 4.
+
+> **Theorem 4.10 (2-core cover bound).** If every nonlinear vertex lies on the 2-core
+> (`W ⊆ V(2\text{-core})`), then `sb_gauss(T(G, χ, W)) ≤ cov(G, W)` for every charge `χ`, in the direct
+> encoding. (The case `W = ∅` recovers `sb_gauss = 0` of Theorem 4.4.)
+>
+> **Corollary 4.10 (one nonlinear vertex).** For `W = {v}` with `v` on the 2-core,
+> `cov(G, {v}) = d_v − 1`, so `sb_gauss ≤ d_v − 1`; and for connected `G`, `sb_gauss ≤ min(d_v − 1, c)`.
+
+The mechanism is Lemma 4.4-style peeling plus a local criterion: at a conflict-free UP fixpoint every
+surviving clause sits at a vertex of free degree `≥ 2`; fixing `cov(G, W)` edges forces every nonlinear
+vertex down to free degree `≤ 1` (where its residual is affine), after which Gaussian elimination
+decides the branch. A single nonlinear 2-core vertex of degree `d` therefore makes `min(d − 1, c)`
+Gaussian-backdoor variables *decisive* — the first point at which the pure-parity `sb_gauss = 0`
+breaks.
+
+**Machine-checked.** Theorem 4.10 and Corollary 4.10, with their kernels (the affine-residual
+criterion and the hanging-tree peeling lemma), are formalised in Lean 4 + Mathlib with **zero
+`sorry`s**; `#print axioms` reports only `propext`, `Classical.choice`, `Quot.sound`. The formalisation
+found no error, and in particular confirmed the one step the pencil proof flagged as least certain (the
+simple-graph distinctness of free-edge sets). The development (`decisive_sat_lean/`) also builds, from
+scratch, a 2-core peeling API and a forest-leaf lemma (`IsAcyclic.exists_degree_one`) that Mathlib
+lacks, both candidates for upstreaming.
+
+**Honest scope (three caveats).**
+1. *The 2-core hypothesis is necessary.* Without `W ⊆ V(2\text{-core})` the bound is false: a nonlinear
+   vertex on a hanging tree can go vacuous and "strand" an edge, so neither `cov` nor `c` bounds
+   `sb_gauss` in general (explicit witnesses: a two-triangles-plus-tail graph with `sb_gauss = 2 > 1`,
+   and a 4-edge path of AND-vertices with `sb_gauss = 1 > 0`).
+2. *Encoding-specific.* The proof uses the direct (no-auxiliary-variable) encoding; under an
+   auxiliary-variable gate encoding the auxiliary variables carry their own obstructions and the bound
+   need not survive.
+3. *This bounds decisive information, not proof size.* `sb_gauss`/`cov` bound the size of a
+   **backdoor** (a decisive set), not the length of a Res(⊕) refutation. A separate investigation shows
+   the two come apart sharply: these nonlinearly-perturbed formulas are in fact *easy* for Res(⊕) (= a
+   CDCL + Gaussian-elimination solver) — bounded-degree perturbed Tseitin has polynomial-size Res(⊕)
+   refutations, controlled by a projection dimension `D(G, W)` strictly smaller than `cov` (e.g. the
+   friendship graph has `cov = 2k − 1` but `D = k`). So Theorem 4.10 is a statement about *decisive
+   information* in the sense of this report, consistent with §4.8's "large K but easy", and must **not**
+   be read as a proof-complexity hardness claim. The hard-for-Res(⊕) frontier lies in *lifting* (fresh
+   gadget variables), not variable-reusing perturbation.
+
+Provenance: the pencil proof and exhaustive small-graph corroboration are in the companion
+investigation (`investigations/characterize-how-injecting-nonlinear-vertex-cons/`); the Res(⊕)
+negative result is in `investigations/hard-instances-for-up-gauss-resolution-over-parities/`.
 
 ---
 

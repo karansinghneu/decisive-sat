@@ -4,7 +4,11 @@ Exact small-instance experiments for the question: *how much variable informatio
 fixed before a SAT/UNSAT outcome is inevitable?*  The research report is in
 [`REPORT.md`](REPORT.md).
 
-Everything is pure Python (3.11+) with `numpy` and `networkx`; `pytest` for tests.
+A companion Lean 4 / Mathlib development machine-checking the nonlinear-perturbation result of
+REPORT §4.10 (Theorem 4.10 and Corollary 4.10, with Lemma D and Lemma Peel; 0 `sorry`s) is in
+[`lean/`](lean/) — see [`lean/STATUS.md`](lean/STATUS.md).
+
+Everything else is pure Python (3.11+) with `numpy` and `networkx`; `pytest` for tests.
 An interactive, animated guide for first-time readers (no mathematics or computer science background
 assumed), written in ASD-STE100 style, is in [`explainer.html`](explainer.html) (a single self-contained
 file; open it in any browser).

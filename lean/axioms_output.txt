@@ -1,0 +1,10 @@
+Output of `lake env lean DecisiveSat/Axioms.lean` (Lean v4.36.0 / Mathlib v4.36.0).
+A sorry-free result depends only on [propext, Classical.choice, Quot.sound]; a result using
+`sorry` would also list `sorryAx`. None do.
+
+'DecisiveSat.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisiveSat.cor2_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisiveSat.cor2_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisiveSat.cor2_c_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisiveSat.lemmaD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisiveSat.lemmaPeel' depends on axioms: [propext, Classical.choice, Quot.sound]

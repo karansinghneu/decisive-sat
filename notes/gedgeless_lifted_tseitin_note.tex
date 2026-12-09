@@ -1,0 +1,208 @@
+% DRAFT (2026-12-08) -- companion note to decisive-sat REPORT.md. Not yet independently
+% refereed; the dag-like paragraph in Section 4 references an investigation that is not yet
+% audited. The tree-like lower bound is cited (CMSS), not original to this note.
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{remark}{Remark}
+
+\newcommand{\gedge}{g_{\mathrm{edgeless}}}
+\newcommand{\dtnone}{\mathrm{dt}_{\mathrm{none}}}
+\newcommand{\cov}{\mathrm{cov}}
+\newcommand{\Ts}{\mathrm{Ts}}
+\newcommand{\Res}{\mathrm{Res}}
+\newcommand{\PDT}{\mathrm{PDTsize}}
+\newcommand{\DT}{\mathrm{DT}}
+
+\title{The tree-like \textup{Res}$(\oplus)$ size of a lifted Tseitin formula\\
+is $2^{\Theta(\gedge)}$, and lifting is a special case of perturbation}
+\author{Karan Singh\\ Independent researcher}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Chattopadhyay, Mande, Sanyal and Sherif (ITCS 2023) showed that composing an unsatisfiable formula with
+a constant-size \emph{stifling} gadget lifts its deterministic decision-tree complexity to the
+parity-decision-tree size of the search problem, equivalently the tree-like $\Res(\oplus)$ refutation
+size. We record two small, self-contained consequences for Tseitin formulas. First, the base measure
+that the lift transfers is, for odd-charge Tseitin on a graph $G$, exactly $\gedge(G)$ --- the
+edge-deletion (edge-ranking) game value, equivalently the treedepth of the line graph $L(G)$ --- so the
+tree-like $\Res(\oplus)$ size of the lift $\Ts_G\circ g$ is $2^{\Theta(\gedge(G))}$, which is
+$2^{\Theta(n)}$ on bounded-degree expanders. The upper bound is recorded here; the lower bound is the
+cited theorem. Second, in the direct (auxiliary-variable-free) CNF encoding the lift $\Ts_G\circ g$ is
+\emph{literally the same formula} as a Tseitin formula with non-linear vertex constraints (a
+``perturbed'' Tseitin) on a bounded-degree multigraph. Hence gadget lifting is the special case of
+non-linear perturbation in which every vertex carries a parity-of-gadgets constraint, and the intuition
+that reusing variables (perturbation) is easy while introducing fresh gadget variables (lifting) is hard
+is a false dichotomy. The controlling parameter is not the Gaussian backdoor size $\cov$ but $\gedge$.
+\end{abstract}
+
+\section{Setup}
+
+Let $G=(V,E)$ be connected with a charge $\chi:V\to\{0,1\}$ of odd total weight, so the Tseitin formula
+$\Ts_{G,\chi}$ (one GF$(2)$ parity constraint $\bigoplus_{e\ni v} x_e=\chi(v)$ per vertex, written in
+CNF) is unsatisfiable. We use the \emph{direct forbid} encoding: a vertex constraint
+$h_v:\{0,1\}^{U_v}\to\{0,1\}$ on its incident edge variables $U_v$ contributes one clause for each
+rejecting pattern, the clause false only at that pattern.
+
+$\Res(\oplus)$ (resolution over parities / Res-Lin) is the proof system whose lines are linear clauses
+(disjunctions of GF$(2)$ affine equations); it is the proof system underlying a CDCL solver augmented
+with Gaussian elimination. By Itsykson--Sokolov the \emph{tree-like} $\Res(\oplus)$ refutation size of a
+formula $\varphi$ equals $\PDT(S_\varphi)$, the minimum number of leaves of a parity decision tree that
+solves the false-clause search problem $S_\varphi$.
+
+For a gadget $g:\{0,1\}^b\to\{0,1\}$ with $b=O(1)$, the \emph{lift} $\varphi\circ g$ replaces each
+variable $x_i$ by a fresh block $z_i\in\{0,1\}^b$ with logical value $g(z_i)$ and expands each clause
+accordingly. Following CMSS (Def.~1.1), a gadget is \emph{$k$-stifled} if for every set $S$ of at most
+$k$ input bits and every target value $b\in\{0,1\}$, some assignment to the remaining bits forces
+$g\equiv b$ regardless of the bits in $S$. Majority ($\mathrm{MAJ}_3$), indexing ($\mathrm{IND}_3$) and
+inner-product ($\mathrm{IP}_4$) are $1$-stifled, and $k=1$ is all the bound below needs.
+
+We use three facts about the base Tseitin measure, all from the companion report
+(\texttt{decisive\_sat}, Theorem~4.4(3) and \S8.1), none new here:
+\begin{equation}\label{eq:param}
+\DT(S_{\Ts_{G,\chi}}) \;=\; \dtnone(G) \;=\; \gedge(G) \;=\; \chi'_r(G) \;=\; \mathrm{treedepth}(L(G)),
+\end{equation}
+where $\DT$ is deterministic single-variable decision-tree depth of the search problem, $\dtnone$ is the
+minimum depth of a decision tree all of whose leaves falsify a clause, $\gedge$ is the
+Galesi--Talebanfard--Tor\'an edge-deletion game value, $\chi'_r$ is the edge-ranking number, and $L(G)$
+is the line graph. For bounded-degree expanders $\gedge(G)=\Theta(n)$.
+
+\section{The tight exponent}
+
+\begin{theorem}[upper bound; recorded here]\label{thm:ub}
+For any gadget $g$ of size $b=O(1)$,
+$\;\PDT(S_{\Ts_G\circ g}) \le 2^{\,b\cdot \DT(S_{\Ts_G})} = 2^{\,b\,\gedge(G)}$.
+\end{theorem}
+
+\begin{proof}
+Fix a depth-$D$ deterministic decision tree $T^\ast$ over the edge variables solving $S_{\Ts_G}$, where
+$D=\DT(S_{\Ts_G})$. Build a parity decision tree $T'$ over the gadget variables by simulating $T^\ast$:
+whenever $T^\ast$ queries $x_e$, $T'$ reads the whole block $z_e$ with $b$ weight-one (hence legal)
+parity queries, computes $x_e:=g(z_e)$, and descends. Then $T'$ has depth $\le bD$ and $\le 2^{bD}$
+leaves. At a leaf, $T^\ast$ outputs a clause $C_\beta$ of $\Ts_G$ falsified along the path; a forbid
+clause is falsified only when \emph{all} its variables are fixed, so $T'$ has read every bit of the
+blocks of that vertex's incident edges, pinning them to a pattern $q$ with $g(q_{e_i})=\beta_i$. Then
+$\bigoplus_i g(q_{e_i})=\bigoplus_i\beta_i\neq\chi(v)$, so the corresponding forbid clause of
+$\Ts_G\circ g$ is falsified on the whole leaf. Hence $T'$ solves $S_{\Ts_G\circ g}$.
+\end{proof}
+
+\begin{theorem}[tight size; lower bound cited]\label{thm:tight}
+For any constant-size stifling gadget $g$,
+\[
+2^{\Omega(\gedge(G))} \;\le\; \text{\textup{tree-like }}\Res(\oplus)(\Ts_G\circ g) \;\le\; 2^{\,b\,\gedge(G)},
+\qquad\text{so it is } 2^{\Theta(\gedge(G))}.
+\]
+On bounded-degree expanders this is $2^{\Theta(n)}$.
+\end{theorem}
+
+\begin{proof}
+The upper bound is Theorem~\ref{thm:ub} together with the Itsykson--Sokolov identity. For the lower
+bound, CMSS (ITCS 2023, Thm.~1.2) give $\PDT(S_{\Ts_G}\circ g)\ge 2^{k\cdot\DT(S_{\Ts_G})}$ for a
+$k$-stifled $g$. For the direct forbid encoding the two search problems coincide,
+$S_{\Ts_G\circ g}=S_{\Ts_G}\circ g$ (a gadget assignment $z$ falsifies a lifted clause iff $g(z)$
+falsifies the corresponding base clause --- Proposition~\ref{prop:identity}), and by Itsykson--Sokolov
+$\text{tree-like }\Res(\oplus)(\varphi)=\PDT(S_\varphi)$. With \eqref{eq:param} and $k\ge1$ this gives
+$2^{\Omega(\gedge(G))}$. This direction is cited, not reproved.
+\end{proof}
+
+So the parameter that governs tree-like $\Res(\oplus)$ hardness of the lift is $\gedge$, the
+deterministic search complexity of the \emph{base} Tseitin --- not the Gaussian backdoor size $\cov$
+(the $2$-core covering number of the companion report, Theorem~4.10). The two can differ
+\emph{exponentially}: for the cycle $C_n$ with every vertex non-linear ($W=V$),
+$\cov(C_n,V)=\lceil n/2\rceil=\Theta(n)$ (one must delete edges until the survivors form a matching, i.e.
+until every vertex has at most one free incident edge), whereas $\gedge(C_n)=\Theta(\log n)$ (the line
+graph of a cycle is a cycle, whose treedepth is $\Theta(\log n)$). So $\cov$ overestimates the tree-like
+exponent. (On the friendship graph $F_k$, by contrast, $\cov$ and $\gedge$ are both $\Theta(k)$, so it
+does \emph{not} separate them.)
+
+\section{Lifting is a special case of perturbation}
+
+A \emph{perturbed} Tseitin $T(G',\chi',W')$ replaces the GF$(2)$ constraint at each $v\in W'$ by an
+arbitrary non-affine Boolean constraint on the incident edge variables, in the same direct encoding.
+
+\begin{proposition}[encoding identity; proved]\label{prop:identity}
+Let $G'$ be the multigraph obtained from $G$ by replacing each edge by $b$ parallel edges, and give each
+vertex $v$ the constraint $h_v^{\circ g}(z):=\big[\bigoplus_{e\ni v} g(z_e)=\chi(v)\big]$. Then
+$\Ts_G\circ g$ and $T(G',\chi,W'=V)$ are the same CNF: identical variables and identical clauses.
+\end{proposition}
+
+\begin{proof}
+Both are over the $b\,|E|$ variables $\{z_e^{(j)}\}$. At a vertex $v$ with $G$-incident edges
+$e_1,\dots,e_d$: the perturbed formula forbids exactly the patterns $z$ with
+$\bigoplus_i g(z_{e_i})\neq\chi(v)$. For the lift, each wrong-parity base clause $C_\beta$
+($\bigoplus_i\beta_i\neq\chi(v)$) expands to the forbid clauses $\{z: g(z_{e_i})=\beta_i\ \forall i\}$,
+and the union over all wrong-parity $\beta$ is $\{z:\bigoplus_i g(z_{e_i})\neq\chi(v)\}$, since every $z$
+maps to exactly one $\beta=(g(z_{e_i}))_i$. The two clause sets coincide at every vertex.
+\end{proof}
+
+$G'$ has maximum degree $b\cdot\Delta(G)=O(1)$; each $h_v^{\circ g}$ is non-affine when $g$ is; and
+$T(G',\chi,V)$ is unsatisfiable when $\chi$ is odd. Combining with Theorem~\ref{thm:tight}:
+
+\begin{corollary}\label{cor:nodichotomy}
+There is an explicit family of \emph{bounded-degree, every-vertex-non-affine perturbed Tseitin}
+formulas requiring tree-like $\Res(\oplus)$ size $2^{\Omega(n)}$. Consequently ``variable-reusing
+perturbation is easy, fresh-variable lifting is hard'' is not a dichotomy: by
+Proposition~\ref{prop:identity}, lifting \emph{is} perturbation, namely the case of a $b$-fold parallel
+multigraph with parity-of-gadgets constraints.
+\end{corollary}
+
+\section{Scope and honesty}
+
+\begin{itemize}
+\item The substantive (exponential lower-bound) direction of Theorem~\ref{thm:tight} is the cited CMSS
+theorem; it is not reproved here. The contributions of this note are (i) the matching upper bound
+recorded in Theorem~\ref{thm:ub} --- elementary, and essentially CMSS's depth-tightness observation
+$\PDT(f\circ\mathrm{IND})\le \DT(f)\cdot O(1)$ transported to size and to any constant stifling gadget
+--- (ii) identifying the exponent as exactly $\gedge$, the edge-ranking number / treedepth of the line
+graph, sharper than a treewidth framing, and (iii) the encoding identity of
+Proposition~\ref{prop:identity} and the reframing it forces (Corollary~\ref{cor:nodichotomy}).
+\item Everything above concerns \emph{tree-like} $\Res(\oplus)$. The \emph{dag-like} case is open, and we
+can locate the difficulty. The formula is not inherently hard: $\Ts_G\circ g$ has a constant-degree,
+polynomial-size Polynomial Calculus refutation over GF$(2)$. Each vertex's forbid clauses involve only
+the $O(1)$ gadget variables of its incident edges, so from the clause polynomials of the forbid encoding
+PC derives the vertex polynomial $P_v=\big(\bigoplus_{e\ni v} g(z_e)\big)\oplus\chi(v)$ in $O(1)$ steps
+of degree $O(1)$, and $\bigoplus_{v} P_v\equiv 1$ by the Tseitin double count (each edge's $g(z_e)$
+cancels between its two endpoints, the charges sum to $1$). So any $\Res(\oplus)$ hardness must come from
+$\Res(\oplus)$'s restriction to \emph{linear} clauses, not from the formula. For the concrete stifling
+gadgets $\mathrm{MAJ}_3$, $\mathrm{IND}_3$, $\mathrm{IP}_4$ we checked exhaustively that $g$ is constant
+only on affine subspaces of codimension $\ge 2$, so no single linear clause equals ``$g(z_e)=b$'' and the
+constraint is inert under Gaussian elimination; the \emph{canonical} collapse route that makes plain
+Tseitin easy therefore does not directly apply. This is specific to these gadgets --- non-affineness
+alone does not suffice (the AND gadget is non-affine yet constant on a codimension-$1$ subspace) --- and
+it is \emph{not} a lower bound, since it does not exclude other dag-like refutations. The open question
+thereby reduces to a single named missing ingredient: a constant-gadget GF$(2)$-lifting theorem
+transferring the base bound $\gedge(G)=\Omega(n)$ to unrestricted-depth dag-like $\Res(\oplus)$
+(equivalently, a size--dimension tradeoff for $\Res(\oplus)$ surviving unrestricted line reuse). The
+dag-like liftings we are aware of use a \emph{growing} $\Omega(\log n)$ gadget (e.g. the inner-product
+gadget of arXiv:2507.23008), so this remains at the frontier; whether any bounded-degree perturbed
+Tseitin is hard for general dag-like $\Res(\oplus)$ is left open.
+\item The identity in Proposition~\ref{prop:identity} needs the direct forbid encoding and multigraphs,
+both already part of the perturbed-Tseitin definition. Under an auxiliary-variable gadget encoding it is
+a logical equivalence rather than clause equality.
+\item Exhaustive checks (equal clause sets; agreement of the two independent computations of $\gedge$ and
+$\DT(S_{\Ts_G})$; the codimension-$2$ rigidity of the three named gadgets) were run only for small graphs
+and fixed gadget instances; the easy-versus-hard separation is asymptotic and is not visible at those
+sizes.
+\end{itemize}
+
+\paragraph{References.}
+A.~Chattopadhyay, N.~Mande, S.~Sanyal, S.~Sherif. \emph{Lifting to parity decision trees via stifling.}
+ITCS 2023 (arXiv:2211.17214). ---
+D.~Itsykson, D.~Sokolov. \emph{Lower bounds for splittings by linear combinations.} MFCS 2014 /
+Ann.\ Pure Appl.\ Logic 171 (2020). ---
+N.~Galesi, N.~Talebanfard, J.~Tor\'an. \emph{Cops-robber games and the resolution of Tseitin formulas.}
+ACM Trans.\ Comput.\ Theory 12 (2020). ---
+K.~Efremenko, D.~Itsykson. \emph{Lower bounds for bounded-depth Res($\oplus$).} 2025 (arXiv:2507.23008).
+---
+K.~Singh. \emph{Decisive information for Tseitin formulas}, companion report, 2026
+(\texttt{github.com/karansinghneu/decisive-sat}; Theorem~4.4, \S4.10, \S8.1).
+
+\end{document}

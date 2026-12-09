@@ -5,23 +5,23 @@ import DecisiveSat.Forest
 /-!
 # Layer C: Lemma D, Lemma Peel, Theorem 1, Corollary 2
 
-This file proves the main deliverables. Three results are **sorry-free**:
+This file proves the main deliverables, all **sorry-free** (verified by `#print axioms`:
+only `propext`, `Classical.choice`, `Quot.sound` — see `Axioms.lean`):
 
 * `UPReaches_extends`      — UP only adds assignments (monotonicity).
 * `exists_UP_fixpoint`     — UP terminates at a fixpoint (each step assigns a new variable).
-* `cov_singleton` (Layer A) and `theorem1`/`cor2_i` **modulo** the two hard kernels below.
+* `lemmaPeel`, `lemmaD`    — the two kernels (see below), now fully proved.
+* `theorem1`, `cor2_i`, `cor2_ii`, `cor2_c_bound` — the main bounds, assembled from the kernels.
 
-Two kernels are isolated as named lemmas with `sorry` (see `STATUS.md` for the precise
-audit finding):
+The two kernels were earlier isolated as the only `sorry`s (see `STATUS.md`); both are now
+proved here, using structure built from scratch because Mathlib lacks it:
 
-* `lemmaPeel` — needs the 2-core **hanging-forest** decomposition (every component of the
-  free tree edges has a non-root leaf), which is not in Mathlib.
-* `lemmaD`    — needs the **residual-clause / parity-class** computation (the free-literal
+* `lemmaPeel` — the 2-core **hanging-forest** peeling, from `TwoCore.lean`.
+* `lemmaD`    — the **residual-clause / parity-class** computation (the free-literal
   reductions of a linear vertex's surviving clauses form a complete parity class, and
   distinct high-free-degree vertices have distinct free-edge sets in a simple graph).
 
-`theorem1` and `cor2_i` are assembled **sorry-free from** `lemmaPeel` + `lemmaD`, so the
-logical reduction is machine-checked; only those two kernels remain.
+`theorem1` and `cor2_i` are assembled **sorry-free from** `lemmaPeel` + `lemmaD`.
 -/
 
 open Finset Function SimpleGraph
@@ -144,7 +144,7 @@ lemma isStrongBackdoor_univ (φ : CNF α) : IsStrongBackdoor φ Finset.univ := b
 lemma sbGauss_le_card (φ : CNF α) : sbGauss φ ≤ Fintype.card α :=
   Nat.sInf_le ⟨Finset.univ, isStrongBackdoor_univ φ, by simp⟩
 
-/-! ### The two hard kernels (audit findings: isolated `sorry`s) -/
+/-! ### The two kernels (former audit `sorry`s, now proved sorry-free) -/
 
 variable {V : Type*} [Fintype V] [DecidableEq V]
 variable (G : SimpleGraph V) [DecidableRel G.Adj]
@@ -324,18 +324,17 @@ theorem cor2_i (χ : V → Bool) (v : V) (hv : inTwoCore G v) (h : V → (Sym2 V
 graph, `sb_gauss ≤ c`. (Connectedness is needed: `c = |E| − |V| + 1` equals the size of a
 feedback edge set only when `G` is connected.)
 
-AUDIT STATUS (the one remaining `sorry`). The proof: a feedback edge set `S = E ∖ T` for a
+The proof (now sorry-free): a feedback edge set `S = E ∖ T` for a
 spanning tree `T` (`Connected.exists_isTree_le`, `|S| = c`) is a strong backdoor. For any
 `α : S → {0,1}`, UP reaches a fixpoint `β` whose free edges `FE` lie in `T` (hence form a
 forest). If `v` had free degree ≥ 2 then — since every *linear* vertex of free degree 1 would
 force (`hasUnit_of_linear_freeDeg_one`), so none exists — **no** vertex would have `FE`-degree
 1; but a nonempty forest has a leaf (a degree-1 vertex), contradiction. So `freeDeg v ≤ 1`
-and `lemmaD` decides. The single missing piece is **forest leaf existence** for the
-disconnected free-edge forest `FE`, bridged to the `Finset` degree `degIn`. Mathlib has the
-*tree* leaf (`IsTree.exists_vert_degree_one_of_nontrivial`) but not the disconnected-forest
-version nor the `fromEdgeSet`-degree bridge; wiring these is a separate, self-contained
-~150–250-line development (the `2-core` peeling theory of `TwoCore.lean`, used for Theorem 1,
-does not supply it). Isolated here; everything else in the file is sorry-free. -/
+and `lemmaD` decides. The required **forest leaf existence** (for the disconnected free-edge
+forest `FE`, bridged to the `Finset` degree `degIn`) is supplied by `Forest.lean`
+(`IsAcyclic.exists_degree_one`), built here because Mathlib has only the *tree* leaf
+(`IsTree.exists_vert_degree_one_of_nontrivial`), not the disconnected-forest version nor the
+`fromEdgeSet`-degree bridge. -/
 theorem cor2_c_bound (χ : V → Bool) (v : V) (h : V → (Sym2 V → Bool) → Bool)
     (hG : G.Connected) :
     (sbGauss (Tformula G χ {v} h) : ℤ) ≤ cyclomatic G := by

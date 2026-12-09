@@ -4,7 +4,9 @@ An independent, machine-checked (Lean 4 + Mathlib) audit of the main results of
 `investigations/.../theory/GAUSS_COVER_PROOF.md` — the target `GC_K1` / "Corollary 2"
 and its dependencies (Lemma D, Lemma Peel, Theorem 1).
 
-> **Audit bottom line.** `GC_K1` and all its dependencies are **fully machine-checked, with
+> **Audit bottom line.** `GC_K1` (the paper's name for the result; in Lean it is `theorem1`
+> together with `cor2_i`/`cor2_ii`/`cor2_c_bound`) and all its dependencies are **fully
+> machine-checked, with
 > zero `sorry`s** (`lake build` reports no `sorry`; `#print axioms` shows `theorem1`, `cor2_i`,
 > `cor2_ii`, `cor2_c_bound`, `lemmaD`, `lemmaPeel` depend only on
 > `propext`/`Classical.choice`/`Quot.sound`). The formalization found **no mathematical error**
@@ -18,7 +20,8 @@ and its dependencies (Lemma D, Lemma Peel, Theorem 1).
 * Lean `v4.36.0`, Mathlib pinned to tag `v4.36.0` (prebuilt `.olean` cache via
   `lake exe cache get`). Toolchain installed with `elan`.
 * Build: `lake build` (from this directory, with `~/.elan/bin` on `PATH`). First build loads
-  the Mathlib cache; our five files compile in ~3–4 min total.
+  the Mathlib cache; our eight files (seven `DecisiveSat/` modules + the `DecisiveSat.lean`
+  root) compile in ~3–4 min total.
 * Axiom check: `lake env lean` on a file with `#print axioms <name>` shows which results are
   sorry-free (only `propext, Classical.choice, Quot.sound`) versus which still depend on
   `sorryAx`.

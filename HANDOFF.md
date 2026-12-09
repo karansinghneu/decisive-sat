@@ -89,9 +89,12 @@ What is **airtight (proved, machine-checked where applicable):**
 - **PC-COLLAPSE** (`proofs/PC-COLLAPSE.md`): `Ts_G ∘ g` has a constant-degree, poly-size Polynomial
   Calculus refutation over GF(2). So the formula is *not inherently hard*; any `Res(⊕)` hardness is about
   `Res(⊕)`'s linearity, not the formula.
-- **AFFINE-RIGIDITY / NAC** (`proofs/AFFINE-RIGIDITY.md`): a non-affine gadget is constant only on affine
-  subspaces of codim ≥ 2 (exhaustively checked for MAJ₃/IND₁/IP₂); hence the lifted vertex constraint is
-  inert under Gaussian elimination and the *canonical* collapse route is ruled out (not a lower bound).
+- **AFFINE-RIGIDITY / NAC** (`proofs/AFFINE-RIGIDITY.md`): for the specific gadgets MAJ₃/IND₁/IP₂,
+  neither fiber `g⁻¹(0)`, `g⁻¹(1)` is affine (every monochromatic affine subspace has codim ≥ 2; verified
+  exhaustively for those instances — **not** a general non-affine property: AND is non-affine yet
+  `AND⁻¹(1)` is affine). So for these gadgets no linear clause states `g(z_e)=b` and the lifted constraint
+  is inert under Gaussian elimination; the *canonical* collapse route does not directly apply (not a lower
+  bound). [Corrected 2026-12-08 after audit; the earlier "non-affine ⇒ codim ≥ 2" wording was false.]
 - **PARTIAL-LIFT** (`proofs/D-DEGENERACY.md`): lifting `k = O(log n)` edges ⇒ poly dag-like; the
   collapse/open boundary sits at `Θ(log n)` nonlinear edges.
 - **DAG-LB-CONDITIONAL-C3** (`proofs/DAG-ATTACK.md`): poly dag-like size ⇒ a cheap GF(2)-communication

@@ -32,7 +32,7 @@ bound is superseded.*
 non-affine ("nonlinear") vertex constraints: when every nonlinear vertex lies on the 2-core,
 `sb_gauss ≤ cov(G, W)` (a 2-core edge-covering number), with the single-vertex law
 `sb_gauss ≤ min(d_v − 1, c)`. This extension has been **fully machine-checked in Lean 4 / Mathlib
-(0 `sorry`s, standard axioms only)**; a companion development is in `decisive_sat_lean/`. Honest
+(0 `sorry`s, standard axioms only)**; the Lean development is in [`lean/`](lean/). Honest
 scope and a separate negative result (the bound does **not** transfer to Res(⊕) proof size) are stated
 in §4.10.*
 
@@ -738,7 +738,7 @@ breaks.
 criterion and the hanging-tree peeling lemma), are formalised in Lean 4 + Mathlib with **zero
 `sorry`s**; `#print axioms` reports only `propext`, `Classical.choice`, `Quot.sound`. The formalisation
 found no error, and in particular confirmed the one step the pencil proof flagged as least certain (the
-simple-graph distinctness of free-edge sets). The development (`decisive_sat_lean/`) also builds, from
+simple-graph distinctness of free-edge sets). The development (`lean/`) also builds, from
 scratch, a 2-core peeling API and a forest-leaf lemma (`IsAcyclic.exists_degree_one`) that Mathlib
 lacks, both candidates for upstreaming.
 

@@ -174,16 +174,22 @@ cancels between its two endpoints, the charges sum to $1$). So any $\Res(\oplus)
 $\Res(\oplus)$'s restriction to \emph{linear} clauses, not from the formula. For the concrete stifling
 gadgets $\mathrm{MAJ}_3$, $\mathrm{IND}_3$, $\mathrm{IP}_4$ we checked exhaustively that $g$ is constant
 only on affine subspaces of codimension $\ge 2$, so no single linear clause equals ``$g(z_e)=b$'' and the
-constraint is inert under Gaussian elimination; the \emph{canonical} collapse route that makes plain
-Tseitin easy therefore does not directly apply. This is specific to these gadgets --- non-affineness
-alone does not suffice (the AND gadget is non-affine yet constant on a codimension-$1$ subspace) --- and
-it is \emph{not} a lower bound, since it does not exclude other dag-like refutations. The open question
-thereby reduces to a single named missing ingredient: a constant-gadget GF$(2)$-lifting theorem
-transferring the base bound $\gedge(G)=\Omega(n)$ to unrestricted-depth dag-like $\Res(\oplus)$
-(equivalently, a size--dimension tradeoff for $\Res(\oplus)$ surviving unrestricted line reuse). The
-dag-like liftings we are aware of use a \emph{growing} $\Omega(\log n)$ gadget (e.g. the inner-product
-gadget of arXiv:2507.23008), so this remains at the frontier; whether any bounded-degree perturbed
-Tseitin is hard for general dag-like $\Res(\oplus)$ is left open.
+constraint is inert under Gaussian elimination. This non-affineness does \emph{not} by itself force
+hardness, however (the AND gadget shows non-affineness alone does not even give codimension $2$): a lift
+of \emph{small cutwidth} has a polynomial-size dag-like refutation of size
+$n\cdot 2^{\mathrm{cutwidth}+O(1)}$, so even a full lift of a Hamiltonian cycle (every edge lifted, every
+vertex non-affine) is of \emph{linear} size. The genuine obstruction is a width/expansion phenomenon,
+and the open frontier is now one of \emph{depth}: Itsykson--Podolskii--Shekhovtsov (CCC 2026) lift
+resolution width to \emph{near-quadratic-depth} $\Res(\oplus)$ size, giving for $\Ts_G\circ\mathrm{MAJ}_3$
+on a constant-degree expander an unconditional $2^{\Omega(n)}$ bound at every depth up to
+$\approx n^2/\log S$ and an $\Omega(n^2)$ bound on size at any depth; so the open cell is precisely
+\emph{polynomial size at depth $\gtrsim n^2/\log n$}. Closing it would need a \emph{depth-free}
+width-lifting theorem for constant stifling gadgets (size $2^{\Omega(w^2/N)}$ at any depth), which by the
+polynomial-calculus upper bound above must be non-algebraic. Whether any bounded-degree perturbed Tseitin
+is hard for general (unrestricted-depth) dag-like $\Res(\oplus)$ is left open. (An unrestricted dag-like
+lower bound for a \emph{different} formula, the bit pigeonhole principle, was announced very recently by
+Braun (arXiv:2609.23015, a not-yet-refereed, AI-assisted preprint); its criterion provably gives nothing
+for these polynomial-calculus-easy lifts.)
 \item The identity in Proposition~\ref{prop:identity} needs the direct forbid encoding and multigraphs,
 both already part of the perturbed-Tseitin definition. Under an auxiliary-variable gadget encoding it is
 a logical equivalence rather than clause equality.
@@ -202,6 +208,10 @@ N.~Galesi, N.~Talebanfard, J.~Tor\'an. \emph{Cops-robber games and the resolutio
 ACM Trans.\ Comput.\ Theory 12 (2020). ---
 K.~Efremenko, D.~Itsykson. \emph{Lower bounds for bounded-depth Res($\oplus$).} 2025 (arXiv:2507.23008).
 ---
+D.~Itsykson, V.~Podolskii, A.~Shekhovtsov. \emph{Resolution width lifts to near-quadratic-depth
+Res($\oplus$) size.} CCC 2026 (LIPIcs 383:13; ECCC TR26-018). ---
+K.~Braun. \emph{An exponential lower bound for the bit pigeonhole principle in resolution over parities.}
+2026 (arXiv:2609.23015; preprint, not yet refereed). ---
 K.~Singh. \emph{Decisive information for Tseitin formulas}, companion report, 2026
 (\texttt{github.com/karansinghneu/decisive-sat}; Theorem~4.4, \S4.10, \S8.1).
 

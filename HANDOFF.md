@@ -72,10 +72,34 @@ Investigations (under `investigations/`):
 | `characterize-how-injecting-nonlinear-vertex-cons/` | GC_K1 / Theorem 4.10 source (2-core cover bound) | proved + Lean-checked |
 | `hard-instances-for-up-gauss-resolution-over-parities/` | Does perturbed Tseitin beat UP+Gauss = Res(⊕)? | COLLAPSE proved (small D ⇒ poly); `cov` doesn't lower-bound proof size. 4 `proved` claims **audit-pending** |
 | `decisive-parameter-lower-bound-lifted-tseitin/` | tight tree-like Res(⊕) parameter for lifted Tseitin | `g_edgeless` is tight: `2^{Θ(g_edgeless)}` (LB cited CMSS; UB proved). **Independently audited.** LIFT-AS-PERTURB: lifting ⊆ perturbation |
-| `dag-like-res-parity-collapse-lifted-tseitin/` | **the open frontier (§4 below)** | OPEN, localized. Round-1 + Round-2 done. **Not yet independently audited** |
+| `dag-like-res-parity-collapse-lifted-tseitin/` | **the open frontier (§4 below)** | OPEN, sharpened. Rounds 1–3 done (round 3: 2026-12-08). Stage `audit`; brief at `audit/BRIEF.md`. **Not yet independently audited** |
 | `if-two-inputs-m1-m2-hash-to-h1-h2-then-analysing/` | offshoot: arithmetic structure in hashes (AF-hash algebraic cryptanalysis via decisive sets) | stage: formalize (open thread) |
 
 ## 4. Where we stopped — the open problem (precise)
+
+> **Round 3 update (2026-12-08, copilot-cli/claude-opus-5.5). Read this before the rest of §4.** Full
+> details: `investigations/dag-like-res-parity-collapse-lifted-tseitin/report/REPORT.md` §9; dated
+> corrections at its top.
+> * **Verdict: still OPEN, now sharper.**
+>   * New literature (cited): every refutation of `Ts_G∘MAJ₃` on a constant-degree expander has size
+>     `Ω(n²)` (Itsykson–Podolskii–Shekhovtsov, CCC 2026, Thm 7.4) and contains a line of rank
+>     `Ω(n)` (Alekseev–Itsykson, STOC 2025, Thm 3.1).
+>   * A refutation of size `S` has depth `Ω(n²/log S)` (IPS26 Cor 1.3).
+>   * So a poly-size refutation would have to be very deep (`Ω(n²/log n)`). The open cell is exactly
+>     "poly size, depth `≥ c·n²/log n`".
+> * **"Known liftings need a growing gadget" below is outdated.** IPS26 lifts width with constant
+>   1-stifling gadgets (MAJ₃) up to depth `~n²/log S`. Unrestricted depth is still open.
+> * **The first unrestricted dag-like Res(⊕) lower bound is now claimed** (Braun, arXiv:2609.23015,
+>   bit-PHP; not yet refereed). Its generic criterion provably gives nothing for lifted Tseitin with
+>   any constant gadget, because those formulas are PC-easy (`proofs/BRAUN-BLOCKED.md`).
+> * **Refuted in round 3:** the "Θ(log n) boundary" (PARTIAL-LIFT) below and the LINEARIZATION-GAP
+>   reduction. New `proofs/SWEEP.md` gives dag-like refutations of size `n·2^{(lifted cutwidth)+O(1)}`,
+>   so Hamiltonian-cycle lifts of expanders (`Θ(n)` lifted edges) have linear size.
+> * **AFFINE-RIGIDITY's Lemma R was corrected** by an external audit (AND counterexample). NAC and
+>   COR-Q were restated with explicit hypotheses; their conclusions for MAJ₃, IND₁ and IP₂ are
+>   unchanged.
+> * **The named missing ingredient is now** a depth-free width-lifting theorem for 1-stifling gadgets
+>   (ledger `WIDTH-LIFT-UNIV`: size `2^{Ω(w²/N)}` at any depth). Any proof must be non-algebraic.
 
 **Question (dag-like COLLAPSE-UNIV):** does every bounded-degree UNSAT *perturbed* Tseitin — equivalently
 the stifling lift `Ts_G ∘ g` for a **constant-size** gadget `g` (e.g. `MAJ₃`) on a **constant-degree**
@@ -95,18 +119,24 @@ What is **airtight (proved, machine-checked where applicable):**
   `AND⁻¹(1)` is affine). So for these gadgets no linear clause states `g(z_e)=b` and the lifted constraint
   is inert under Gaussian elimination; the *canonical* collapse route does not directly apply (not a lower
   bound). [Corrected 2026-12-08 after audit; the earlier "non-affine ⇒ codim ≥ 2" wording was false.]
-- **PARTIAL-LIFT** (`proofs/D-DEGENERACY.md`): lifting `k = O(log n)` edges ⇒ poly dag-like; the
-  collapse/open boundary sits at `Θ(log n)` nonlinear edges.
-- **DAG-LB-CONDITIONAL-C3** (`proofs/DAG-ATTACK.md`): poly dag-like size ⇒ a cheap GF(2)-communication
-  object; so a GF(2)-communication lower bound would give the hardness (flagged
-  `proved-modulo-standard-paradigm`: the proof-to-protocol line was not re-derived).
+- **SWEEP / PARTIAL-LIFT-K** (`proofs/SWEEP.md`, proved, machine-checked): a lift of *cutwidth* `w` has a
+  dag-like refutation of size `n·2^{w+O(1)}`; so small-cutwidth lifts — even a *full* Hamiltonian-cycle
+  lift (`Θ(n)` lifted edges) — are polynomial. [Round 3 **refuted** the earlier `PARTIAL-LIFT`: the
+  controlling parameter is cutwidth, not the *count* of lifted edges — there is no `Θ(log n)` edge-count
+  boundary.]
+- **DEPTH-FLOOR** (`cited`: IPS26 CCC 2026 + AI25 STOC 2025 + BSW): every dag-like refutation of
+  `Ts_G∘MAJ₃` on an expander has size `Ω(n²)` and a rank-`Ω(n)` line; poly size ⇒ depth `Ω(n²/log n)`.
+- **BRAUN-BLOCKED** (proved barrier): Braun's new *unrestricted* bit-PHP lower bound (arXiv:2609.23015,
+  unrefereed/AI-assisted preprint — citation verified real) provably gives nothing here (PC-easy).
+- [Round 3 also **refuted** `LINEARIZATION-GAP`: "can't linearize ⇒ hard" fails, since NAC holds for every
+  graph yet small-cutwidth lifts are easy (SWEEP).]
 
-**The single named missing ingredient (the next target):** a **constant-gadget GF(2)-lifting theorem**
-transferring the base bound `g_edgeless(G) = Ω(n)` to unrestricted-depth dag-like `Res(⊕)` — equivalently,
-a **size–dimension tradeoff for `Res(⊕)` that survives unrestricted line reuse**. Known liftings need a
-*growing* `Ω(log n)` gadget (the `arXiv:2507.23008` regime), so this is at the frontier, not a shortcut.
-Attempting it is legitimate; proving it is major. Do **not** label any dag-like lower bound `proved`
-unless it is airtight and audited.
+**The named missing ingredient (the next target):** a **depth-free width-lifting theorem** for constant
+1-stifling gadgets — ledger `WIDTH-LIFT-UNIV`: `φ∘g` has dag-like size `2^{Ω(w²/N)}` at *any* depth, which
+for `Ts_G∘MAJ₃` on a constant-degree expander gives `2^{Ω(n)}`. IPS26 already delivers this up to
+near-quadratic depth (`≈ n²/log S`); the open cell is **poly size at depth `≳ n²/log n`**. By the PC
+upper bound, any such lower bound must be **non-algebraic**. Attempting it is legitimate; proving it is
+major. Do **not** label any dag-like lower bound `proved` unless it is airtight and audited.
 
 ## 5. How to resume
 

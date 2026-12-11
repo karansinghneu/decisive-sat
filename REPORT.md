@@ -764,8 +764,8 @@ lacks, both candidates for upstreaming.
    separate regime. Theorem 4.10 is therefore a statement about *decisive information* in the sense of
    this report, consistent with §4.8's "large K but easy", and must **not** be read as a proof-complexity
    hardness claim either way. (The tree-like lower bound specializes Chattopadhyay–Mande–Sanyal–Sherif,
-   ITCS 2023, Thm 1.2; whether *any* bounded-degree perturbed Tseitin is hard for full dag-like Res(⊕)
-   is open.)
+   ITCS 2023, Thm 1.2 in the arXiv version arXiv:2211.17214; whether *any* bounded-degree perturbed
+   Tseitin is hard for full dag-like Res(⊕) is open.)
 
 Provenance: the pencil proof and exhaustive small-graph corroboration are in the companion
 investigation (`investigations/characterize-how-injecting-nonlinear-vertex-cons/`); the Res(⊕)

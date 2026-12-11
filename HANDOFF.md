@@ -1,6 +1,6 @@
 # HANDOFF — decisive_sat research program
 
-*Last updated 2026-12-08. This file lets any agent (a fresh Claude, GitHub Copilot, Codex, Gemini,
+*Last updated 2026-12-10. This file lets any agent (a fresh Claude, GitHub Copilot, Codex, Gemini,
 Cursor, or a human) resume exactly where work stopped. Read this first, then `REPORT.md`.*
 
 ## 0. TL;DR for an incoming agent
@@ -19,7 +19,8 @@ Cursor, or a human) resume exactly where work stopped. Read this first, then `RE
 
 ## 1. Current status (what is done and public)
 
-Public repo: `github.com/karansinghneu/decisive-sat` (this repo). HEAD at last push: `3c9f852`.
+Public repo: `github.com/karansinghneu/decisive-sat` (this repo). HEAD at last push: `4106799`
+(2026-12-10).
 
 - **`REPORT.md`** — the flagship paper. Theorem 4.4 (exact UP/Gauss backdoor values for Tseitin) and the
   novel **§4.10** nonlinear-perturbation extension (Theorem 4.10 / Corollary 4.10), with honest caveats.
@@ -62,7 +63,7 @@ Run the CLI from a checkout without installing:
 | `decisive_sat/` (this) | Flagship report + Lean + experiments | repo → public remote | pushed, current |
 | `falsify-first/` | The research framework + plugin + ffi CLI | local git, no remote | tests green |
 | `decisive_sat_lean/` | Full Lean repo (incl. Mathlib-PR candidate branch) | local git, no remote | GC_K1 0-sorry on `master`; `mathlib-pr/exists-degree-one` branch holds an upstreamable `exists_degree_one` lemma + draft PR (not submitted) |
-| `decisive_sat_outreach/` | cstheory post, expert email, LaTeX notes | local, not git | `note/tseitin_ladder_note.tex`; `note/gedgeless_lifted_tseitin_note.tex` (the Res(⊕)/g_edgeless note; not yet compiled) |
+| `decisive_sat_outreach/` | cstheory post, expert email, LaTeX notes | local, not git | `note/tseitin_ladder_note.tex`; `note/gedgeless_lifted_tseitin_note.tex` is a mirror of this repo's `notes/gedgeless_lifted_tseitin_note.tex` (the Res(⊕)/g_edgeless note; not yet compiled — no TeX toolchain on this machine as of 2026-12-10) |
 | `investigations/` | The live falsification-first investigations (below) | **local, NOT git** | all pass `ffi check` |
 
 Investigations (under `investigations/`):
@@ -82,24 +83,48 @@ Investigations (under `investigations/`):
 > corrections at its top.
 > * **Verdict: still OPEN, now sharper.**
 >   * New literature (cited): every refutation of `Ts_G∘MAJ₃` on a constant-degree expander has size
->     `Ω(n²)` (Itsykson–Podolskii–Shekhovtsov, CCC 2026, Thm 7.4) and contains a line of rank
->     `Ω(n)` (Alekseev–Itsykson, STOC 2025, Thm 3.1).
->   * A refutation of size `S` has depth `Ω(n²/log S)` (IPS26 Cor 1.3).
+>     `Ω(n²)` (Itsykson–Podolskii–Shekhovtsov, CCC 2026, Thm 1.6 = Thm 7.4 in the LIPIcs version) and
+>     contains a line of rank `Ω(n)` (Alekseev–Itsykson, STOC 2025; Thm 3.1 of the full version, ECCC
+>     TR24-128 rev. 2). Both apply to `Ts_G` because its resolution width is `Ω(n)` on expanders
+>     (Ben-Sasson–Wigderson, J. ACM 2001, Thm 4.4).
+>   * A refutation of size `S` has depth `Ω(n²/log S)` (IPS26 Cor 1.3). Equivalently, depth-`d`
+>     refutations have size `2^{Ω(n²/d)}`; this bound is `2^{Ω(n)}` only for `d = O(n)`.
 >   * So a poly-size refutation would have to be very deep (`Ω(n²/log n)`). The open cell is exactly
 >     "poly size, depth `≥ c·n²/log n`".
-> * **"Known liftings need a growing gadget" below is outdated.** IPS26 lifts width with constant
->   1-stifling gadgets (MAJ₃) up to depth `~n²/log S`. Unrestricted depth is still open.
+> * **Constant gadgets now lift, but only as a size–depth tradeoff.** IPS26 lift resolution width with
+>   any constant 1-stifling gadget (MAJ₃) in the form above. Earlier near-quadratic-depth bounds needed a
+>   `Θ(log n)`-size gadget (Bhattacharya–Chattopadhyay, arXiv:2507.23008). Unrestricted depth is still
+>   open.
 > * **The first unrestricted dag-like Res(⊕) lower bound is now claimed** (Braun, arXiv:2609.23015,
->   bit-PHP; not yet refereed). Its generic criterion provably gives nothing for lifted Tseitin with
->   any constant gadget, because those formulas are PC-easy (`proofs/BRAUN-BLOCKED.md`).
+>   bit-PHP; not yet refereed). Its generic criterion (Thm 9.1 there) needs low-degree polynomials that
+>   are not low-degree PC consequences of the clauses; lifted Tseitin with any constant gadget derives
+>   `1` in constant-degree PC, so the criterion gives nothing here (`proofs/BRAUN-BLOCKED.md`; proof not
+>   yet audited).
 > * **Refuted in round 3:** the "Θ(log n) boundary" (PARTIAL-LIFT) below and the LINEARIZATION-GAP
->   reduction. New `proofs/SWEEP.md` gives dag-like refutations of size `n·2^{(lifted cutwidth)+O(1)}`,
->   so Hamiltonian-cycle lifts of expanders (`Θ(n)` lifted edges) have linear size.
+>   reduction. New `proofs/SWEEP.md` (proof not yet audited) gives dag-like refutations of size
+>   `n·2^{c+O(1)}`, where `c` is the *lifted cutwidth* (the most lifted edges crossing any prefix cut of
+>   a vertex order). So lifting exactly the `n` edges of a Hamiltonian cycle of a constant-degree
+>   expander (a partial lift with `Θ(n)` lifted edges) gives linear size.
 > * **AFFINE-RIGIDITY's Lemma R was corrected** by an external audit (AND counterexample). NAC and
 >   COR-Q were restated with explicit hypotheses; their conclusions for MAJ₃, IND₁ and IP₂ are
 >   unchanged.
 > * **The named missing ingredient is now** a depth-free width-lifting theorem for 1-stifling gadgets
->   (ledger `WIDTH-LIFT-UNIV`: size `2^{Ω(w²/N)}` at any depth). Any proof must be non-algebraic.
+>   (ledger `WIDTH-LIFT-UNIV`: size `2^{Ω(w²/N)}` at any depth). Because the lifts are PC-easy, no proof
+>   can go through polynomial-calculus degree.
+
+> **External review of `4106799` (2026-12-10).** By reading only: the reviewer executed no repo code
+> (Python or Lean). The review confirmed the IPS26 and Braun citations are real and that the
+> DEPTH-FLOOR statement is correct. It requested fixes, applied on 2026-12-10:
+> * the note overstated the IPS26 bound;
+> * the note's Hamiltonian-cycle sentence said "every edge lifted";
+> * arXiv:2507.23008 was attributed to the wrong authors;
+> * CMSS theorem numbers mixed versions;
+> * the reason why Braun's criterion fails here was missing;
+> * this file's hygiene.
+>
+> Theorem numbers above were re-checked against the primary sources on 2026-12-10 (IPS26: LIPIcs PDF;
+> AI25: ECCC TR24-128 revisions 0–2; CMSS: arXiv:2211.17214v1). SWEEP and BRAUN-BLOCKED were **not**
+> audited.
 
 **Question (dag-like COLLAPSE-UNIV):** does every bounded-degree UNSAT *perturbed* Tseitin — equivalently
 the stifling lift `Ts_G ∘ g` for a **constant-size** gadget `g` (e.g. `MAJ₃`) on a **constant-degree**
@@ -109,7 +134,8 @@ Status: **OPEN, conjecturally FALSE**, and it *is* the easy direction of the dec
 general dag-like `Res(⊕)` lower bounds. Investigation dir:
 `investigations/dag-like-res-parity-collapse-lifted-tseitin/` (report `report/REPORT.md`).
 
-What is **airtight (proved, machine-checked where applicable):**
+What is **proved or cited** (every `proved` claim here is audit-pending in the ledger;
+machine-checked where applicable):
 - **PC-COLLAPSE** (`proofs/PC-COLLAPSE.md`): `Ts_G ∘ g` has a constant-degree, poly-size Polynomial
   Calculus refutation over GF(2). So the formula is *not inherently hard*; any `Res(⊕)` hardness is about
   `Res(⊕)`'s linearity, not the formula.
@@ -119,23 +145,36 @@ What is **airtight (proved, machine-checked where applicable):**
   `AND⁻¹(1)` is affine). So for these gadgets no linear clause states `g(z_e)=b` and the lifted constraint
   is inert under Gaussian elimination; the *canonical* collapse route does not directly apply (not a lower
   bound). [Corrected 2026-12-08 after audit; the earlier "non-affine ⇒ codim ≥ 2" wording was false.]
-- **SWEEP / PARTIAL-LIFT-K** (`proofs/SWEEP.md`, proved, machine-checked): a lift of *cutwidth* `w` has a
-  dag-like refutation of size `n·2^{w+O(1)}`; so small-cutwidth lifts — even a *full* Hamiltonian-cycle
-  lift (`Θ(n)` lifted edges) — are polynomial. [Round 3 **refuted** the earlier `PARTIAL-LIFT`: the
-  controlling parameter is cutwidth, not the *count* of lifted edges — there is no `Θ(log n)` edge-count
-  boundary.]
-- **DEPTH-FLOOR** (`cited`: IPS26 CCC 2026 + AI25 STOC 2025 + BSW): every dag-like refutation of
-  `Ts_G∘MAJ₃` on an expander has size `Ω(n²)` and a rank-`Ω(n)` line; poly size ⇒ depth `Ω(n²/log n)`.
-- **BRAUN-BLOCKED** (proved barrier): Braun's new *unrestricted* bit-PHP lower bound (arXiv:2609.23015,
-  unrefereed/AI-assisted preprint — citation verified real) provably gives nothing here (PC-easy).
+- **SWEEP / PARTIAL-LIFT-K** (`proofs/SWEEP.md`; hand proof, not yet audited; the refutations it
+  produces were machine-verified on small graphs by an independent checker): if `c` is the *lifted
+  cutwidth* of a vertex order (the most lifted edges crossing any prefix cut), the MAJ₃ lift has a
+  dag-like refutation of size `n·2^{c+O(1)}`. So full lifts of cutwidth-`O(log n)` graphs are
+  polynomial, and lifting exactly the `n` edges of a Hamiltonian cycle of a constant-degree expander (a
+  partial lift: `Θ(n)` lifted edges, every vertex non-affine, `c ≤ 2`) gives linear size. [Round 3
+  **refuted** the earlier `PARTIAL-LIFT`: the controlling parameter is the lifted cutwidth, not the
+  *count* of lifted edges — there is no `Θ(log n)` edge-count boundary.]
+- **DEPTH-FLOOR** (`cited`). Sources:
+  * IPS26 = Itsykson–Podolskii–Shekhovtsov, CCC 2026, Thm 1.6 (= Thm 7.4) and Cor 1.3, LIPIcs
+    numbering;
+  * AI25 = Alekseev–Itsykson, STOC 2025, Thm 3.1 of ECCC TR24-128 rev. 2;
+  * BSW = Ben-Sasson–Wigderson, J. ACM 2001, Thm 4.4: Tseitin width ≥ edge expansion.
+
+  Every dag-like refutation of `Ts_G∘MAJ₃` on an expander has size `Ω(n²)` and a rank-`Ω(n)` line;
+  poly size ⇒ depth `Ω(n²/log n)`.
+- **BRAUN-BLOCKED** (proved; not yet audited): Braun's new *unrestricted* bit-PHP lower bound
+  (arXiv:2609.23015, unrefereed/AI-assisted preprint — citation verified real) gives nothing here. Its
+  generic criterion needs low-degree polynomials that are not low-degree PC consequences, and these
+  lifts derive `1` in constant-degree PC.
 - [Round 3 also **refuted** `LINEARIZATION-GAP`: "can't linearize ⇒ hard" fails, since NAC holds for every
   graph yet small-cutwidth lifts are easy (SWEEP).]
 
 **The named missing ingredient (the next target):** a **depth-free width-lifting theorem** for constant
 1-stifling gadgets — ledger `WIDTH-LIFT-UNIV`: `φ∘g` has dag-like size `2^{Ω(w²/N)}` at *any* depth, which
-for `Ts_G∘MAJ₃` on a constant-degree expander gives `2^{Ω(n)}`. IPS26 already delivers this up to
-near-quadratic depth (`≈ n²/log S`); the open cell is **poly size at depth `≳ n²/log n`**. By the PC
-upper bound, any such lower bound must be **non-algebraic**. Attempting it is legitimate; proving it is
+for `Ts_G∘MAJ₃` on a constant-degree expander gives `2^{Ω(n)}`. IPS26's Cor 1.3 gives `2^{Ω(w²/d)}` at
+depth `d`. That matches the target only for `d = O(N)`, but stays super-polynomial up to depth
+`≈ n²/log n`, so the open cell is **poly size at depth `Ω(n²/log n)`**. Because the lifts are PC-easy,
+no lower-bound argument that goes through polynomial-calculus degree (such as Braun's) can work here.
+Attempting it is legitimate; proving it is
 major. Do **not** label any dag-like lower bound `proved` unless it is airtight and audited.
 
 ## 5. How to resume
@@ -161,5 +200,5 @@ major. Do **not** label any dag-like lower bound `proved` unless it is airtight 
 - **AF-hash algebraic structure** (`investigations/if-two-inputs-m1-m2-hash-to-h1-h2-then-analysing/`):
   the decisive-set lens applied to arithmetization-friendly hashes (MiMC/Poseidon) — the live corner is
   ALG (algebraic cryptanalysis), the universal claim is expected false for SHA-family. Stage: formalize.
-- The `g_edgeless`-is-the-tight-knob result could become a standalone short note (draft exists in
-  `decisive_sat_outreach/note/gedgeless_lifted_tseitin_note.tex`).
+- The `g_edgeless`-is-the-tight-knob result could become a standalone short note (draft:
+  `notes/gedgeless_lifted_tseitin_note.tex` in this repo, mirrored in `decisive_sat_outreach/note/`).

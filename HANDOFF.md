@@ -1,6 +1,6 @@
 # HANDOFF — decisive_sat research program
 
-*Last updated 2026-12-10. This file lets any agent (a fresh Claude, GitHub Copilot, Codex, Gemini,
+*Last updated 2026-12-10 (round 4 of the dag-like investigation; uncommitted). This file lets any agent (a fresh Claude, GitHub Copilot, Codex, Gemini,
 Cursor, or a human) resume exactly where work stopped. Read this first, then `REPORT.md`.*
 
 ## 0. TL;DR for an incoming agent
@@ -19,7 +19,7 @@ Cursor, or a human) resume exactly where work stopped. Read this first, then `RE
 
 ## 1. Current status (what is done and public)
 
-Public repo: `github.com/karansinghneu/decisive-sat` (this repo). HEAD at last push: `4106799`
+Public repo: `github.com/karansinghneu/decisive-sat` (this repo). HEAD at last push: `bc59991`
 (2026-12-10).
 
 - **`REPORT.md`** — the flagship paper. Theorem 4.4 (exact UP/Gauss backdoor values for Tseitin) and the
@@ -64,7 +64,7 @@ Run the CLI from a checkout without installing:
 | `falsify-first/` | The research framework + plugin + ffi CLI | local git, no remote | tests green |
 | `decisive_sat_lean/` | Full Lean repo (incl. Mathlib-PR candidate branch) | local git, no remote | GC_K1 0-sorry on `master`; `mathlib-pr/exists-degree-one` branch holds an upstreamable `exists_degree_one` lemma + draft PR (not submitted) |
 | `decisive_sat_outreach/` | cstheory post, expert email, LaTeX notes | local, not git | `note/tseitin_ladder_note.tex`; `note/gedgeless_lifted_tseitin_note.tex` is a mirror of this repo's `notes/gedgeless_lifted_tseitin_note.tex` (the Res(⊕)/g_edgeless note; not yet compiled — no TeX toolchain on this machine as of 2026-12-10) |
-| `investigations/` | The live falsification-first investigations (below) | **local, NOT git** | all pass `ffi check` |
+| `investigations/` | The live falsification-first investigations (below) | **local git (no remote)** | all pass `ffi check` |
 
 Investigations (under `investigations/`):
 
@@ -73,10 +73,38 @@ Investigations (under `investigations/`):
 | `characterize-how-injecting-nonlinear-vertex-cons/` | GC_K1 / Theorem 4.10 source (2-core cover bound) | proved + Lean-checked |
 | `hard-instances-for-up-gauss-resolution-over-parities/` | Does perturbed Tseitin beat UP+Gauss = Res(⊕)? | COLLAPSE proved (small D ⇒ poly); `cov` doesn't lower-bound proof size. 4 `proved` claims **audit-pending** |
 | `decisive-parameter-lower-bound-lifted-tseitin/` | tight tree-like Res(⊕) parameter for lifted Tseitin | `g_edgeless` is tight: `2^{Θ(g_edgeless)}` (LB cited CMSS; UB proved). **Independently audited.** LIFT-AS-PERTURB: lifting ⊆ perturbation |
-| `dag-like-res-parity-collapse-lifted-tseitin/` | **the open frontier (§4 below)** | OPEN, sharpened. Rounds 1–3 done (round 3: 2026-12-08). Stage `audit`; brief at `audit/BRIEF.md`. **Not yet independently audited** |
+| `dag-like-res-parity-collapse-lifted-tseitin/` | **the open frontier (§4 below)** | OPEN, sharpened. Rounds 1–4 done (round 4: 2026-12-10, uncommitted). Stage `audit`; brief at `audit/BRIEF.md`. **Not yet independently audited** |
 | `if-two-inputs-m1-m2-hash-to-h1-h2-then-analysing/` | offshoot: arithmetic structure in hashes (AF-hash algebraic cryptanalysis via decisive sets) | stage: formalize (open thread) |
 
 ## 4. Where we stopped — the open problem (precise)
+
+> **Round 4 update (2026-12-10, copilot-cli/claude-opus-5.5; uncommitted). Read this first.** Task:
+> `investigations/dag-like-res-parity-collapse-lifted-tseitin/COPILOT_TASK_2.md`, "is the size–depth
+> tradeoff two-sided?". Details: that folder's `report/REPORT.md` §11–12.
+> * **Verdict: SHARPENED-OPEN.** We found neither a small-and-deep refutation nor a depth-free lower
+>   bound for general refutations.
+> * **Deep forces blow-up for every linearise-first refutation** (`KEYED-LB`, proved, not yet
+>   audited).
+>   * A refutation that reasons about gadgets only through a tie-bit key and the input it selects
+>     ("keyed") needs `2^{e(G)} = 2^{Ω(n)}` nodes on constant-degree expanders, *at every depth*.
+>   * This covers SWEEP, TREE-SWEEP and every deep, forgetful variant of them.
+>   * The proof is the Ben-Sasson–Wigderson measure argument on random key-slices.
+> * **The limit of that argument is exact** (`SLICE-BARRIER`, proved). Some cut certificates of
+>   optimal codimension (non-product Lagrangian subspaces) are compatible with more than half of all
+>   key-slices. A small refutation would have to rely on such non-keyed knowledge.
+> * **New construction** (`TREE-SWEEP`, proved): SWEEP over carving trees.
+>   * It gives polynomial size for `tw = O(log n)`.
+>   * On `k×k` grids it gives depth `O(k)` and size `2^{O(k)}`. With cited IPS26 this makes the
+>     size–depth tradeoff tight at the shallow end, as SWEEP does for expanders at depth `Θ(n)`.
+>   * On expanders it is still `2^{Θ(n)}`, and it is shallow.
+> * **Why IPS26 stops** (`IPS26-DEPTH-CAP`). Its recurrence certifies depth `O(w²)` for every size
+>   `S`: each restart descends `(w−1)/6` levels and costs `⌈c log S⌉` width.
+> * **Literature.** Itsykson–Smirnov (ECCC TR26-332, Nov 2026; unrefereed, AI-assisted) prove the
+>   *resolution* analogue of the hardness answer: unrestricted resolution of Tseitin needs
+>   `2^{Ω(tw)}`, and regular and general resolution are polynomially equivalent on Tseitin. Our
+>   question is the Res(⊕) analogue of that regular-vs-general question for lifted Tseitin.
+> * **Open targets** (ledger conjectures): `TW-LIFT-RESXOR` (size `2^{Ω(tw)}` at any depth; it would
+>   match TREE-SWEEP) and `SIZE-DEPTH-UB` (a matching upper bound for IPS26; we lean towards false).
 
 > **Round 3 update (2026-12-08, copilot-cli/claude-opus-5.5). Read this before the rest of §4.** Full
 > details: `investigations/dag-like-res-parity-collapse-lifted-tseitin/report/REPORT.md` §9; dated
@@ -84,9 +112,9 @@ Investigations (under `investigations/`):
 > * **Verdict: still OPEN, now sharper.**
 >   * New literature (cited): every refutation of `Ts_G∘MAJ₃` on a constant-degree expander has size
 >     `Ω(n²)` (Itsykson–Podolskii–Shekhovtsov, CCC 2026, Thm 1.6 = Thm 7.4 in the LIPIcs version) and
->     contains a line of rank `Ω(n)` (Alekseev–Itsykson, STOC 2025; Thm 3.1 of the full version, ECCC
->     TR24-128 rev. 2). Both apply to `Ts_G` because its resolution width is `Ω(n)` on expanders
->     (Ben-Sasson–Wigderson, J. ACM 2001, Thm 4.4).
+>     contains a line of rank `Ω(n)` (internal to IPS26's own proof). Both apply to `Ts_G` because its
+>     resolution width is `Ω(n)` on expanders (Ben-Sasson–Wigderson, J. ACM 2001; exact theorem number
+>     unverified — see CITATIONS_VERIFIED.md).
 >   * A refutation of size `S` has depth `Ω(n²/log S)` (IPS26 Cor 1.3). Equivalently, depth-`d`
 >     refutations have size `2^{Ω(n²/d)}`; this bound is `2^{Ω(n)}` only for `d = O(n)`.
 >   * So a poly-size refutation would have to be very deep (`Ω(n²/log n)`). The open cell is exactly
@@ -156,8 +184,8 @@ machine-checked where applicable):
 - **DEPTH-FLOOR** (`cited`). Sources:
   * IPS26 = Itsykson–Podolskii–Shekhovtsov, CCC 2026, Thm 1.6 (= Thm 7.4) and Cor 1.3, LIPIcs
     numbering;
-  * AI25 = Alekseev–Itsykson, STOC 2025, Thm 3.1 of ECCC TR24-128 rev. 2;
-  * BSW = Ben-Sasson–Wigderson, J. ACM 2001, Thm 4.4: Tseitin width ≥ edge expansion.
+  * AI25 = Alekseev–Itsykson, *Lifting to Bounded-Depth and Regular Resolutions over Parities via Games*, ECCC TR24-128 rev. 2 (STOC 2025) — related but **not load-bearing**; theorem number unverified, dropped from DEPTH-FLOOR's sources (IPS26 Cor 1.3 gives the depth floor directly);
+  * BSW = Ben-Sasson–Wigderson, J. ACM 2001: Tseitin width ≥ edge expansion (**exact theorem number unverified** — Razborov cites it as BW01 Thm 4.15, not 4.4).
 
   Every dag-like refutation of `Ts_G∘MAJ₃` on an expander has size `Ω(n²)` and a rank-`Ω(n)` line;
   poly size ⇒ depth `Ω(n²/log n)`.

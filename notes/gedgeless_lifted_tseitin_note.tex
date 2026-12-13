@@ -63,8 +63,9 @@ For a gadget $g:\{0,1\}^b\to\{0,1\}$ with $b=O(1)$, the \emph{lift} $\varphi\cir
 variable $x_i$ by a fresh block $z_i\in\{0,1\}^b$ with logical value $g(z_i)$ and expands each clause
 accordingly. Following CMSS (arXiv:2211.17214, Def.~1.1), a gadget is \emph{$k$-stifled} if for every set $S$ of at most
 $k$ input bits and every target value $b\in\{0,1\}$, some assignment to the remaining bits forces
-$g\equiv b$ regardless of the bits in $S$. Majority ($\mathrm{MAJ}_3$), indexing ($\mathrm{IND}_3$) and
-inner-product ($\mathrm{IP}_4$) are $1$-stifled, and $k=1$ is all the bound below needs.
+$g\equiv b$ regardless of the bits in $S$. Majority ($\mathrm{MAJ}_3$, $3$ bits), indexing
+($\mathrm{IND}_1$, $3$ bits) and inner-product ($\mathrm{IP}_2$, $4$ bits) are $1$-stifled, and $k=1$ is
+all the bound below needs.
 
 We use three facts about the base Tseitin measure, all from the companion report
 (\texttt{decisive\_sat}, Theorem~4.4(3) and \S8.1), none new here:
@@ -173,7 +174,7 @@ PC derives the vertex polynomial $P_v=\big(\bigoplus_{e\ni v} g(z_e)\big)\oplus\
 of degree $O(1)$, and $\bigoplus_{v} P_v\equiv 1$ by the Tseitin double count (each edge's $g(z_e)$
 cancels between its two endpoints, the charges sum to $1$). So any $\Res(\oplus)$ hardness must come from
 $\Res(\oplus)$'s restriction to \emph{linear} clauses, not from the formula. For the concrete stifling
-gadgets $\mathrm{MAJ}_3$, $\mathrm{IND}_3$, $\mathrm{IP}_4$ we checked exhaustively that $g$ is constant
+gadgets $\mathrm{MAJ}_3$, $\mathrm{IND}_1$, $\mathrm{IP}_2$ we checked exhaustively that $g$ is constant
 only on affine subspaces of codimension $\ge 2$, so no single linear clause equals ``$g(z_e)=b$'' and the
 constraint is inert under Gaussian elimination. This non-affineness does \emph{not} by itself force
 hardness, however (the AND gadget shows non-affineness alone does not even give codimension $2$).

@@ -1,0 +1,168 @@
+======================================================================
+VERIFICATION: implicit methods vs brute force on perturbed instances
+======================================================================
+  checked 48 perturbed instances; ALL MATCH
+
+======================================================================
+EMPIRICAL FORMULA for sb_gauss: covering of 2-core edges
+  predict = min |S<=2core edges| s.t. each nonlinear v keeps <=1 free incident 2-core edge
+======================================================================
+
+ func=maj   (match = measured sb_gauss == predicted covering)
+  graph           k meas pred  match
+  prism4          1    2    2  OK
+  prism4          2    3    3  OK
+  prism4          3    4    4  OK
+  prism4          4    4    4  OK
+  prism4          5    6    6  OK
+  prism5          1    2    2  OK
+  prism5          2    3    3  OK
+  prism5          3    4    4  OK
+  prism5          4    5    5  OK
+  prism5          5    5    5  OK
+  ladder5         1    1    1  OK
+  ladder5         2    2    2  OK
+  ladder5         3    3    3  OK
+  ladder5         4    4    4  OK
+  ladder5         5    4    4  OK
+  grid3x3         1    1    1  OK
+  grid3x3         2    2    2  OK
+  grid3x3         3    2    2  OK
+  grid3x3         4    4    4  OK
+  grid3x3         5    5    5  OK
+  K4              1    2    2  OK
+  K4              2    3    3  OK
+  K4              3    3    3  OK
+  K4              4    3    4  X
+  wheel5          1    4    4  OK
+  wheel5          2    5    5  OK
+  wheel5          3    5    5  OK
+  wheel5          4    6    6  OK
+  wheel5          5    6    6  OK
+  cubic8_s1       1    2    2  OK
+  cubic8_s1       2    4    4  OK
+  cubic8_s1       3    4    4  OK
+  cubic8_s1       4    5    5  OK
+  cubic8_s1       5    5    5  OK
+  cubic10_s2      1    2    2  OK
+  cubic10_s2      2    4    4  OK
+  cubic10_s2      3    5    5  OK
+  cubic10_s2      4    6    6  OK
+  cubic10_s2      5    7    8  X
+  theta+tail      1    2    2  OK
+  theta+tail      2    2    4  X
+  theta+tail      3    2    4  X
+  theta+tail      4    3    4  X
+  theta+tail      5    3    4  X
+  prism3+2tails   1    2    2  OK
+  prism3+2tails   2    3    3  OK
+  prism3+2tails   3    3    3  OK
+  prism3+2tails   4    4    5  X
+  prism3+2tails   5    5    5  OK
+  --> maj: 42/49 match
+
+ func=rand   (match = measured sb_gauss == predicted covering)
+  graph           k meas pred  match
+  prism4          1    2    2  OK
+  prism4          2    3    3  OK
+  prism4          3    4    4  OK
+  prism4          4    4    4  OK
+  prism4          5    6    6  OK
+  prism5          1    2    2  OK
+  prism5          2    3    3  OK
+  prism5          3    4    4  OK
+  prism5          4    5    5  OK
+  prism5          5    5    5  OK
+  ladder5         1    0    1  X
+  ladder5         2    2    2  OK
+  ladder5         3    3    3  OK
+  ladder5         4    4    4  OK
+  ladder5         5    4    4  OK
+  grid3x3         1    0    1  X
+  grid3x3         2    2    2  OK
+  grid3x3         3    2    2  OK
+  grid3x3         4    3    4  X
+  grid3x3         5    4    5  X
+  K4              1    2    2  OK
+  K4              2    3    3  OK
+  K4              3    3    3  OK
+  K4              4    3    4  X
+  wheel5          1    4    4  OK
+  wheel5          2    5    5  OK
+  wheel5          3    5    5  OK
+  wheel5          4    5    6  X
+  wheel5          5    5    6  X
+  cubic8_s1       1    2    2  OK
+  cubic8_s1       2    4    4  OK
+  cubic8_s1       3    4    4  OK
+  cubic8_s1       4    5    5  OK
+  cubic8_s1       5    5    5  OK
+  cubic10_s2      1    2    2  OK
+  cubic10_s2      2    4    4  OK
+  cubic10_s2      3    5    5  OK
+  cubic10_s2      4    6    6  OK
+  cubic10_s2      5    7    8  X
+  theta+tail      1    2    2  OK
+  theta+tail      2    2    4  X
+  theta+tail      3    2    4  X
+  theta+tail      4    2    4  X
+  theta+tail      5    2    4  X
+  prism3+2tails   1    2    2  OK
+  prism3+2tails   2    3    3  OK
+  prism3+2tails   3    3    3  OK
+  prism3+2tails   4    5    5  OK
+  prism3+2tails   5    5    5  OK
+  --> rand: 37/49 match
+
+ func=and   (match = measured sb_gauss == predicted covering)
+  graph           k meas pred  match
+  prism4          1    2    2  OK
+  prism4          2    3    3  OK
+  prism4          3    4    4  OK
+  prism4          4    4    4  OK
+  prism4          5    6    6  OK
+  prism5          1    2    2  OK
+  prism5          2    3    3  OK
+  prism5          3    4    4  OK
+  prism5          4    5    5  OK
+  prism5          5    5    5  OK
+  ladder5         1    1    1  OK
+  ladder5         2    2    2  OK
+  ladder5         3    3    3  OK
+  ladder5         4    4    4  OK
+  ladder5         5    4    4  OK
+  grid3x3         1    1    1  OK
+  grid3x3         2    2    2  OK
+  grid3x3         3    2    2  OK
+  grid3x3         4    4    4  OK
+  grid3x3         5    5    5  OK
+  K4              1    2    2  OK
+  K4              2    3    3  OK
+  K4              3    3    3  OK
+  K4              4    4    4  OK
+  wheel5          1    4    4  OK
+  wheel5          2    5    5  OK
+  wheel5          3    5    5  OK
+  wheel5          4    6    6  OK
+  wheel5          5    6    6  OK
+  cubic8_s1       1    2    2  OK
+  cubic8_s1       2    4    4  OK
+  cubic8_s1       3    4    4  OK
+  cubic8_s1       4    5    5  OK
+  cubic8_s1       5    5    5  OK
+  cubic10_s2      1    2    2  OK
+  cubic10_s2      2    4    4  OK
+  cubic10_s2      3    5    5  OK
+  cubic10_s2      4    6    6  OK
+  cubic10_s2      5    7    8  X
+  theta+tail      1    0    2  X
+  theta+tail      2    2    4  X
+  theta+tail      3    2    4  X
+  theta+tail      4    3    4  X
+  theta+tail      5    3    4  X
+  prism3+2tails   1    0    2  X
+  prism3+2tails   2    2    3  X
+  prism3+2tails   3    3    3  OK
+  prism3+2tails   4    4    5  X
+  prism3+2tails   5    5    5  OK
+  --> and: 40/49 match

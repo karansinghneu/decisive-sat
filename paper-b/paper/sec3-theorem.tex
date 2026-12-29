@@ -1,0 +1,145 @@
+\section{The theorem and its proof}\label{sec:theorem}
+
+For a partial assignment $\beta$ and a vertex $v$, let $F_v(\beta)=\delta(v)\setminus\mathrm{dom}\,\beta$
+be the \emph{free} edges at $v$, and $|F_v(\beta)|$ the \emph{free degree} of $v$.
+
+\begin{lemma}[residual clauses at a vertex; generalising {\cite[Thm.~4.4]{Sin26}}]\label{lem:residual}
+Let $\beta$ be a partial assignment and $v$ a vertex. The residuals of the clauses of $v$ that $\beta$
+does not satisfy are exactly the clauses on $F_v(\beta)$ that forbid the local assignments rejected by the
+restricted function $g_v|_\beta$ on $F_v(\beta)$. Consequently:
+\begin{enumerate}[label=(\alph*)]
+\item if $|F_v(\beta)|=0$, then $v$ has a falsified clause if $g_v|_\beta=0$, and no unsatisfied clause
+otherwise;
+\item if $|F_v(\beta)|=1$, every residual clause of $v$ is a unit clause;
+\item if $v\notin W$ and $|F_v(\beta)|\ge1$, the residual clauses of $v$ form the complete parity class
+$\mathrm{Par}(F_v(\beta),p)$ with $p=\chi(v)\oplus\bigoplus_{e\in\delta(v)\setminus F_v(\beta)}\beta(e)$.
+In particular, a linear vertex of free degree one has a unit clause.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The clause of $v$ that forbids $b$ is satisfied by $\beta$ iff $\beta$ disagrees with $b$ on an assigned
+edge. So the unsatisfied clauses correspond to the rejected $b$ that agree with $\beta$ off $F_v(\beta)$,
+and the residual of such a clause forbids $b|_{F_v(\beta)}$. Items (a) and (b) follow. For (c), a
+linear $v$ rejects exactly the $b$ of the wrong parity; on the free edges these are the patterns of
+parity $\ne p$, and each of them occurs.
+\end{proof}
+
+\begin{lemma}[affine-residual criterion]\label{lem:D}
+Let $\beta$ be a UP fixpoint without conflict. If every $v\in W$ has free degree at most one under
+$\beta$, then every group of residual clauses equals one complete parity class. So $\Dec$ holds, and
+UP$+$Gauss decides.
+\end{lemma}
+
+\begin{proof}
+Let $D$ be a residual clause, coming from a vertex $v$ of free degree $f$.
+\begin{itemize}
+\item \emph{$f\ge2$.} If $f=0$, then $D$ is empty, so its clause is falsified: a conflict. If $f=1$, then
+$D$ is a unit clause by Lemma~\ref{lem:residual}(b), which a fixpoint does not have.
+\item \emph{$v$ is linear.} By hypothesis every vertex of $W$ has $f\le1$.
+\item \emph{The group of $D$ is $v$'s parity class.} By Lemma~\ref{lem:residual}(c) the residual clauses
+of $v$ form $\mathrm{Par}(F_v,p)$. No other vertex contributes to this group: if $u\ne v$ had
+$F_u=F_v$, then $F_v$ would consist of edges joining $u$ and $v$. In a simple graph there is at most one
+such edge, contradicting $f\ge2$.
+\end{itemize}
+So each group is one complete parity class.
+\end{proof}
+
+\begin{lemma}[linear hanging trees peel]\label{lem:peel}
+Suppose $W\subseteq\Vcore$, and let $\beta$ be a UP fixpoint without conflict. Then $\beta$ assigns
+every edge outside the $2$-core.
+\end{lemma}
+
+\begin{proof}
+Suppose the set $F$ of unassigned edges outside $\core$ is not empty.
+\begin{itemize}
+\item \emph{The hanging forest.} The edges outside $\core$ form a forest, and each of its components meets
+$\Vcore$ in at most one vertex (the one where it hangs). Every component of the graph $(V,F)$ lies inside
+such a component.
+\item \emph{A leaf off the core.} A component of $(V,F)$ with an edge is a tree with at least two leaves.
+At most one of them is on the $2$-core, so some leaf $y$ is off it.
+\item \emph{$y$ forces.} All edges at $y$ lie outside $\core$, and exactly one of them is unassigned, so
+$y$ has free degree one. Since $W\subseteq\Vcore$, the vertex $y$ is linear, and
+Lemma~\ref{lem:residual}(c) gives a unit clause. This contradicts the fixpoint. \qedhere
+\end{itemize}
+\end{proof}
+
+The Lean proof avoids the hanging-forest structure. It argues directly from the peeling definition of
+the $2$-core. Among the unassigned edges outside $\core$, the one deleted earliest by the peeling has an
+endpoint off the $2$-core that meets no other unassigned edge (\lean{TwoCore.unit\_vertex\_exists}).
+
+\begin{theorem}[$2$-core cover bound]\label{thm:main}
+If $W\subseteq\Vcore$, then for every charge $\chi$ and all functions $(h_v)_{v\in W}$,
+\[ \sbg(T(G,\chi,W))\;\le\;\sbd(T(G,\chi,W))\;\le\;\cov(G,W). \]
+\end{theorem}
+
+\begin{proof}
+The first inequality is~\eqref{eq:transfer}. For the second, take $S\subseteq\core$ attaining
+$\cov(G,W)$, and any $\alpha:S\to\{0,1\}$. Run UP from $\alpha$. If it reaches a conflict, $\Dec$ holds.
+Otherwise let $\beta$ be the fixpoint, and let $v\in W$.
+\begin{itemize}
+\item \emph{Tree edges.} Every edge at $v$ outside $\core$ is assigned, by Lemma~\ref{lem:peel}.
+\item \emph{Core edges.} Every edge of $S$ is assigned by $\alpha$, and UP only adds assignments. So the
+free edges at $v$ lie in $(\delta(v)\cap\core)\setminus S$, which has at most one element.
+\end{itemize}
+So every vertex of $W$ has free degree at most one, and Lemma~\ref{lem:D} gives $\Dec$. Thus $S$ is a
+strong backdoor for $\Dec$ of size $\cov(G,W)$.
+\end{proof}
+
+For $W=\emptyset$ the bound is $0$, which recovers $\sbg=0$ for Tseitin formulas \cite[Thm.~4.4(4)]{Sin26}.
+
+\begin{lemma}[a finite forest with an edge has a leaf]\label{lem:leaf}
+A finite acyclic graph with at least one edge has a vertex of degree one.
+\end{lemma}
+
+\begin{proof}
+The last vertex of a longest path has degree one. (The Lean proof counts instead, using the
+edge/component identity for forests and the handshake lemma; see Section~\ref{sec:forest}.)
+\end{proof}
+
+\begin{corollary}[one non-linear vertex]\label{cor:k1}
+Let $W=\{v\}$.
+\begin{enumerate}[label=(\roman*)]
+\item If $v\in\Vcore$, then $\cov(G,\{v\})=d_v-1$, so $\sbg\le\sbd\le d_v-1$.
+\item If $G$ is connected, then $\sbg\le\sbd\le c$, wherever $v$ lies.
+\item Hence, if $G$ is connected and $v\in\Vcore$, then $\sbg\le\min(d_v-1,c)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(i) A cover must leave at most one of the $d_v$ core edges at $v$, so it removes at least $d_v-1$ of them,
+and removing any $d_v-1$ of them works. Theorem~\ref{thm:main} gives the bound.
+
+(ii) Let $T$ be a spanning tree and $S=E\setminus E(T)$, so $|S|=c$. Take $\alpha:S\to\{0,1\}$ and run UP.
+If there is no conflict, let $\beta$ be the fixpoint. The free edges lie in $T$, so they form a forest.
+\begin{itemize}
+\item Suppose $v$ had free degree at least two. Then the forest of free edges has an edge, so it has a
+leaf $y$ by Lemma~\ref{lem:leaf}, and $y\ne v$.
+\item Then $y$ is linear with free degree one, so it has a unit clause. This contradicts the fixpoint.
+\end{itemize}
+So $v$ has free degree at most one, and Lemma~\ref{lem:D} applies.
+
+(iii) Combine (i) and (ii).
+\end{proof}
+
+\begin{remark}[other engines]\label{rem:engines}
+The proofs decide every branch through the situation of Lemma~\ref{lem:D}: every residual clause comes
+from a linear vertex of free degree at least two. In that situation, each such vertex's clauses also form
+a complete parity class in the \emph{original} formula, and every clause of a vertex of $W$ is already
+satisfied. So the same bounds hold for every sound propagator that decides such branches. This includes
+the reference implementation used in our experiments (Appendix~\ref{app:exp}), which detects parity
+classes among the original clauses and feeds literals implied by Gaussian elimination back into UP. It
+also includes any combination of UP with complete Gaussian elimination on detected parity constraints,
+such as the parity reasoning of XOR-aware solvers \cite{HJ12,SGM20}, provided ``decided'' is read as in
+Definition~\ref{def:engine}. This remark is not machine-checked.
+\end{remark}
+
+\begin{remark}[multigraphs]\label{rem:multigraph}
+Simplicity is used once, in Lemma~\ref{lem:D}, to separate the groups of different vertices. In a
+loopless multigraph two vertices $u\ne v$ can have $F_u=F_v$ with $|F_v|\ge2$, but only if all those free
+edges join $u$ and $v$. Their residual clauses are then $\mathrm{Par}(F_v,p_u)$ and
+$\mathrm{Par}(F_v,p_v)$. If $p_u=p_v$ they merge into one class. If $p_u\ne p_v$ the rows are
+inconsistent and UP$+$Gauss answers \textsc{conflict}, although $\Dec$ does not hold. So the bound
+$\sbg\le\cov$ extends to loopless multigraphs for UP$+$Gauss (by hand), while the Lean statement covers
+simple graphs. The same situation is handled for pure Tseitin formulas in \cite[Thm.~4.4, Part~4]{Sin26}.
+\end{remark}

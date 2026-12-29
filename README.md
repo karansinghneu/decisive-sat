@@ -6,7 +6,9 @@ fixed before a SAT/UNSAT outcome is inevitable?*  The research report is in
 
 A companion Lean 4 / Mathlib development machine-checking the nonlinear-perturbation result of
 REPORT §4.10 (Theorem 4.10 and Corollary 4.10, with Lemma D and Lemma Peel; 0 `sorry`s) is in
-[`lean/`](lean/) — see [`lean/STATUS.md`](lean/STATUS.md).
+[`lean/`](lean/) — see [`lean/STATUS.md`](lean/STATUS.md). The paper written about it, *A Machine-Checked
+2-Core Bound on Gaussian-Elimination Backdoors for Perturbed Tseitin Formulas* (draft), is in
+[`paper-b/`](paper-b/).
 
 Everything else is pure Python (3.11+) with `numpy` and `networkx`; `pytest` for tests.
 An interactive, animated guide for first-time readers (no mathematics or computer science background

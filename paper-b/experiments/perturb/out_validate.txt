@@ -1,0 +1,46 @@
+graph            m   c g_for g_edg dt_UP sb_UP sb_g   sat  checks
+C4               4   1     1     3     1     1    0 False  OK
+C5               5   1     1     4     1     1    0 False  OK
+C6               6   1     1     4     1     1    0 False  OK
+C8               8   1     1     4     1     1    0 False  OK
+tadpole(4,2)     6   1     1     4     1     1    0 False  OK
+tadpole(5,3)     8   1     1     4     1     1    0 False  OK
+theta(2,2,2)     6   2     2     5     2     2    0 False  OK
+theta(3,3,2)     8   2     2     5     2     2    0 False  OK
+K4               6   3     3     5     3     3    0 False  OK
+prism3           9   4     4     6     4     4    0 False  OK
+prism4          12   5     5     7     5     5    0 False  OK
+prism5          15   6     6     9     6     6    0 False  OK
+ladder4         10   3     3     5     3     3    0 False  OK
+ladder5         13   4     4     7     4     4    0 False  OK
+grid2x3          7   2     2     5     2     2    0 False  OK
+grid3x3         12   4     4     7     4     4    0 False  OK
+wheel4           8   4     4     7     4     4    0 False  OK
+wheel5          10   5     5     8     5     5    0 False  OK
+bowtie           6   2     2     5     2     2    0 False  OK
+cubic6_s1        9   4     4     6     4     4    0 False  OK
+cubic8_s1       12   5     5     7     5     5    0 False  OK
+cubic10_s2      15   6     6     9     6     6    0 False  OK
+
+sb_UP implicit-hitting-set vs brute force:
+  C4             ihs=1 bf=1 OK
+  C5             ihs=1 bf=1 OK
+  C6             ihs=1 bf=1 OK
+  C8             ihs=1 bf=1 OK
+  tadpole(4,2)   ihs=1 bf=1 OK
+  tadpole(5,3)   ihs=1 bf=1 OK
+  theta(2,2,2)   ihs=2 bf=2 OK
+  theta(3,3,2)   ihs=2 bf=2 OK
+  K4             ihs=3 bf=3 OK
+  prism3         ihs=4 bf=4 OK
+  prism4         ihs=5 bf=5 OK
+  ladder4        ihs=3 bf=3 OK
+  grid2x3        ihs=2 bf=2 OK
+  grid3x3        ihs=4 bf=4 OK
+  wheel4         ihs=4 bf=4 OK
+  wheel5         ihs=5 bf=5 OK
+  bowtie         ihs=2 bf=2 OK
+  cubic6_s1      ihs=4 bf=4 OK
+  cubic8_s1      ihs=5 bf=5 OK
+
+VALIDATION: ALL OK

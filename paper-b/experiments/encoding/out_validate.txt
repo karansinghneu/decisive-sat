@@ -1,0 +1,47 @@
+========================================================================
+(0) k=0: pure Tseitin reproduces sb_gauss=0, sb_up=cyclomatic (both enc)
+========================================================================
+  C5 | c=1 | direct: sb_g=0 sb_up=1 | aux: sb_g=0 sb_up=1
+  K4 | c=3 | direct: sb_g=0 sb_up=3 | aux: sb_g=0 sb_up=3
+  prism3 | c=4 | direct: sb_g=0 sb_up=4 | aux: sb_g=0 sb_up=4
+  grid2x3 | c=2 | direct: sb_g=0 sb_up=2 | aux: sb_g=0 sb_up=2
+  wheel4 | c=4 | direct: sb_g=0 sb_up=4 | aux: sb_g=0 sb_up=4
+  --> PASS
+
+========================================================================
+(1) direct encoding: sb_gauss == cov  (sibling reproduction)
+========================================================================
+  grid3x3  maj  k=1: sb_g=1 cov=1 OK
+  grid3x3  maj  k=2: sb_g=2 cov=2 OK
+  grid3x3  rand k=1: sb_g=0 cov=1 X
+  grid3x3  rand k=2: sb_g=2 cov=2 OK
+  grid3x3  and  k=1: sb_g=1 cov=1 OK
+  grid3x3  and  k=2: sb_g=2 cov=2 OK
+  wheel5   maj  k=1: sb_g=4 cov=4 OK
+  wheel5   maj  k=2: sb_g=5 cov=5 OK
+  wheel5   rand k=1: sb_g=4 cov=4 OK
+  wheel5   rand k=2: sb_g=5 cov=5 OK
+  wheel5   and  k=1: sb_g=4 cov=4 OK
+  wheel5   and  k=2: sb_g=5 cov=5 OK
+  prism4   maj  k=1: sb_g=2 cov=2 OK
+  prism4   maj  k=2: sb_g=3 cov=3 OK
+  prism4   rand k=1: sb_g=2 cov=2 OK
+  prism4   rand k=2: sb_g=3 cov=3 OK
+  prism4   and  k=1: sb_g=2 cov=2 OK
+  prism4   and  k=2: sb_g=3 cov=3 OK
+  K4       maj  k=1: sb_g=2 cov=2 OK
+  K4       maj  k=2: sb_g=3 cov=3 OK
+  K4       rand k=1: sb_g=2 cov=2 OK
+  K4       rand k=2: sb_g=3 cov=3 OK
+  K4       and  k=1: sb_g=2 cov=2 OK
+  K4       and  k=2: sb_g=3 cov=3 OK
+
+========================================================================
+(2) aux SAT-equivalent to direct (edge-projected brute force)
+========================================================================
+  --> ALL aux projections match direct
+
+========================================================================
+(3) implicit strong_backdoor == brute force (both enc, both treatments)
+========================================================================
+  checked 144; ALL MATCH

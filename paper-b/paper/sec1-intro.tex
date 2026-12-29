@@ -1,0 +1,94 @@
+\section{Introduction}\label{sec:intro}
+
+\paragraph{XOR-aware solving.}
+Many SAT instances from cryptanalysis and verification are mostly parity constraints. Solvers such as
+CryptoMiniSat recognise parity constraints inside a CNF and reason about them by Gaussian elimination
+over $\F$ \cite{SNC09,HJ12,SGM20,LJN12}. Tseitin formulas \cite{Tse68,Urq87} are the extreme case.
+Every constraint is a parity, so the whole formula is one linear system. Unit propagation plus Gaussian
+elimination decides it with no decisions at all: its strong backdoor \cite{WGS03} for that sub-solver
+is empty \cite[Thm.~4.4(4)]{Sin26}.
+
+\paragraph{The question.}
+What happens when a few constraints are \emph{not} parities? Take a graph $G$ with a charge $\chi$, and
+replace the parity constraint at each vertex of a set $W$ by an arbitrary Boolean function of its
+incident edges. Encode every vertex in the same direct way: one clause per forbidden local assignment,
+and no auxiliary variables. Call the result $T(G,\chi,W)$, the \emph{perturbed Tseitin formula}.
+The same family appears in our companion paper on resolution over parities \cite{Sin26a}, where
+lifted Tseitin formulas turn out to be special cases of it. We ask how many decisions an XOR-aware
+solver needs on $T(G,\chi,W)$. We measure this by $\sbg$, the minimum size of a strong backdoor for
+unit propagation plus Gaussian elimination.
+
+\paragraph{The answer, in one theorem.}
+Write $\core$ for the edge set of the $2$-core of $G$ and $d_v$ for the number of $2$-core edges at
+$v$. The \emph{$2$-core covering number} $\cov(G,W)$ is the fewest $2$-core edges whose removal leaves
+every vertex of $W$ with at most one incident $2$-core edge.
+
+\begin{theorem}[main result; Theorem~\ref{thm:main} and Corollary~\ref{cor:k1}; machine-checked for the model $\Dec$, Section~\ref{sec:lean}]
+\label{thm:intro}
+Let $G$ be a finite simple graph, $\chi$ any charge, $W$ a set of vertices of the $2$-core, and the
+functions at $W$ arbitrary. Then $\sbg(T(G,\chi,W))\le\cov(G,W)$. For $W=\{v\}$ the right-hand side is
+$d_v-1$. If $G$ is connected and $|W|=1$, then also $\sbg\le c$, where $c=|E|-|V|+1$.
+\end{theorem}
+
+The theorem sits where four areas meet.
+\begin{itemize}
+\item \emph{SAT solving.} It bounds the number of decisions an XOR-aware solver needs once non-linear
+constraints are mixed into a parity system. The bound depends only on where those constraints sit in
+the graph, not on which functions they are.
+\item \emph{Proof complexity.} The formulas are the perturbed Tseitin formulas of \cite{Sin26a}. There,
+the tree-like $\ResX$ size of lifted Tseitin formulas is governed by a different parameter, and $\cov$
+can be exponentially larger (Section~\ref{sec:proofsize}). So $\cov$ measures solver effort, not proof
+size.
+\item \emph{Graph theory.} The bound is a graph parameter of the $2$-core. It is a covering problem on
+$2$-core edges, computable in polynomial time (Remark~\ref{rem:bmatching}). For one perturbed vertex it
+is the $2$-core degree minus one.
+\item \emph{Formal verification.} The proof is checked in Lean~4 with Mathlib \cite{dMU21,mathlib20},
+for a conservative model of the propagator from which the bound transfers by a three-line argument,
+with no \texttt{sorry} and only the axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. On the way it proves a graph lemma that Mathlib's file on acyclic graphs states
+only for trees: a finite forest with an edge has a leaf (Section~\ref{sec:forest}).
+\end{itemize}
+
+\paragraph{What is claimed and what is not.}
+\begin{itemize}
+\item \emph{An upper bound only.} We prove no lower bound on $\sbg$. For one perturbed vertex the bound
+$\min(d_v-1,c)$ was attained in every case we computed (Observation~\ref{obs:k1}). That is data from
+small graphs, not a theorem.
+\item \emph{The obvious strengthenings are false, and we say so.} The bound fails without the $2$-core
+hypothesis, and the exact law ``$\sbg=\cov$'', which our own experiments first suggested, is false
+(Section~\ref{sec:limits}). We report these counterexamples because they show what the theorem does
+and does not say.
+\item \emph{Engines matter in the corners.} The theorem holds for every propagator considered here.
+Some of the counterexamples, however, depend on details of the Gaussian-elimination step, and we report
+which (Table~\ref{tab:cx}).
+\item \emph{One encoding.} The proof uses the direct encoding (Section~\ref{sec:encoding}).
+\item \emph{Credit.} The linear endpoint is not new. For $W=\emptyset$, the bound $\sbup\le c$ for unit
+propagation alone follows from Laitinen, Junttila and Niemel\"a \cite[Thm.~1]{LJN12}, who show that
+tree-like parity constraints are decided by unit propagation, and from Gwynne and Kullmann \cite{GK14}.
+Backdoors into a class of affine (parity) instances are studied, as an abstract notion, by Gaspers,
+Misra, Ordyniak, Szeider and \v{Z}ivn\'y \cite{GMOSZ17}. What we did not find in the literature is an
+exact graph-parametric bound of this kind for injected non-linear vertices. That is a negative search
+result, not a proof of novelty.
+\item \emph{What the machine check covers.} The Lean kernel has checked the formal statements. The
+remaining trust is in the faithfulness of those statements to the informal ones, which
+Section~\ref{sec:faithful} examines item by item.
+\end{itemize}
+
+\paragraph{Use of AI tools.} This work was done with extensive use of AI systems, and we state how.
+\begin{itemize}
+\item \emph{Drafting.} AI agents (large language models) carried out the literature search, proposed
+and attempted the proofs, wrote the Lean formalisation, wrote the experiments, and drafted this paper.
+\item \emph{Auditing.} Audits were done by a separate AI system. The Lean development is one such
+audit: it was written from the pencil proof and checks it. No human expert has checked the proofs.
+\item \emph{What is machine-checked.} The Lean kernel has checked the formal statements of
+Section~\ref{sec:lean}. The remaining trust is in the faithfulness of the formal definitions to the
+informal ones (Section~\ref{sec:faithful}), and in Lean and Mathlib themselves.
+\item \emph{The author's role.} The author chose the questions, directed the work, decided what to
+claim, and takes full responsibility for the content, including any errors.
+\end{itemize}
+
+\paragraph{Organisation.} Section~\ref{sec:defs} gives the definitions. Section~\ref{sec:theorem} proves
+the theorem by hand. Section~\ref{sec:lean} describes the Lean formalisation and how its faithfulness
+was checked. Section~\ref{sec:limits} gives the counterexamples, the single-vertex data and the
+relation to proof size. Section~\ref{sec:open} lists open problems. Appendix~\ref{app:lean} lists the
+formal statements, and Appendix~\ref{app:exp} lists the experiments with exact commands.

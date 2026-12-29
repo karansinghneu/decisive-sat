@@ -1,0 +1,102 @@
+\section{Definitions}\label{sec:defs}
+
+\paragraph{Graphs.} $G=(V,E)$ is a finite simple graph, and $\delta(v)$ is the set of edges at $v$. (The
+pencil proof also covers loopless multigraphs; the Lean development covers simple graphs. See
+Remark~\ref{rem:multigraph}.) For connected $G$ the \emph{cyclomatic number} is $c=|E|-|V|+1$; it is the
+size of every feedback edge set, that is, of the complement of every spanning tree.
+
+\begin{definition}[$2$-core]\label{def:core}
+The \emph{$2$-core} edge set $\core\subseteq E$ is the largest set of edges such that every endpoint of
+an edge of $\core$ is incident to at least two edges of $\core$. (A union of such sets is again such a
+set, so the largest one exists. It is what remains after repeatedly deleting the edges at vertices of
+degree at most one.) A vertex is \emph{on the $2$-core} if it is incident to an edge of $\core$; we write
+$\Vcore$ for these vertices. The \emph{$2$-core degree} of $v$ is $d_v=|\delta(v)\cap\core|$. So $d_v=0$
+for vertices off the $2$-core and $d_v\ge2$ for vertices on it.
+\end{definition}
+
+\begin{definition}[perturbed Tseitin formula]\label{def:T}
+Let $\chi:V\to\{0,1\}$ be a charge, $W\subseteq V$ a set of \emph{non-linear} vertices, and
+$h_v:\{0,1\}^{\delta(v)}\to\{0,1\}$ a function for each $v\in W$. The constraint of a vertex $v$ is
+\[ \textstyle g_v(x)=1 \quad\text{where}\quad g_v(x)=\bigl[\bigoplus_{e\in\delta(v)}x_e=\chi(v)\bigr]
+\text{ for } v\notin W,\qquad g_v=h_v \text{ for } v\in W. \]
+The formula $T(G,\chi,W)$ has one variable $x_e$ per edge and, in the \emph{direct encoding}, one clause
+for each vertex $v$ and each local assignment $b\in\{0,1\}^{\delta(v)}$ with $g_v(b)=0$, namely the
+clause that is false exactly at $b$. There are no auxiliary variables, and duplicate clauses are merged.
+\end{definition}
+
+So $T(G,\chi,\emptyset)$ is the usual Tseitin formula. A function of at most one variable is affine, so
+a genuinely non-linear vertex has degree at least two. Our results hold for \emph{every} choice of the
+$h_v$, affine or not; the interesting case is non-affine.
+
+\paragraph{Unit propagation.} Let $\alpha$ be a partial assignment of the variables. A clause is
+\emph{unit} if it is not satisfied and has exactly one unassigned literal. Unit propagation (UP)
+repeatedly sets such a literal to true. It stops with a \emph{conflict} if some clause becomes falsified,
+and otherwise at a \emph{fixpoint}, where no clause is unit. Whether it ends in a conflict, and the
+fixpoint when it does not, do not depend on the order of the steps. This is the standard confluence of
+unit propagation, and Section~\ref{sec:faithful} uses it once.
+
+\begin{definition}[residual clauses, parity classes]\label{def:residual}
+Let $\beta$ be a partial assignment. The \emph{residual} of a clause that $\beta$ does not satisfy is the
+clause formed by its unassigned literals. For a variable set $U$ with $|U|=k\ge1$ and $p\in\{0,1\}$, the
+\emph{complete parity class} $\mathrm{Par}(U,p)$ is the set of the $2^{k-1}$ clauses on $U$ that forbid
+the assignments of parity $\ne p$. It is the direct encoding of $\bigoplus_{e\in U}x_e=p$.
+\end{definition}
+
+\begin{definition}[UP$+$Gauss]\label{def:engine}
+Given a partial assignment $\alpha$, run UP from $\alpha$. If it ends in a conflict, answer
+\textsc{conflict}. Otherwise let $\beta$ be the fixpoint, and group the residual clauses of the clauses
+that $\beta$ does not satisfy by their variable set. Every complete parity class inside a group gives
+one $\F$-linear equation, a \emph{row}.
+\begin{itemize}
+\item If the rows are inconsistent, answer \textsc{conflict}.
+\item If the rows are consistent and every residual clause lies in a complete parity class, answer
+\textsc{sat}. (Any solution of the rows, together with $\beta$, satisfies the formula.)
+\item Otherwise answer \textsc{open}.
+\end{itemize}
+The assignment $\alpha$ is \emph{decided} if the answer is \textsc{sat} or \textsc{conflict}.
+\end{definition}
+
+The Lean development uses a smaller notion of ``decided''.
+
+\begin{definition}[the conservative model $\Dec$]\label{def:dec}
+$\Dec(\alpha)$ holds if UP from $\alpha$ reaches a conflict, or reaches a fixpoint at which every group
+of residual clauses \emph{equals} one complete parity class.
+\end{definition}
+
+\begin{lemma}\label{lem:under}
+If $\Dec(\alpha)$, then UP$+$Gauss decides $\alpha$.
+\end{lemma}
+\begin{proof}
+In the second case every residual clause lies in a complete parity class, so UP$+$Gauss answers
+\textsc{sat} or \textsc{conflict}, according to whether the rows are consistent.
+\end{proof}
+
+$\Dec$ omits one way in which UP$+$Gauss decides: the rows can be inconsistent while some other residual
+clause survives. So $\Dec$ under-approximates UP$+$Gauss.
+
+\begin{definition}[strong backdoors \cite{WGS03}]\label{def:backdoor}
+A set $S$ of variables is a \emph{strong backdoor} for a notion of ``decided'' if every assignment
+$\alpha:S\to\{0,1\}$ is decided. We write $\sbg(F)$ for the minimum size of a strong backdoor of $F$ for
+UP$+$Gauss, and $\sbd(F)$ for the minimum size for $\Dec$. The set of all variables is always a strong
+backdoor for both, so both minima exist.
+\end{definition}
+
+By Lemma~\ref{lem:under}, every strong backdoor for $\Dec$ is one for UP$+$Gauss. Hence
+\begin{equation}\label{eq:transfer}
+\sbg(F)\;\le\;\sbd(F)\qquad\text{for every CNF } F.
+\end{equation}
+This inequality is how the machine-checked bound on $\sbd$ transfers to $\sbg$.
+
+\begin{definition}[$2$-core covering number]\label{def:cov}
+\[ \cov(G,W)=\min\bigl\{\,|S| \;:\; S\subseteq\core,\ \ |(\delta(v)\cap\core)\setminus S|\le1\ \text{for every } v\in W\,\bigr\}. \]
+The set $S=\core$ qualifies, so the minimum exists. Vertices of $W$ off the $2$-core impose no condition.
+\end{definition}
+
+\begin{remark}[$\cov$ is a matching problem]\label{rem:bmatching}
+Write $M=\core\setminus S$. The condition says that every $v\in W$ has at most one edge of $M$, and
+minimising $|S|$ means maximising $|M|$. So $\cov(G,W)=|\core|-m^*$, where $m^*$ is the largest number of
+$2$-core edges that can be chosen with at most one chosen edge at each vertex of $W$. This is a
+maximum simple $b$-matching problem ($b(v)=1$ on $W$, no bound elsewhere), solvable in polynomial time
+\cite{Sch03}. For $W=V$ and $\core=E$ it gives $\cov(G,V)=|E|-\nu(G)$, with $\nu$ the matching number,
+as observed in \cite[proof of Prop.~3.3]{Sin26a}.
+\end{remark}

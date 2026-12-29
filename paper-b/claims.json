@@ -1,0 +1,379 @@
+{
+  "schema": "falsify-first/ledger@1",
+  "title": "Characterize how injecting nonlinear vertex-constraints into a Tseitin (parity) ",
+  "author": "author",
+  "created": "2026-12-06",
+  "claims": [
+    {
+      "id": "HYBRID",
+      "statement": "Hybrid decisive number of a Tseitin system with k injected nonlinear vertices = g_forest(linear core) + correction(nonlinear vertices, weighted by tree vs 2-core position); and sb_gauss jumps from 0 once any nonlinear vertex is present.",
+      "status": "conjecture",
+      "author": "author",
+      "novelty": "partly-known",
+      "created": "2026-12-06",
+      "evidence": [
+        {
+          "kind": "citation",
+          "locator": "Gaspers, Misra, Ordyniak, Szeider, Zivny, Backdoors into Heterogeneous Classes of SAT and CSP, AAAI 2014 / JCSS 2017 / arXiv:1509.05725 (closest; FPT detection only)",
+          "date": "2026-12-06",
+          "note": "Closest prior: heterogeneous backdoors formalize 'fix vars so each branch lands in a tractable base class', BUT (1) FPT detection not exact value, (2) explicitly EXCLUDES affine from the SAT/CNF setting, (3) no dt_UP, no sb_gauss, (4) no graph-game/cyclomatic parameter -> no vertex-position notion, (5) no linear-core+correction decomposition. The interpolation itself found in NO source. Also Crowston-Gutin-Jones-Yeo arXiv:1110.5915 (almost-all-linear, but counts unsat LINEAR eqns, not injected nonlinear); Chew-de Colnet-Slivovsky-Szeider AAAI 2024 arXiv:2402.00542 (perturbed parity, still pure)."
+        },
+        {
+          "kind": "computation",
+          "locator": "experiments/perturb/NOTES.md",
+          "date": "2026-12-06",
+          "command": "/usr/bin/env python3 experiments/perturb/run_experiments.py",
+          "note": "SPLIT RESULT. sb_gauss: CLEAN -- exact k=1 law sb_gauss=(#incident 2-core edges -1) for MAJ/rand; general-k upper bound sb_gauss<=min 2-core cover leaving each nonlinear vertex <=1 free incident 2-core edge held 100%, exact in expander regime (AND 38/39, MAJ 37/39, rand 31/39), over-predicts only in 2 understood modes (low cyclomatic saturation; UNSAT-collapse). UP measures (dt_UP,sb_UP): MESSY -- no exact formula; dt_UP-g_forest=0 for rand, grows sub-linearly (<=3 at k=5 on 15 edges) for AND/MAJ; the per-vertex (deg-1) correction REFUTED for UP. Position: degradation is purely a 2-CORE phenomenon; tree vertices cost 0 on all measures. CAVEAT: relative to the 'forbid non-accepting assignments' CNF encoding; aux-variable encoding untested."
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "from": null,
+          "to": "conjecture",
+          "reason": "claim registered"
+        }
+      ]
+    },
+    {
+      "id": "MECH",
+      "statement": "Mechanism: a nonlinear vertex constraint can be insensitive in a coordinate, so 'all-but-one incident edges known' no longer forces the last edge; this stalls UP leaf-peeling locally and removes global GF(2) solvability.",
+      "status": "empirical",
+      "author": "author",
+      "novelty": "not-found",
+      "created": "2026-12-06",
+      "evidence": [
+        {
+          "kind": "citation",
+          "locator": "Dilkina, Gomes, Sabharwal, Tradeoffs in the Complexity of Backdoor Detection, CP 2007 (nearest: propagation power changes backdoor size)",
+          "date": "2026-12-06",
+          "note": "No prior formalization of 'constraint insensitivity stalls unit propagation'; nearest is propagation-power-vs-backdoor-size. NOT-FOUND."
+        },
+        {
+          "kind": "computation",
+          "locator": "experiments/perturb/NOTES.md",
+          "date": "2026-12-06",
+          "command": "/usr/bin/env python3 experiments/perturb/mech.py",
+          "note": "CONFIRMED, 0 mismatches vs accept-predicate theory: UP forces iff exactly one value accepts, stalls iff both do. XOR stall-fraction 0.00 always; nonlinear vertices stall (AND chi=0: 0.5/0.75/0.875 at deg 2/3/4; MAJ 0.25-0.5; rand ~0.25). k=0 validation PASS: dt_UP=g_forest, sb_UP=c, sb_gauss=0 on all 22 graphs."
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "from": null,
+          "to": "conjecture",
+          "reason": "claim registered"
+        },
+        {
+          "date": "2026-12-06",
+          "from": "conjecture",
+          "to": "empirical",
+          "reason": "Stalling mechanism pinned by exact computation (UP forces iff exactly one extension accepts); matches theory with 0 mismatches."
+        }
+      ]
+    },
+    {
+      "id": "GAUSS_COVER",
+      "statement": "For a Tseitin system with nonlinear vertices, sb_gauss = minimum 2-core edge set whose removal leaves every nonlinear vertex with <=1 free incident 2-core edge (a '2-core covering number'); exact k=1 law sb_gauss=(2-core degree of the nonlinear vertex)-1. Upper-bound direction conjectured provable outright; equality in the expander/generic regime.",
+      "status": "refuted",
+      "author": "author",
+      "novelty": "not-found",
+      "created": "2026-12-06",
+      "evidence": [
+        {
+          "kind": "computation",
+          "locator": "experiments/perturb/NOTES.md",
+          "date": "2026-12-06",
+          "command": "/usr/bin/env python3 experiments/perturb/analyze.py",
+          "note": "Upper bound sb_gauss<=covering held 100% (every miss is meas<pred). Exact: AND 38/39, MAJ 37/39, rand 31/39 on prisms/ladders/grids/K4/wheels/cubic. k=1 deg-1 law exact for MAJ/rand (grid corner/edge/center=1/2/3; wheel hub deg5/6=4/5)."
+        },
+        {
+          "kind": "computation",
+          "locator": "experiments/encoding/NOTES.md",
+          "date": "2026-12-06",
+          "command": "/usr/bin/env python3 experiments/encoding/run.py",
+          "note": "NEGATIVE: GAUSS_COVER is ENCODING-SPECIFIC. Under a standard auxiliary-variable (Tseitin-circuit) encoding of the nonlinear vertices, both sb_gauss=cov AND the upper bound sb_gauss<=cov FAIL for k>=2 (sb_gauss STRICTLY EXCEEDS cov; maj match-rate vs cov drops 55/64 direct -> 22/64 aux). Aux-variable fixability does NOT explain it (aux-all vs aux-edge differ by <=1); it is genuine UP weakening: under aux, a nonlinear vertex with d-1 edges fixed STALLS (gate vars dangle OPEN) instead of linearizing, so cov edges are no longer a backdoor. Validation solid: k=0 reproduces pure Tseitin both encodings; aux is SAT-equivalent to direct (edge-projected brute force); implicit backdoor==brute force incl. the divergent rows. ROBUST KERNEL: (1) nonlinear 2-core vertices jump sb_gauss from 0 in EVERY encoding; (2) k=1 law sb_gauss=deg_2core-1 survives aux in the expander regime exactly."
+        },
+        {
+          "kind": "counterexample",
+          "locator": "theory/GAUSS_COVER_PROOF.md (section 4.1 stranding graph; pure-path P5; C5; theta4)",
+          "date": "2026-12-06",
+          "note": "REFUTED as general/equality law: (a) general W: two triangles sharing a vertex + tail v-w-z, v,w AND: cov=1 but sb_gauss=2 (tree-nonlinear vertex strands an edge). (b) pure path 0-1-2-3-4, internals AND: cov=0 but sb_gauss=1. (c) equality fails even for W subseteq 2-core: C5 two nonlinear sb_gauss=1<cov=2 (saturation at c=1); theta4 degree-3 vertex sb_gauss=1<cov=2 (collapse). (d) encoding: aux encoding sb_gauss>cov for k>=2."
+        },
+        {
+          "kind": "counterexample",
+          "locator": "theory/GAUSS_COVER_PROOF.md",
+          "date": "2026-12-06",
+          "note": "Sec 4.1 stranding graph: two triangles sharing a vertex + tail v-w-z, v,w AND: cov=1 but sb_gauss=2. Pure path 0-1-2-3-4 internals AND: cov=0 but sb_gauss=1. Equality fails even for W subseteq 2-core: C5 two nonlinear sb_gauss=1<cov=2 (saturation c=1); theta4 deg-3 sb_gauss=1<cov=2 (collapse). Aux encoding: sb_gauss>cov for k>=2."
+        },
+        {
+          "kind": "computation",
+          "locator": "experiments/paper_b_checks.py",
+          "date": "2026-12-27",
+          "command": "/usr/bin/env python3 -I experiments/paper_b_checks.py > experiments/results_paper_b_checks.txt",
+          "note": "section [B]: exact brute-force strong backdoors for B1-B5 under three propagators (Lean-model, residual, reference); B1 engine-dependent, B2 engine-independent; the B1 branch x_vs=1 is OPEN for the first two and SAT for reference"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "from": null,
+          "to": "conjecture",
+          "reason": "claim registered"
+        },
+        {
+          "date": "2026-12-06",
+          "from": "conjecture",
+          "to": "refuted",
+          "reason": "General/equality/encoding-robust form refuted by explicit counterexamples. Survivors: GC_THM (proved, narrow) and GC_K1 (proved); equality open only under expansion+genericity."
+        }
+      ]
+    },
+    {
+      "id": "GC_THM",
+      "statement": "sb_gauss(T(G,chi,W)) <= cov(G,W) under the hypothesis W subseteq V(2-core) (every nonlinear vertex on the 2-core), DIRECT no-auxiliary-variable encoding, all charges.",
+      "status": "proved",
+      "author": "author",
+      "novelty": "not-found",
+      "created": "2026-12-06",
+      "evidence": [
+        {
+          "kind": "proof",
+          "locator": "theory/GAUSS_COVER_PROOF.md (Theorem 1; Lemma D affine-residual-decidable + Lemma Peel linear-tree-peeling + cov choice)",
+          "date": "2026-12-06",
+          "note": "Opus proof, UNAUDITED (no external reader). Corroborated by an independent stdlib brute-force verifier: 0 violations over 2400+ instances with every 2-core vertex nonlinear, arbitrary non-affine functions (graphs <=9 edges; asymptotics not visible)."
+        },
+        {
+          "kind": "proof",
+          "locator": "theory/GAUSS_COVER_PROOF.md",
+          "date": "2026-12-06",
+          "note": "Theorem 1 (Lemma D affine-residual-decidable + Lemma Peel linear-tree-peeling + cov choice). Opus proof, UNAUDITED. Independent stdlib brute-force verifier: 0 violations over 2400+ instances, every 2-core vertex nonlinear, arbitrary non-affine fns (graphs <=9 edges; asymptotics not visible)."
+        },
+        {
+          "kind": "computation",
+          "locator": "experiments/paper_b_checks.py",
+          "date": "2026-12-27",
+          "command": "/usr/bin/env python3 -I experiments/paper_b_checks.py > experiments/results_paper_b_checks.txt",
+          "note": "paper B checks [A],[D]: pure Tseitin sb_gauss = 0 on 8 graphs; sb_gauss <= cov in 160/160 random instances with every 2-core vertex nonlinear, for all three propagators; small graphs only"
+        },
+        {
+          "kind": "proof",
+          "locator": "../../decisive_sat/lean/DecisiveSat/Theorems.lean",
+          "date": "2026-12-27",
+          "command": "cd ../../decisive_sat/lean && lake build && lake env lean DecisiveSat/Axioms.lean",
+          "note": "Lean 4 + Mathlib v4.36.0, theorem1 (sb_dec <= cov for the conservative model Decided, simple graphs; transfers to UP+Gauss by the 3-line Lemma 2.6 of paper B), with lemmaD and lemmaPeel; sorry-free, #print axioms only propext/Classical.choice/Quot.sound. Rebuilt from source by copilot-cli on 2026-12-27 (18,273 jobs, 129 min), axioms output reproduced exactly"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "from": null,
+          "to": "conjecture",
+          "reason": "claim registered"
+        },
+        {
+          "date": "2026-12-06",
+          "from": "conjecture",
+          "to": "proved",
+          "reason": "Proved for direct encoding under W subseteq 2-core; proof + exhaustive small-graph corroboration. Unaudited."
+        }
+      ]
+    },
+    {
+      "id": "GC_K1",
+      "statement": "GC_K1: for a single nonlinear vertex v (W = {v}), direct encoding, every charge and every vertex function: (i) if v is on the 2-core, cov(G,{v}) = d_v - 1, so sb_gauss <= d_v - 1; (ii) if G is connected, sb_gauss <= c = |E| - |V| + 1, wherever v lies; (iii) hence sb_gauss <= min(d_v - 1, c) for v on the 2-core of a connected G. (Lean, simple graphs: cov_singleton, cor2_i, cor2_c_bound, cor2_ii; the Lean bound is for the conservative model Decided and transfers to UP+Gauss.)",
+      "status": "proved",
+      "author": "author",
+      "novelty": "not-found",
+      "created": "2026-12-06",
+      "evidence": [
+        {
+          "kind": "proof",
+          "locator": "theory/GAUSS_COVER_PROOF.md (Corollary 2(i),(ii))",
+          "date": "2026-12-06",
+          "note": "Both bounds proved. Exact =min(d_v-1,c) on AND/MAJ 800/800; <= for arbitrary functions 6078/6078. Survives aux encoding in expander regime (experiments/encoding)."
+        },
+        {
+          "kind": "proof",
+          "locator": "theory/GAUSS_COVER_PROOF.md",
+          "date": "2026-12-06",
+          "note": "Corollary 2(i),(ii): cov({v})=d_v-1; sb_gauss<=min(d_v-1,c). Exact =min(d_v-1,c) on AND/MAJ 800/800; <= for arbitrary fns 6078/6078. Survives aux encoding in expander regime."
+        },
+        {
+          "kind": "computation",
+          "locator": "experiments/paper_b_checks.py",
+          "date": "2026-12-27",
+          "command": "/usr/bin/env python3 -I experiments/paper_b_checks.py > experiments/results_paper_b_checks.txt",
+          "note": "paper B checks [C],[D]: sb_gauss <= min(d_v-1,c) in 100/100 AND/MAJ cases and 200/200 random non-affine single-vertex cases, for the Lean-model, residual and reference propagators"
+        },
+        {
+          "kind": "proof",
+          "locator": "../../decisive_sat/lean/DecisiveSat/Theorems.lean",
+          "date": "2026-12-27",
+          "command": "cd ../../decisive_sat/lean && lake build && lake env lean DecisiveSat/Axioms.lean",
+          "note": "Lean: cov_singleton (GraphCore.lean), cor2_i, cor2_c_bound (hypothesis G.Connected), cor2_ii; sorry-free, standard axioms only; rebuilt from source 2026-12-27; cov_singleton axioms printed separately (standard only)"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-06",
+          "from": null,
+          "to": "conjecture",
+          "reason": "claim registered"
+        },
+        {
+          "date": "2026-12-06",
+          "from": "conjecture",
+          "to": "proved",
+          "reason": "min(d_v-1,c) upper bound proved (via cov and via cyclomatic saturation); empirically exact for AND/MAJ. Unaudited."
+        },
+        {
+          "date": "2026-12-27",
+          "from": "proved",
+          "to": "proved",
+          "reason": "statement changed: paper B (2026-12-27): split the empirical equality off into GC_K1_EXACT, and made the connectivity hypothesis of the c-bound explicit, as in the Lean statement cor2_c_bound",
+          "previous_statement": "k=1 law: cov({v})=d_v-1, and sb_gauss <= min(d_v-1, c) (both directions proved); exact sb_gauss=min(d_v-1,c) for AND/MAJ empirically; this part is encoding-robust in the expander regime."
+        }
+      ]
+    },
+    {
+      "id": "GC_K1_EXACT",
+      "statement": "GC_K1_EXACT (observation): for one nonlinear vertex v on the 2-core with constraint AND or MAJ of charge 0 (charge 1 on one other vertex), sb_gauss(T(G,chi,{v})) = min(d_v - 1, c) in all 100 cases over 8 small graphs (theta4, K4, prism3, C6, grid3x3, wheel5, wheel6, ladder4; every 2-core vertex), for each of the Lean-model, residual-detection and reference propagators. Equality is function-dependent: for uniformly random non-affine functions the bound is strict in 4/41/26 of 200 cases.",
+      "status": "empirical",
+      "author": "copilot-cli/claude-opus-5.5",
+      "novelty": "not-found",
+      "created": "2026-12-27",
+      "evidence": [
+        {
+          "kind": "computation",
+          "locator": "experiments/paper_b_checks.py",
+          "date": "2026-12-27",
+          "command": "/usr/bin/env python3 -I experiments/paper_b_checks.py > experiments/results_paper_b_checks.txt",
+          "note": "section [C] (100/100 equality for each propagator) and [D] (strict counts); small graphs only; an earlier 800/800 run reported in theory/GAUSS_COVER_PROOF.md used an unarchived verifier and is not relied on"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-27",
+          "from": null,
+          "to": "conjecture",
+          "reason": "claim registered"
+        },
+        {
+          "date": "2026-12-27",
+          "from": "conjecture",
+          "to": "empirical",
+          "reason": "exact computations on small graphs; corroboration of a pattern, not a proof",
+          "by": "copilot-cli/claude-opus-5.5"
+        }
+      ]
+    },
+    {
+      "id": "COV_BMATCH",
+      "statement": "COV_BMATCH: cov(G,W) = |C| - m*, where C is the 2-core edge set and m* is the largest number of edges of C that can be chosen with at most one chosen edge at each vertex of W (a maximum simple b-matching with b = 1 on W and no bound elsewhere); hence cov(G,W) is computable in polynomial time. For W = V and C = E, cov(G,V) = |E| - nu(G).",
+      "status": "proved",
+      "author": "copilot-cli/claude-opus-5.5",
+      "novelty": "known",
+      "created": "2026-12-27",
+      "evidence": [
+        {
+          "kind": "proof",
+          "locator": "paper/sec2-defs.tex",
+          "date": "2026-12-27",
+          "note": "Remark rem:bmatching: complement of a cover is exactly such an edge set; polynomial-time simple b-matching cited from Schrijver 2003 (no theorem number); the W = V case is the observation in Lifting-is-Perturbation, proof of Prop 3.3"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-27",
+          "from": null,
+          "to": "conjecture",
+          "reason": "claim registered"
+        },
+        {
+          "date": "2026-12-27",
+          "from": "conjecture",
+          "to": "proved",
+          "reason": "two-line reduction to maximum simple b-matching; standard, recorded because paper B uses it",
+          "by": "copilot-cli/claude-opus-5.5"
+        }
+      ]
+    },
+    {
+      "id": "FOREST_LEAF",
+      "statement": "FOREST_LEAF: a finite acyclic simple graph with at least one edge has a vertex of degree 1 (Lean: SimpleGraph.IsAcyclic.exists_degree_one, sorry-free, standard axioms). Mathematically classical; recorded because Mathlib's SimpleGraph/Acyclic.lean (documentation checked 2026-12-27) states only the tree versions IsTree.exists_vert_degree_one_of_nontrivial and IsTree.exists_ne_and_degree_eq_one. The rest of Mathlib was not searched. A Mathlib PR is prepared and not submitted.",
+      "status": "proved",
+      "author": "copilot-cli/claude-opus-5.5",
+      "novelty": "known",
+      "created": "2026-12-27",
+      "evidence": [
+        {
+          "kind": "proof",
+          "locator": "../../decisive_sat/lean/DecisiveSat/Forest.lean",
+          "date": "2026-12-27",
+          "command": "cd ../../decisive_sat/lean && lake build && lake env lean DecisiveSat/Axioms.lean",
+          "note": "counting proof: forest identity (IsAcyclic.ncard_edgeSet_add_card_connectedComponent) plus handshake lemma; axioms printed on 2026-12-27: propext, Classical.choice, Quot.sound"
+        },
+        {
+          "kind": "citation",
+          "locator": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Acyclic.html",
+          "date": "2026-12-27",
+          "note": "fetched 2026-12-27: 31 IsAcyclic.* declarations, none a leaf lemma; tree leaf lemmas present. Absence elsewhere in Mathlib not checked."
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-27",
+          "from": null,
+          "to": "conjecture",
+          "reason": "claim registered"
+        },
+        {
+          "date": "2026-12-27",
+          "from": "conjecture",
+          "to": "proved",
+          "reason": "machine-checked Lean proof, rebuilt from source 2026-12-27",
+          "by": "copilot-cli/claude-opus-5.5"
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "date": "2026-12-06",
+      "claims": [
+        "HYBRID"
+      ],
+      "text": "Exact hybrid-parameter conjecture SPLITS: ALIVE and clean for the GAUSSIAN backdoor (sb_gauss = 2-core covering number; exact deg-1 law at k=1; upper-bound direction universal, exact in expander regime) -- worth a proof attempt. DEAD as an exact formula for the UP measures (dt_UP, sb_UP): robust but messy, well-approximated by g_forest/c with small bounded gaps, no closed form. Position effect confirmed: all degradation is a 2-core phenomenon, tree vertices cost 0."
+    },
+    {
+      "date": "2026-12-06",
+      "claims": [
+        "GAUSS_COVER",
+        "HYBRID"
+      ],
+      "text": "ENCODING-ROBUSTNESS FALSIFIES THE GENERAL LAW. sb_gauss=cov (and sb_gauss<=cov) hold only for the DIRECT forbid-CNF encoding; under the standard Tseitin-circuit (aux-variable) encoding they fail for k>=2 and sb_gauss>cov. Cause: the direct encoding is maximally UP-friendly (stall fraction 0), so cov is a LOWER ANCHOR, not a universal law. Encoding-robust survivors: (1) qualitative -- nonlinear 2-core vertices destroy the Gaussian shortcut (sb_gauss>0 at k>=1) in all encodings; (2) the k=1 fragility law sb_gauss=deg_2core-1 in the expander regime. Any sb_gauss<=cov theorem must be stated as a property of the direct encoding only."
+    },
+    {
+      "date": "2026-12-27",
+      "claims": [
+        "GC_K1"
+      ],
+      "text": "statement of GC_K1 changed: paper B (2026-12-27): split the empirical equality off into GC_K1_EXACT, and made the connectivity hypothesis of the c-bound explicit, as in the Lean statement cor2_c_bound"
+    },
+    {
+      "date": "2026-12-27",
+      "claims": [
+        "GC_K1"
+      ],
+      "text": "GC_K1 statement narrowed (paper B, 2026-12-27): the previous text mixed the empirical exact law sb_gauss = min(d_v-1,c) for AND/MAJ and an encoding-robustness remark into a proved claim, and omitted that the c-bound needs G connected. The empirical part is now GC_K1_EXACT; the proved part is unchanged in substance."
+    },
+    {
+      "date": "2026-12-27",
+      "claims": [
+        "GAUSS_COVER"
+      ],
+      "text": "GAUSS_COVER refutation evidence, made engine-precise (paper B, 2026-12-27). The stranding graph (two triangles sharing t plus tail v-w-z, v and w AND, charge 0) gives cov = 1 and sb_gauss = 2 for the residual-detection UP+Gauss engine and for the Lean model Decided, but sb_gauss = 1 for the reference engine of experiments/perturb (which feeds Gauss-implied literals back into UP and derives the stranded edge). The path P5 counterexample (cov = 0, sb_gauss = 1) holds for all three engines, so the refutation of the general-W bound stands. The theta4 collapse example (sb_gauss = 1 < cov = 2, charge 0) holds for the residual engine only (Decided and reference give 2). C5 saturation and the prism sb_gauss = 5 > c = 4 hold for all three. Recomputed in experiments/paper_b_checks.py [B]."
+    }
+  ]
+}

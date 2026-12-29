@@ -1,0 +1,478 @@
+================================================================================================
+SB_GAUSS: direct vs aux(all vars) vs aux(edge-restricted) vs cov(G,W)
+================================================================================================
+
+ func=maj
+  graph           k  cov  dir aux_all aux_edge  nAux  dir=cov auxE=cov auxE=dir
+  C6              1    1    1       1        1     3       OK       OK       OK
+  C6              2    1    1       1        1     6       OK       OK       OK
+  C6              3    2    1       2        3     9        X        X        X
+  C6              4    2    2       3        4    12       OK        X        X
+  C6              5    3    3       4        5    15       OK        X        X
+  prism3          1    2    2       2        2     4       OK       OK       OK
+  prism3          2    3    3       3        3     8       OK       OK       OK
+  prism3          3    3    3       4        5    12       OK        X        X
+  prism3          4    5    5       6        7    16       OK        X        X
+  prism3          5    5    5       7        8    20       OK        X        X
+  prism4          1    2    2       2        2     4       OK       OK       OK
+  prism4          2    3    3       3        3     8       OK       OK       OK
+  prism4          3    4    4       5        6    12       OK        X        X
+  prism4          4    4    4       6        7    16       OK        X        X
+  prism4          5    6    6       8        9    20       OK        X        X
+  prism5          1    2    2       2        2     4       OK       OK       OK
+  prism5          2    3    3       3        3     8       OK       OK       OK
+  prism5          3    4    4       5        6    12       OK        X        X
+  prism5          4    5    5       7        8    16       OK        X        X
+  prism5          5    5    5       8        9    20       OK        X        X
+  ladder5         1    1    1       1        1     3       OK       OK       OK
+  ladder5         2    2    2       2        2     7       OK       OK       OK
+  ladder5         3    3    3       4        5    11       OK        X        X
+  ladder5         4    4    4       6        7    15       OK        X        X
+  ladder5         5    4    4       7        8    18       OK        X        X
+  grid2x3         1    1    1       1        1     3       OK       OK       OK
+  grid2x3         2    2    2       2        2     7       OK       OK       OK
+  grid2x3         3    2    2       3        4    10       OK        X        X
+  grid2x3         4    3    3       4        5    13       OK        X        X
+  grid2x3         5    4    3       5        6    17        X        X        X
+  grid3x3         1    1    1       1        1     3       OK       OK       OK
+  grid3x3         2    2    2       2        2     7       OK       OK       OK
+  grid3x3         3    2    2       3        4    10       OK        X        X
+  grid3x3         4    4    4       5        6    14       OK        X        X
+  grid3x3         5    5    5       8        8    25       OK        X        X
+  K4              1    2    2       2        2     4       OK       OK       OK
+  K4              2    3    3       3        3     8       OK       OK       OK
+  K4              3    3    3       4        5    12       OK        X        X
+  K4              4    4    3       3        3    16        X        X       OK
+  wheel5          1    4    4       4        4    16       OK       OK       OK
+  wheel5          2    5    5       6        6    20       OK        X        X
+  wheel5          3    5    5       7        7    24       OK        X        X
+  wheel5          4    6    6       8        8    28       OK        X        X
+  wheel5          5    6    6       9        9    32       OK        X        X
+  cubic8_s1       1    2    2       2        2     4       OK       OK       OK
+  cubic8_s1       2    4    4       5        5     8       OK        X        X
+  cubic8_s1       3    4    4       5        6    12       OK        X        X
+  cubic8_s1       4    5    5       7        8    16       OK        X        X
+  cubic8_s1       5    5    5       8        9    20       OK        X        X
+  cubic10_s2      1    2    2       2        2     4       OK       OK       OK
+  cubic10_s2      2    4    4       5        5     8       OK        X        X
+  cubic10_s2      3    5    5       7        7    12       OK        X        X
+  cubic10_s2      4    6    6       9        9    16       OK        X        X
+  cubic10_s2      5    8    7      --       10    20        X        X        X
+  theta+tail      1    2    2       2        2    11       OK       OK       OK
+  theta+tail      2    4    2       3        3    15        X        X        X
+  theta+tail      3    4    2       3        4    18        X       OK        X
+  theta+tail      4    4    3       5        5    21        X        X        X
+  theta+tail      5    4    3       6        6    24        X        X        X
+  prism3+2tails   1    2    2       2        2    11       OK       OK       OK
+  prism3+2tails   2    3    3       4        4    15       OK        X        X
+  prism3+2tails   3    3    3       5        5    19       OK        X        X
+  prism3+2tails   4    5    4       7        7    23        X        X        X
+  prism3+2tails   5    5    5       7        8    27       OK        X        X
+    dir_cov: 55/64
+    auxE_cov: 22/64
+    auxE_dir: 22/64
+    auxA_le_dir: 22/63
+
+ func=rand
+  graph           k  cov  dir aux_all aux_edge  nAux  dir=cov auxE=cov auxE=dir
+  C6              1    1    0       0        0     1        X        X       OK
+  C6              2    1    0       0        0     2        X        X       OK
+  C6              3    2    0       0        0     3        X        X       OK
+  C6              4    2    0       0        0     4        X        X       OK
+  C6              5    3    0       0        0     5        X        X       OK
+  prism3          1    2    2       2        2     4       OK       OK       OK
+  prism3          2    3    3       3        3     8       OK       OK       OK
+  prism3          3    3    3       3        3    12       OK       OK       OK
+  prism3          4    5    5       6        7    16       OK        X        X
+  prism3          5    5    5       6        8    20       OK        X        X
+  prism4          1    2    2       2        2     4       OK       OK       OK
+  prism4          2    3    3       3        3     8       OK       OK       OK
+  prism4          3    4    4       5        5    12       OK        X        X
+  prism4          4    4    4       6        6    16       OK        X        X
+  prism4          5    6    6       8        8    20       OK        X        X
+  prism5          1    2    2       2        2     4       OK       OK       OK
+  prism5          2    3    3       3        3     8       OK       OK       OK
+  prism5          3    4    4       5        5    12       OK        X        X
+  prism5          4    5    5       7        7    16       OK        X        X
+  prism5          5    5    5       8        8    20       OK        X        X
+  ladder5         1    1    0       0        0     1        X        X       OK
+  ladder5         2    2    2       1        1     5       OK        X        X
+  ladder5         3    3    3       2        2     9       OK        X        X
+  ladder5         4    4    4       4        4    13       OK       OK       OK
+  ladder5         5    4    4       2        2    14       OK        X        X
+  grid2x3         1    1    0       0        0     1        X        X       OK
+  grid2x3         2    2    2       1        1     5       OK        X        X
+  grid2x3         3    2    2       0        0     6       OK        X        X
+  grid2x3         4    3    2       0        0     7        X        X        X
+  grid2x3         5    4    2       0        0    11        X        X        X
+  grid3x3         1    1    0       0        0     1        X        X       OK
+  grid3x3         2    2    2       1        1     5       OK        X        X
+  grid3x3         3    2    2       0        0     6       OK        X        X
+  grid3x3         4    4    3       1        1    10        X        X        X
+  grid3x3         5    5    4       3        3    18        X        X        X
+  K4              1    2    2       2        2     4       OK       OK       OK
+  K4              2    3    3       3        3     8       OK       OK       OK
+  K4              3    3    3       3        3    12       OK       OK       OK
+  K4              4    4    3       1        1    16        X        X        X
+  wheel5          1    4    4       4        4    16       OK       OK       OK
+  wheel5          2    5    5       6        6    20       OK        X        X
+  wheel5          3    5    5       6        7    24       OK        X        X
+  wheel5          4    6    6       7        7    28       OK        X        X
+  wheel5          5    6    6       8        8    32       OK        X        X
+  cubic8_s1       1    2    2       2        2     4       OK       OK       OK
+  cubic8_s1       2    4    4       5        5     8       OK        X        X
+  cubic8_s1       3    4    4       5        5    12       OK        X        X
+  cubic8_s1       4    5    5       6        7    16       OK        X        X
+  cubic8_s1       5    5    5       7        8    20       OK        X        X
+  cubic10_s2      1    2    2       2        2     4       OK       OK       OK
+  cubic10_s2      2    4    4       5        5     8       OK        X        X
+  cubic10_s2      3    5    5       6        6    12       OK        X        X
+  cubic10_s2      4    6    6       7        8    16       OK        X        X
+  cubic10_s2      5    8    7       8        9    20        X        X        X
+  theta+tail      1    2    2       1        1     8       OK        X        X
+  theta+tail      2    4    2       1        1    12        X        X        X
+  theta+tail      3    4    2       0        0    13        X        X        X
+  theta+tail      4    4    2       0        0    14        X        X        X
+  theta+tail      5    4    2       0        0    15        X        X        X
+  prism3+2tails   1    2    2       1        1     8       OK        X        X
+  prism3+2tails   2    3    3       2        2    12       OK        X        X
+  prism3+2tails   3    3    3       3        3    16       OK       OK       OK
+  prism3+2tails   4    5    4       5        5    20        X       OK        X
+  prism3+2tails   5    5    4       5        6    24        X        X        X
+    dir_cov: 44/64
+    auxE_cov: 16/64
+    auxE_dir: 23/64
+    auxA_le_dir: 42/64
+
+ func=and
+  graph           k  cov  dir aux_all aux_edge  nAux  dir=cov auxE=cov auxE=dir
+  C6              1    1    1       1        1     3       OK       OK       OK
+  C6              2    1    1       1        1     6       OK       OK       OK
+  C6              3    2    1       2        3     9        X        X        X
+  C6              4    2    2       3        4    12       OK        X        X
+  C6              5    3    3       4        5    15       OK        X        X
+  prism3          1    2    2       2        2     7       OK       OK       OK
+  prism3          2    3    3       4        4    14       OK        X        X
+  prism3          3    3    3       5        5    21       OK        X        X
+  prism3          4    5    5       7        7    28       OK        X        X
+  prism3          5    5    5       8        8    35       OK        X        X
+  prism4          1    2    2       2        2     7       OK       OK       OK
+  prism4          2    3    3       4        4    14       OK        X        X
+  prism4          3    4    4       6        6    21       OK        X        X
+  prism4          4    4    4       7        7    28       OK        X        X
+  prism4          5    6    6       9        9    35       OK        X        X
+  prism5          1    2    2       2        2     7       OK       OK       OK
+  prism5          2    3    3       4        4    14       OK        X        X
+  prism5          3    4    4       6        6    21       OK        X        X
+  prism5          4    5    5       8        8    28       OK        X        X
+  prism5          5    5    5       9        9    35       OK        X        X
+  ladder5         1    1    1       1        1     3       OK       OK       OK
+  ladder5         2    2    2       3        3    10       OK        X        X
+  ladder5         3    3    3       5        5    17       OK        X        X
+  ladder5         4    4    4       7        7    24       OK        X        X
+  ladder5         5    4    4       8        8    27       OK        X        X
+  grid2x3         1    1    1       1        1     3       OK       OK       OK
+  grid2x3         2    2    2       3        3    10       OK        X        X
+  grid2x3         3    2    2       4        4    13       OK        X        X
+  grid2x3         4    3    3       5        5    16       OK        X        X
+  grid2x3         5    4    4       6        6    23       OK        X        X
+  grid3x3         1    1    1       1        1     3       OK       OK       OK
+  grid3x3         2    2    2       3        3    10       OK        X        X
+  grid3x3         3    2    2       4        4    13       OK        X        X
+  grid3x3         4    4    4       6        6    20       OK        X        X
+  grid3x3         5    5    5       8        8    35       OK        X        X
+  K4              1    2    2       2        2     7       OK       OK       OK
+  K4              2    3    3       4        4    14       OK        X        X
+  K4              3    3    3       5        5    21       OK        X        X
+  K4              4    4    4       3        3    22       OK        X        X
+  wheel5          1    4    4       4        4    31       OK       OK       OK
+  wheel5          2    5    5       6        6    38       OK        X        X
+  wheel5          3    5    5       7        7    45       OK        X        X
+  wheel5          4    6    6       8        8    52       OK        X        X
+  wheel5          5    6    6       9        9    59       OK        X        X
+  cubic8_s1       1    2    2       2        2     7       OK       OK       OK
+  cubic8_s1       2    4    4       5        5    14       OK        X        X
+  cubic8_s1       3    4    4       6        6    21       OK        X        X
+  cubic8_s1       4    5    5       8        8    28       OK        X        X
+  cubic8_s1       5    5    5       9        9    35       OK        X        X
+  cubic10_s2      1    2    2       2        2     7       OK       OK       OK
+  cubic10_s2      2    4    4       5        5    14       OK        X        X
+  cubic10_s2      3    5    5       7        7    21       OK        X        X
+  cubic10_s2      4    6    6       9        9    28       OK        X        X
+  cubic10_s2      5    8    7      10       10    35        X        X        X
+  theta+tail      1    2    0       2        2    15        X       OK        X
+  theta+tail      2    4    2       3        3    22        X        X        X
+  theta+tail      3    4    2       4        4    25        X       OK        X
+  theta+tail      4    4    3       5        5    28        X        X        X
+  theta+tail      5    4    3       6        6    31        X        X        X
+  prism3+2tails   1    2    0       2        2    15        X       OK        X
+  prism3+2tails   2    3    2       4        4    22        X        X        X
+  prism3+2tails   3    3    3       5        5    29       OK        X        X
+  prism3+2tails   4    5    4       7        7    36        X        X        X
+  prism3+2tails   5    5    5       8        8    43       OK        X        X
+    dir_cov: 54/64
+    auxE_cov: 15/64
+    auxE_dir: 12/64
+    auxA_le_dir: 13/64
+
+  OVERALL match rates (across funcs):
+    maj: dir=cov 55/64  auxEdge=cov 22/64  auxEdge=dir 22/64  auxAll<=dir 22/63
+    rand: dir=cov 44/64  auxEdge=cov 16/64  auxEdge=dir 23/64  auxAll<=dir 42/64
+    and: dir=cov 54/64  auxEdge=cov 15/64  auxEdge=dir 12/64  auxAll<=dir 13/64
+
+================================================================================================
+SB_UP: direct vs aux(all) vs aux(edge).  (c = cyclomatic number)
+================================================================================================
+
+ func=maj
+  graph           k   c  dir aux_all aux_edge
+  C6              1   1    1       1        1
+  C6              2   1    1       1        1
+  C6              3   1    1       2        3
+  C6              4   1    2       3        4
+  C6              5   1    3       4        5
+  prism3          1   4    4       4        4
+  prism3          2   4    4       4        4
+  prism3          3   4    5       5        6
+  prism3          4   4    5       6        7
+  prism3          5   4    6       7        8
+  prism4          1   5    5       5        5
+  prism4          2   5    5       5        5
+  prism4          3   5    6       6        7
+  prism4          4   5    6       7        8
+  prism4          5   5    7       8        9
+  prism5          1   6    6       6        6
+  prism5          2   6    6       6        6
+  prism5          3   6    7       7        8
+  prism5          4   6    7       8        9
+  prism5          5   6    8       9       10
+  ladder5         1   4    4       4        4
+  ladder5         2   4    4       4        4
+  ladder5         3   4    5       5        6
+  ladder5         4   4    5       6        7
+  ladder5         5   4    6       7        8
+  grid2x3         1   2    2       2        2
+  grid2x3         2   2    2       2        2
+  grid2x3         3   2    3       3        4
+  grid2x3         4   2    3       4        5
+  grid2x3         5   2    3       5        6
+  grid3x3         1   4    4       4        4
+  grid3x3         2   4    4       4        4
+  grid3x3         3   4    5       5        6
+  grid3x3         4   4    5       6        7
+  grid3x3         5   4    6       8        8
+  K4              1   3    3       3        3
+  K4              2   3    3       3        3
+  K4              3   3    4       4        5
+  K4              4   3    3       3        3
+  wheel5          1   5    5       5        5
+  wheel5          2   5    5       6        6
+  wheel5          3   5    6       7        7
+  wheel5          4   5    6       8        8
+  wheel5          5   5    7       9        9
+  cubic8_s1       1   5    5       5        5
+  cubic8_s1       2   5    6       6        6
+  cubic8_s1       3   5    6       6        7
+  cubic8_s1       4   5    6       7        8
+  cubic8_s1       5   5    7       8        9
+  cubic10_s2      1   6    6       6        6
+  cubic10_s2      2   6    7       7        7
+  cubic10_s2      3   6    7       8        8
+  cubic10_s2      4   6    8       9        9
+  cubic10_s2      5   6    9      --       10
+  theta+tail      1   2    2       2        2
+  theta+tail      2   2    3       3        3
+  theta+tail      3   2    3       3        4
+  theta+tail      4   2    3       5        5
+  theta+tail      5   2    3       6        6
+  prism3+2tails   1   4    4       4        4
+  prism3+2tails   2   4    4       5        5
+  prism3+2tails   3   4    5       6        6
+  prism3+2tails   4   4    4       7        7
+  prism3+2tails   5   4    6       7        8
+
+ func=rand
+  graph           k   c  dir aux_all aux_edge
+  C6              1   1    1       0        0
+  C6              2   1    1       0        0
+  C6              3   1    1       0        0
+  C6              4   1    1       0        0
+  C6              5   1    1       0        0
+  prism3          1   4    4       4        4
+  prism3          2   4    4       4        4
+  prism3          3   4    4       4        4
+  prism3          4   4    5       6        7
+  prism3          5   4    5       6        8
+  prism4          1   5    5       5        5
+  prism4          2   5    5       5        5
+  prism4          3   5    6       6        6
+  prism4          4   5    6       7        7
+  prism4          5   5    7       8        8
+  prism5          1   6    6       6        6
+  prism5          2   6    6       6        6
+  prism5          3   6    7       7        7
+  prism5          4   6    7       7        8
+  prism5          5   6    8       8        9
+  ladder5         1   4    4       3        3
+  ladder5         2   4    4       3        3
+  ladder5         3   4    4       3        3
+  ladder5         4   4    4       4        4
+  ladder5         5   4    4       2        2
+  grid2x3         1   2    2       1        1
+  grid2x3         2   2    2       1        1
+  grid2x3         3   2    2       0        0
+  grid2x3         4   2    2       0        0
+  grid2x3         5   2    2       0        0
+  grid3x3         1   4    4       3        3
+  grid3x3         2   4    4       3        3
+  grid3x3         3   4    4       2        2
+  grid3x3         4   4    4       2        2
+  grid3x3         5   4    4       3        3
+  K4              1   3    3       3        3
+  K4              2   3    3       3        3
+  K4              3   3    3       3        3
+  K4              4   3    3       1        1
+  wheel5          1   5    5       5        5
+  wheel5          2   5    5       6        6
+  wheel5          3   5    6       6        7
+  wheel5          4   5    6       7        7
+  wheel5          5   5    6       8        8
+  cubic8_s1       1   5    5       5        5
+  cubic8_s1       2   5    6       6        6
+  cubic8_s1       3   5    6       6        6
+  cubic8_s1       4   5    6       6        7
+  cubic8_s1       5   5    7       7        8
+  cubic10_s2      1   6    6       6        6
+  cubic10_s2      2   6    7       7        7
+  cubic10_s2      3   6    7       7        7
+  cubic10_s2      4   6    7       7        8
+  cubic10_s2      5   6    8       8        9
+  theta+tail      1   2    2       1        1
+  theta+tail      2   2    2       1        1
+  theta+tail      3   2    2       0        0
+  theta+tail      4   2    2       0        0
+  theta+tail      5   2    2       0        0
+  prism3+2tails   1   4    4       3        3
+  prism3+2tails   2   4    4       3        3
+  prism3+2tails   3   4    4       4        4
+  prism3+2tails   4   4    5       5        5
+  prism3+2tails   5   4    5       5        6
+
+ func=and
+  graph           k   c  dir aux_all aux_edge
+  C6              1   1    1       1        1
+  C6              2   1    1       1        1
+  C6              3   1    1       2        3
+  C6              4   1    2       3        4
+  C6              5   1    3       4        5
+  prism3          1   4    4       4        4
+  prism3          2   4    4       5        5
+  prism3          3   4    5       6        6
+  prism3          4   4    5       7        7
+  prism3          5   4    6       8        8
+  prism4          1   5    5       5        5
+  prism4          2   5    5       6        6
+  prism4          3   5    6       7        7
+  prism4          4   5    6       8        8
+  prism4          5   5    7       9        9
+  prism5          1   6    6       6        6
+  prism5          2   6    6       7        7
+  prism5          3   6    7       8        8
+  prism5          4   6    7       9        9
+  prism5          5   6    8      10       10
+  ladder5         1   4    4       4        4
+  ladder5         2   4    4       5        5
+  ladder5         3   4    5       6        6
+  ladder5         4   4    5       7        7
+  ladder5         5   4    6       8        8
+  grid2x3         1   2    2       2        2
+  grid2x3         2   2    2       3        3
+  grid2x3         3   2    3       4        4
+  grid2x3         4   2    3       5        5
+  grid2x3         5   2    4       6        6
+  grid3x3         1   4    4       4        4
+  grid3x3         2   4    4       5        5
+  grid3x3         3   4    5       6        6
+  grid3x3         4   4    5       7        7
+  grid3x3         5   4    6       8        8
+  K4              1   3    3       3        3
+  K4              2   3    3       4        4
+  K4              3   3    4       5        5
+  K4              4   3    4       3        3
+  wheel5          1   5    5       5        5
+  wheel5          2   5    5       6        6
+  wheel5          3   5    6       7        7
+  wheel5          4   5    6       8        8
+  wheel5          5   5    7       9        9
+  cubic8_s1       1   5    5       5        5
+  cubic8_s1       2   5    6       6        6
+  cubic8_s1       3   5    6       7        7
+  cubic8_s1       4   5    6       8        8
+  cubic8_s1       5   5    7       9        9
+  cubic10_s2      1   6    6       6        6
+  cubic10_s2      2   6    7       7        7
+  cubic10_s2      3   6    7       8        8
+  cubic10_s2      4   6    8       9        9
+  cubic10_s2      5   6    9      10       10
+  theta+tail      1   2    2       2        2
+  theta+tail      2   2    3       3        3
+  theta+tail      3   2    3       4        4
+  theta+tail      4   2    3       5        5
+  theta+tail      5   2    3       6        6
+  prism3+2tails   1   4    4       4        4
+  prism3+2tails   2   4    4       5        5
+  prism3+2tails   3   4    4       6        6
+  prism3+2tails   4   4    4       7        7
+  prism3+2tails   5   4    5       8        8
+
+================================================================================================
+MECHANISM: single isolated vertex, d-1 edges fixed -> does UP decide the last edge?
+  stall fraction = fraction of (d-1)-fixed states where last edge stays OPEN under UP
+================================================================================================
+  func   d chi | direct stall  aux stall  aux-forces-all-edges-when-direct-does
+  xor    2   0 |        0.000      0.000                  (same stall set? YES)
+  xor    2   1 |        0.000      0.000                  (same stall set? YES)
+  xor    3   0 |        0.000      0.000                  (same stall set? YES)
+  xor    3   1 |        0.000      0.000                  (same stall set? YES)
+  xor    4   0 |        0.000      0.000                  (same stall set? YES)
+  xor    4   1 |        0.000      0.000                  (same stall set? YES)
+  and    2   0 |        0.000      0.500                   (same stall set? NO)
+  and    2   1 |        0.000      0.000                  (same stall set? YES)
+  and    3   0 |        0.000      0.750                   (same stall set? NO)
+  and    3   1 |        0.000      0.000                  (same stall set? YES)
+  and    4   0 |        0.000      0.875                   (same stall set? NO)
+  and    4   1 |        0.000      0.000                  (same stall set? YES)
+  maj    2   0 |        0.000      0.500                   (same stall set? NO)
+  maj    2   1 |        0.000      0.000                  (same stall set? YES)
+  maj    3   0 |        0.000      0.250                   (same stall set? NO)
+  maj    3   1 |        0.000      0.250                   (same stall set? NO)
+  maj    4   0 |        0.000      0.500                   (same stall set? NO)
+  maj    4   1 |        0.000      0.125                   (same stall set? NO)
+  rand   2   0 |        0.000      0.000                  (same stall set? YES)
+  rand   2   1 |        0.000      0.500                   (same stall set? NO)
+  rand   3   0 |        0.000      0.250                   (same stall set? NO)
+  rand   3   1 |        0.000      0.250                   (same stall set? NO)
+  rand   4   0 |        0.000      0.250                   (same stall set? NO)
+  rand   4   1 |        0.000      0.250                   (same stall set? NO)
+
+================================================================================================
+STABILITY (aux encoding): sb_gauss(edge) vs cov as charge/ref/seed vary
+================================================================================================
+  charge sensitivity: put charge 1 on the perturbed vertex itself vs elsewhere
+  grid3x3  maj  v=(0, 0)     cov=1 chi0:sb_gE=1 chi1:sb_gE=0
+  grid3x3  rand v=(0, 0)     cov=1 chi0:sb_gE=0 chi1:sb_gE=1
+  grid3x3  and  v=(0, 0)     cov=1 chi0:sb_gE=1 chi1:sb_gE=0
+  wheel5   maj  v=hub        cov=4 chi0:sb_gE=4 chi1:sb_gE=4
+  wheel5   rand v=hub        cov=4 chi0:sb_gE=4 chi1:sb_gE=4
+  wheel5   and  v=hub        cov=4 chi0:sb_gE=4 chi1:sb_gE=0
+  prism4   maj  v=('a', 0)   cov=2 chi0:sb_gE=2 chi1:sb_gE=2
+  prism4   rand v=('a', 0)   cov=2 chi0:sb_gE=2 chi1:sb_gE=2
+  prism4   and  v=('a', 0)   cov=2 chi0:sb_gE=2 chi1:sb_gE=0
+  K4       maj  v=0          cov=2 chi0:sb_gE=2 chi1:sb_gE=2
+  K4       rand v=0          cov=2 chi0:sb_gE=2 chi1:sb_gE=2
+  K4       and  v=0          cov=2 chi0:sb_gE=2 chi1:sb_gE=0
+
+  rand-seed sensitivity (aux edge sb_gauss), single vertex:
+  grid3x3  cov=1  seeds[2026,7,99,1234] edge sb_gauss = ['0', '0', '0', '1']
+  K4       cov=2  seeds[2026,7,99,1234] edge sb_gauss = ['2', '2', '2', '2']
+  prism4   cov=2  seeds[2026,7,99,1234] edge sb_gauss = ['2', '2', '2', '2']

@@ -1,0 +1,153 @@
+\section{The Lean formalisation}\label{sec:lean}
+
+The development is in the public repository of the companion report \cite{Sin26}, directory
+\texttt{lean/}, pinned to Lean~4 \texttt{v4.36.0} and Mathlib tag \texttt{v4.36.0}. It has seven modules
+and a root file, about $1{,}600$ lines, and it contains no \texttt{sorry}.
+
+\subsection{Architecture}
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright}p{0.25\textwidth}p{0.68\textwidth}@{}}
+\toprule
+module & contents \\
+\midrule
+\texttt{GraphCore} & simple graph; $2$-core by edge peeling; $d_v$; $c$; $\cov$; the identity
+$\cov(G,\{v\})=d_v-1$ (\lean{cov\_singleton}) \\
+\texttt{Sat} & literals, clauses, CNFs, partial assignments, unit propagation as a relation, the direct
+encoding, parity classes, $\Dec$, strong backdoors, \lean{sbGauss} \\
+\texttt{Formula} & the formula $T(G,\chi,W)$ (\lean{Tformula}) and the free degree \\
+\texttt{ResidualAnalysis} & Lemma~\ref{lem:residual}; distinct free-edge sets in simple graphs; the
+parity-class bijection; a linear vertex of free degree one forces \\
+\texttt{TwoCore} & peeling layers and \lean{unit\_vertex\_exists}, the engine of Lemma~\ref{lem:peel} \\
+\texttt{Forest} & \lean{SimpleGraph.IsAcyclic.exists\_degree\_one} (Lemma~\ref{lem:leaf}) \\
+\texttt{Theorems} & UP monotonicity and termination, non-vacuity of \lean{sbGauss},
+Lemmas~\ref{lem:D} and~\ref{lem:peel}, Theorem~\ref{thm:main}, Corollary~\ref{cor:k1} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Statements side by side}
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright}p{0.3\textwidth}>{\raggedright}p{0.3\textwidth}p{0.32\textwidth}@{}}
+\toprule
+paper & Lean name & hypotheses in Lean \\
+\midrule
+$2$-core, on the core, $d_v$ (Def.~\ref{def:core}) & \lean{twoCoreEdges}, \lean{inTwoCore},
+\lean{twoCoreDeg} & --- \\
+$T(G,\chi,W)$ (Def.~\ref{def:T}) & \lean{Tformula G chi W h} & any $h$ \\
+$\Dec$ (Def.~\ref{def:dec}) & \lean{Decided} & --- \\
+strong backdoor; $\sbd$ (Def.~\ref{def:backdoor}) & \lean{IsStrongBackdoor}; \textbf{\lean{sbGauss}} &
+\lean{sbGauss} is $\sbd$, not $\sbg$ \\
+$\cov$ (Def.~\ref{def:cov}) & \lean{IsCover}, \lean{cov} & --- \\
+Lemma~\ref{lem:D} & \lean{lemmaD} & fixpoint, no conflict, free degree $\le1$ on $W$ \\
+Lemma~\ref{lem:peel} & \lean{lemmaPeel} & $W\subseteq\Vcore$; also an assignment of some $S\subseteq\core$
+reaching the fixpoint (stated but not used) \\
+Theorem~\ref{thm:main} ($\sbd\le\cov$) & \lean{theorem1} & $W\subseteq\Vcore$ \\
+Cor.~\ref{cor:k1}(i) & \lean{cov\_singleton}, \lean{cor2\_i} & $v\in\Vcore$ \\
+Cor.~\ref{cor:k1}(ii) & \lean{cor2\_c\_bound} & \lean{G.Connected} \\
+Cor.~\ref{cor:k1}(iii) & \lean{cor2\_ii} & $v\in\Vcore$, \lean{G.Connected} \\
+Lemma~\ref{lem:leaf} & \lean{SimpleGraph.}\allowbreak\lean{IsAcyclic.}\allowbreak\lean{exists\_degree\_one} & finite, acyclic, an edge \\
+$\sbd$ is a genuine minimum & \lean{sbGauss\_le\_card} & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact formal statements are listed in Appendix~\ref{app:lean}.
+
+\subsection{Faithfulness}\label{sec:faithful}
+
+The kernel checks the proofs. What it cannot check is whether the formal definitions mean what the paper
+says. We went through them one by one.
+\begin{enumerate}[label=(F\arabic*)]
+\item \emph{The propagator is under-approximated, which is the safe direction.} The Lean \lean{sbGauss} is
+the paper's $\sbd$, the minimum backdoor for $\Dec$. Fewer decided branches give fewer backdoors and a
+larger minimum. So \lean{theorem1} ($\sbd\le\cov$) implies $\sbg\le\cov$ through~\eqref{eq:transfer}.
+The three-line Lemma~\ref{lem:under} behind~\eqref{eq:transfer} is not formalised, because the full
+UP$+$Gauss engine is not formalised.
+\item \emph{UP is a relation.} \lean{UPReaches} is the reflexive--transitive closure of single unit steps,
+and $\Dec$ asks for \emph{some} run that reaches a conflict, or a fixpoint with the parity condition.
+By the confluence of unit propagation (standard, not formalised), a deterministic implementation reaches
+a conflict if and only if some run does, and otherwise it reaches the same fixpoint. So ``some run'' and
+``the run'' agree.
+\item \emph{Residual clauses.} \lean{CNF.residualClauses} is the image of the unsatisfied clauses under
+``keep the unassigned literals''. It is a finite set, so equal residuals merge, as in
+Definition~\ref{def:residual}. A group must \emph{equal} a complete parity class
+(\lean{IsAllParityClasses}), as in Definition~\ref{def:dec}.
+\item \emph{Vertex functions.} \lean{h v} takes a whole assignment, of type \lean{Sym2 V -> Bool}, but
+only the edges at $v$ enter its clauses. The effective constraint rejects a local pattern if some
+extension of it is rejected. Every local function arises this way (take $h_v(b)=g(b|_{\delta(v)})$), and
+\lean{theorem1} quantifies over all $h$. So it covers every formula of Definition~\ref{def:T}.
+Non-affinity is not assumed, and is not needed.
+\item \emph{Graphs and variables.} $G$ is a \lean{SimpleGraph} on a \lean{Fintype}, and the variables
+have type \lean{Sym2 V}: all unordered pairs, including non-edges. Non-edges occur in no clause. The
+backdoor built in the proof consists of edges, so for an upper bound nothing else matters.
+\item \emph{The $2$-core.} \lean{twoCoreEdges} applies the peeling step (keep an edge iff both endpoints
+have current degree $\ge2$) $|E|$ times to $E$.
+\begin{itemize}
+\item It is a fixpoint (\lean{peelStep\_twoCoreEdges}), so it has the property of
+Definition~\ref{def:core}.
+\item The peeling step is monotone (\lean{peelStep\_mono}), and any edge set with the property is a
+fixpoint. So such a set survives every layer, and \lean{twoCoreEdges} is the largest one.
+\end{itemize}
+That last two-line argument is by hand. \lean{inTwoCore v} means that $v$ is incident to a $2$-core
+edge, as in Definition~\ref{def:core}.
+\item \emph{Non-vacuity.} \lean{sbGauss} and \lean{cov} are infima of sets of natural numbers, and
+$\inf\emptyset=0$ in Lean. Both sets are shown to be nonempty (\lean{sbGauss\_le\_card},
+\lean{cov\_mem}), so the bound is not vacuously true.
+\item \emph{The cyclomatic bound.} \lean{cyclomatic G} is $|E|-|V|+1$, computed in $\mathbb{Z}$, and
+\lean{cor2\_c\_bound} assumes \lean{G.Connected}. That hypothesis is needed for $c$ to be the size of a
+feedback edge set.
+\end{enumerate}
+Not formalised: Lemma~\ref{lem:under}, the confluence of UP, the multigraph extension
+(Remark~\ref{rem:multigraph}), the remark on other engines (Remark~\ref{rem:engines}), the maximality
+argument in (F6), and Remark~\ref{rem:bmatching}. All are short, and all are pencil arguments here.
+
+\subsection{Axioms and build}
+
+The file \texttt{DecisiveSat/Axioms.lean} prints the axioms of the main results. Its output, as committed
+in the repository, is:
+{\footnotesize
+\begin{verbatim}
+'DecisiveSat.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisiveSat.cor2_i' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisiveSat.cor2_ii' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisiveSat.cor2_c_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisiveSat.lemmaD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DecisiveSat.lemmaPeel' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{verbatim}
+}
+A proof that used \texttt{sorry} would also list \texttt{sorryAx}. To rebuild, run the two commands of
+Appendix~\ref{app:exp} in \texttt{lean/}, with the \texttt{elan} toolchain
+\texttt{leanprover/lean4:v4.36.0} on the path. \REBUILDNOTE
+
+\subsection{A lemma for Mathlib}\label{sec:forest}
+
+Mathlib's file \texttt{SimpleGraph/Acyclic.lean} has leaf lemmas for \emph{trees}:
+\begin{center}\small
+\lean{IsTree.exists\_vert\_degree\_one\_of\_nontrivial}\qquad
+\lean{IsTree.exists\_ne\_and\_degree\_eq\_one}
+\end{center}
+The proof of Corollary~\ref{cor:k1}(ii) needs a leaf in a possibly disconnected forest, which the
+development proves:
+{\footnotesize
+\begin{verbatim}
+theorem SimpleGraph.IsAcyclic.exists_degree_one [Fintype V] [DecidableEq V]
+    {H : SimpleGraph V} [DecidableRel H.Adj]
+    (hac : H.IsAcyclic) (hne : H.edgeSet.Nonempty) : exists y, H.degree y = 1
+\end{verbatim}
+}
+The hypothesis is an edge rather than nontriviality, because an edgeless forest has no leaf. The proof
+counts. The forest identity $|E|+\#\text{components}=|V|$, which Mathlib provides as
+\begin{center}\small
+\lean{IsAcyclic.ncard\_edgeSet\_add\_card\_connectedComponent},
+\end{center}
+and the handshake lemma rule out a graph whose degrees all avoid $1$ but which has an edge.
+
+We checked the Mathlib documentation of \texttt{SimpleGraph/Acyclic.lean} on 27 December 2026. It lists
+the tree versions and no forest version, but we did not search the rest of Mathlib. A pull request has
+been prepared under the proposed name
+\begin{center}\small
+\lean{SimpleGraph.IsAcyclic.exists\_vert\_degree\_one\_of\_edgeSet\_nonempty},
+\end{center}
+and it has not been submitted. The $2$-core peeling theory of \texttt{TwoCore} would be a larger
+contribution: Mathlib has no $k$-core API, and upstreaming it would first need a proper definition.

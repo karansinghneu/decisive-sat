@@ -1,0 +1,140 @@
+\section{The formal statements}\label{app:lean}
+
+This listing gives the formal definitions and statements in Lean~4 syntax. Unicode symbols are
+transliterated to ASCII: \texttt{chi} for $\chi$, \texttt{alpha} for $\alpha$, \texttt{->} for
+$\to$, \texttt{forall}/\texttt{exists} for $\forall/\exists$, \texttt{in}/\texttt{notin} for
+$\in/\notin$, \texttt{subset} for $\subseteq$, \texttt{<=} for $\le$, \texttt{!=} for $\ne$, \verb|/\|
+and \verb|\/| for $\wedge$ and $\vee$, \texttt{not} for $\neg$, \texttt{Nat}/\texttt{Int} for
+$\mathbb{N}/\mathbb{Z}$. Everything else is as in the source files of \texttt{lean/DecisiveSat/} in the
+repository of \cite{Sin26}. Proofs are omitted. The ambient contexts are as follows, for the graph
+layer and for the SAT layer.
+{\footnotesize
+\begin{verbatim}
+variable {V : Type*} [Fintype V] [DecidableEq V] (G : SimpleGraph V) [DecidableRel G.Adj]
+variable {alpha : Type*} [DecidableEq alpha] [Fintype alpha]
+\end{verbatim}
+}
+
+\paragraph{The $2$-core and the covering number (\texttt{GraphCore.lean}).}
+{\footnotesize
+\begin{verbatim}
+def degIn (S : Finset (Sym2 V)) (v : V) : Nat := (S.filter (fun e => v in e)).card
+def peelStep (S : Finset (Sym2 V)) : Finset (Sym2 V) :=
+  S.filter (fun e => forall v in e, 2 <= degIn S v)
+def twoCoreEdges : Finset (Sym2 V) := peelStep^[G.edgeFinset.card] G.edgeFinset
+def twoCoreDeg (v : V) : Nat := degIn (twoCoreEdges G) v
+def coreInc (v : V) : Finset (Sym2 V) := (twoCoreEdges G).filter (fun e => v in e)
+def inTwoCore (v : V) : Prop := exists e in twoCoreEdges G, v in e
+def cyclomatic : Int := (G.edgeFinset.card : Int) - (Fintype.card V : Int) + 1
+def IsCover (W : Finset V) (S : Finset (Sym2 V)) : Prop :=
+  S subset twoCoreEdges G /\ forall v in W, ((coreInc G v) \ S).card <= 1
+noncomputable def cov (W : Finset V) : Nat := sInf {n | exists S, IsCover G W S /\ S.card = n}
+theorem cov_singleton (v : V) (hv : 1 <= twoCoreDeg G v) :
+    cov G ({v} : Finset V) = twoCoreDeg G v - 1
+\end{verbatim}
+}
+
+\paragraph{SAT semantics (\texttt{Sat.lean}).} Here \texttt{Lit alpha = alpha} $\times$ \texttt{Bool},
+\texttt{Clause alpha = Finset (Lit alpha)}, \texttt{CNF alpha = Finset (Clause alpha)} and
+\texttt{PAssign alpha = alpha -> Option Bool}; a literal $(x,b)$ is satisfied when $x$ has value $b$.
+{\footnotesize
+\begin{verbatim}
+def Clause.satBy (C : Clause alpha) (a : PAssign alpha) : Prop := exists l in C, Lit.satBy l a
+def Clause.falseBy (C : Clause alpha) (a : PAssign alpha) : Prop := forall l in C, Lit.falseBy l a
+noncomputable def Clause.freeLits (C : Clause alpha) (a : PAssign alpha) : Finset (Lit alpha) :=
+  C.filter (fun l => a l.1 = none)
+def Clause.isUnit (C : Clause alpha) (a : PAssign alpha) (l : Lit alpha) : Prop :=
+  not C.satBy a /\ C.freeLits a = {l}
+def CNF.hasConflict (phi : CNF alpha) (a : PAssign alpha) : Prop :=
+  exists C in phi, Clause.falseBy C a
+def CNF.hasUnit (phi : CNF alpha) (a : PAssign alpha) : Prop :=
+  exists C in phi, exists l, Clause.isUnit C a l
+noncomputable def CNF.residualClauses (phi : CNF alpha) (a : PAssign alpha) :
+    Finset (Clause alpha) :=
+  (phi.filter (fun C => not Clause.satBy C a)).image (fun C => Clause.freeLits C a)
+def domainEq (a : PAssign alpha) (S : Finset alpha) : Prop := forall x, a x != none <-> x in S
+def UPStep (phi : CNF alpha) (a a' : PAssign alpha) : Prop :=
+  exists C in phi, exists l, Clause.isUnit C a l /\ a' = Function.update a l.1 (some l.2)
+def UPReaches (phi : CNF alpha) : PAssign alpha -> PAssign alpha -> Prop :=
+  Relation.ReflTransGen (UPStep phi)
+def IsUPFix (phi : CNF alpha) (b : PAssign alpha) : Prop := not CNF.hasUnit phi b
+def forbidClause (U : Finset alpha) (b : alpha -> Bool) : Clause alpha :=
+  U.image (fun x => (x, !b x))
+def xorOver (U : Finset alpha) (b : alpha -> Bool) : Bool :=
+  decide ((U.filter (fun x => b x = true)).card % 2 = 1)
+noncomputable def vertexClauses (U : Finset alpha) (accept : (alpha -> Bool) -> Bool) :
+    CNF alpha :=
+  (Finset.univ.filter (fun b : alpha -> Bool => accept b = false)).image (forbidClause U)
+def varSet (C : Clause alpha) : Finset alpha := C.image Prod.fst
+noncomputable def parityCNF (U : Finset alpha) (p : Bool) : CNF alpha :=
+  vertexClauses U (fun b => xorOver U b == p)
+def IsAllParityClasses (psi : CNF alpha) : Prop :=
+  forall C in psi, exists p : Bool,
+    psi.filter (fun D => varSet D = varSet C) = parityCNF (varSet C) p
+def Decided (phi : CNF alpha) (a : PAssign alpha) : Prop :=
+  exists b, UPReaches phi a b /\
+    (CNF.hasConflict phi b \/ (IsUPFix phi b /\ IsAllParityClasses (CNF.residualClauses phi b)))
+def IsStrongBackdoor (phi : CNF alpha) (S : Finset alpha) : Prop :=
+  forall a : PAssign alpha, domainEq a S -> Decided phi a
+noncomputable def sbGauss (phi : CNF alpha) : Nat :=
+  sInf {n | exists S : Finset alpha, IsStrongBackdoor phi S /\ S.card = n}
+\end{verbatim}
+}
+
+\paragraph{The formula (\texttt{Formula.lean}).}
+{\footnotesize
+\begin{verbatim}
+def incEdges (v : V) : Finset (Sym2 V) := G.edgeFinset.filter (fun e => v in e)
+def parityAccept (chi : V -> Bool) (v : V) : (Sym2 V -> Bool) -> Bool :=
+  fun b => xorOver (incEdges G v) b == chi v
+noncomputable def Tformula (chi : V -> Bool) (W : Finset V)
+    (h : V -> (Sym2 V -> Bool) -> Bool) : CNF (Sym2 V) :=
+  Finset.univ.biUnion (fun v =>
+    vertexClauses (incEdges G v) (if v in W then h v else parityAccept G chi v))
+def freeDeg (b : PAssign (Sym2 V)) (v : V) : Nat :=
+  ((incEdges G v).filter (fun e => b e = none)).card
+\end{verbatim}
+}
+
+\paragraph{The results (\texttt{Theorems.lean}, \texttt{Forest.lean}).}
+{\footnotesize
+\begin{verbatim}
+lemma sbGauss_le_card (phi : CNF alpha) : sbGauss phi <= Fintype.card alpha
+
+theorem lemmaPeel (chi : V -> Bool) (W : Finset V) (h : V -> (Sym2 V -> Bool) -> Bool)
+    (hW : forall v in W, inTwoCore G v)
+    (S : Finset (Sym2 V)) (hScore : S subset twoCoreEdges G)
+    (a : PAssign (Sym2 V)) (ha : domainEq a S)
+    (b : PAssign (Sym2 V)) (hreach : UPReaches (Tformula G chi W h) a b)
+    (hbfix : IsUPFix (Tformula G chi W h) b) :
+    forall e in G.edgeFinset, e notin twoCoreEdges G -> b e != none
+
+theorem lemmaD (chi : V -> Bool) (W : Finset V) (h : V -> (Sym2 V -> Bool) -> Bool)
+    (b : PAssign (Sym2 V))
+    (hbfix : IsUPFix (Tformula G chi W h) b)
+    (hnc : not CNF.hasConflict (Tformula G chi W h) b)
+    (hfree : forall v in W, freeDeg G b v <= 1) :
+    IsAllParityClasses (CNF.residualClauses (Tformula G chi W h) b)
+
+theorem theorem1 (chi : V -> Bool) (W : Finset V) (h : V -> (Sym2 V -> Bool) -> Bool)
+    (hW : forall v in W, inTwoCore G v) :
+    sbGauss (Tformula G chi W h) <= cov G W
+
+theorem cor2_i (chi : V -> Bool) (v : V) (hv : inTwoCore G v)
+    (h : V -> (Sym2 V -> Bool) -> Bool) :
+    sbGauss (Tformula G chi {v} h) <= twoCoreDeg G v - 1
+
+theorem cor2_c_bound (chi : V -> Bool) (v : V) (h : V -> (Sym2 V -> Bool) -> Bool)
+    (hG : G.Connected) :
+    (sbGauss (Tformula G chi {v} h) : Int) <= cyclomatic G
+
+theorem cor2_ii (chi : V -> Bool) (v : V) (hv : inTwoCore G v)
+    (h : V -> (Sym2 V -> Bool) -> Bool) (hG : G.Connected) :
+    (sbGauss (Tformula G chi {v} h) : Int) <= min ((twoCoreDeg G v : Int) - 1) (cyclomatic G)
+
+-- namespace SimpleGraph; context {H : SimpleGraph V} [DecidableRel H.Adj]
+theorem IsAcyclic.exists_degree_one (hac : H.IsAcyclic) (hne : H.edgeSet.Nonempty) :
+    exists y, H.degree y = 1
+\end{verbatim}
+}
+Recall that the Lean \texttt{sbGauss} is the paper's $\sbd$ (Section~\ref{sec:faithful}, (F1)).

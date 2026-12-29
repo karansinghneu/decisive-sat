@@ -1,0 +1,31 @@
+MECH: UP stalling at a single vertex ('all-but-one edges assigned').
+stall_frac = fraction of such states where the last edge is NOT forced.
+
+func   d chi  total forced  stall  confl stall_frac  UPmatch
+xor    2   0      4      4      0      0     0.0000       OK
+xor    2   1      4      4      0      0     0.0000       OK
+and    2   0      4      2      2      0     0.5000       OK
+and    2   1      4      2      0      2     0.0000       OK
+maj    2   0      4      2      2      0     0.5000       OK
+maj    2   1      4      2      0      2     0.0000       OK
+rand   2   0      4      2      0      2     0.0000       OK
+rand   2   1      4      2      2      0     0.5000       OK
+
+xor    3   0     12     12      0      0     0.0000       OK
+xor    3   1     12     12      0      0     0.0000       OK
+and    3   0     12      3      9      0     0.7500       OK
+and    3   1     12      3      0      9     0.0000       OK
+maj    3   0     12      6      3      3     0.2500       OK
+maj    3   1     12      6      3      3     0.2500       OK
+rand   3   0     12      6      3      3     0.2500       OK
+rand   3   1     12      6      3      3     0.2500       OK
+
+xor    4   0     32     32      0      0     0.0000       OK
+xor    4   1     32     32      0      0     0.0000       OK
+and    4   0     32      4     28      0     0.8750       OK
+and    4   1     32      4      0     28     0.0000       OK
+maj    4   0     32     12     16      4     0.5000       OK
+maj    4   1     32     12      4     16     0.1250       OK
+rand   4   0     32     16      8      8     0.2500       OK
+rand   4   1     32     16      8      8     0.2500       OK
+

@@ -1,0 +1,66 @@
+\section{Experiments}\label{app:exp}
+
+All computations use the Python~3 standard library only, and are run from the investigation folder
+(\texttt{investigations/characterize-how-injecting-nonlinear-vertex-cons/}).
+
+\paragraph{Main command.} The following run takes about $20$ seconds, and every number of
+Section~\ref{sec:limits}, except the encoding experiment, comes from its output.
+{\footnotesize
+\begin{verbatim}
+/usr/bin/env python3 -I experiments/paper_b_checks.py > experiments/results_paper_b_checks.txt
+\end{verbatim}
+}
+It builds the direct encoding of Definition~\ref{def:T} and computes exact minimum strong backdoors. It
+uses the investigation's engine \texttt{experiments/perturb/engine.py}, by brute-force subset enumeration
+for the counterexamples and by implicit hitting sets elsewhere; on every counterexample the two searches
+agree.
+
+\paragraph{Propagators.}
+\begin{itemize}
+\item \emph{$\Dec$} and \emph{UP$+$Gauss} are implemented in \texttt{paper\_b\_checks.py} (class
+\texttt{ResidualGauss}), following Definitions~\ref{def:dec} and~\ref{def:engine}.
+\item The \emph{reference} engine is \texttt{up+gauss} in \texttt{experiments/perturb/engine.py}, a
+reimplementation of the propagator of \cite{Sin26}. It reproduces the pure-Tseitin values
+$\sbup=c$ and $\sbg=0$ on $22$ test graphs (\texttt{experiments/perturb/out\_validate.txt}).
+\end{itemize}
+
+\paragraph{Functions and graphs.}
+\begin{itemize}
+\item \emph{AND with charge $\chi$} accepts $b$ iff $\bigwedge_e b_e=\chi$. \emph{MAJ with charge $\chi$}
+accepts $b$ iff $[\,2\sum_e b_e>|b|\,]=\chi$.
+\item \emph{Random non-affine} functions are uniform among the non-affine truth tables on the incident
+edges.
+\item $\theta_4$ has edges $01,02,21,03,31$. The B1 graph has edges $vs,st,tv,tx,xy,yt,vw,wz$. The other
+graphs are the standard ones built in \texttt{experiments/perturb/graphs.py}.
+\end{itemize}
+
+\paragraph{Output.}
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright}p{0.38\textwidth}p{0.55\textwidth}@{}}
+\toprule
+section of the output & result \\
+\midrule
+{[A]} validation & pure Tseitin: $\sbg=0$ on all $8$ test graphs, for all three propagators \\
+{[B]} counterexamples & Table~\ref{tab:cx}; the B1 branch $x_{vs}=1$ is \textsc{open} for $\Dec$ and
+UP$+$Gauss and \textsc{sat} for the reference engine; the B4 branch $x_a=0$ is \textsc{conflict} for
+UP$+$Gauss and \textsc{open} for the other two \\
+{[C]} one vertex, AND/MAJ & $\sbg=\min(d_v-1,c)$ in $100/100$ cases, for each propagator \\
+{[D]} random non-affine & $\sbg\le\cov$ in $160/160$ (every $2$-core vertex non-linear); $\sbg\le\min(d_v-1,c)$
+in $200/200$ (one vertex), strict in $4/41/26$ ($\Dec$/UP$+$Gauss/reference) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Encoding experiment, not re-run.} Section~\ref{sec:encoding} quotes
+\texttt{experiments/encoding/out\_run.txt}, produced by \texttt{experiments/encoding/run.py}. The script
+lives in \texttt{experiments/encoding/} and imports modules from that folder. Its validation, including
+agreement with brute force on $144$ small checks, is in \texttt{experiments/encoding/out\_validate.txt}
+and \texttt{experiments/encoding/NOTES.md}.
+
+\paragraph{Lean.} In the \texttt{lean/} directory of \cite{Sin26}:
+{\footnotesize
+\begin{verbatim}
+lake build
+lake env lean DecisiveSat/Axioms.lean
+\end{verbatim}
+}

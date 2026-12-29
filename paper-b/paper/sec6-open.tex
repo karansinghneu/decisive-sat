@@ -1,0 +1,43 @@
+\section{Open problems}\label{sec:open}
+
+\begin{openproblem}[lower bounds]\label{op:lower}
+Find natural hypotheses under which $\sbg(T(G,\chi,W))=\cov(G,W)$. Observation~\ref{obs:k1} suggests that
+equality may hold for AND and MAJ constraints once $c$ is large. Any such statement must exclude
+saturation (B3) and collapse (B4).
+\begin{itemize}
+\item \emph{Expansion.} Few fixes should not force a non-linear vertex's edges through the linear part.
+\item \emph{Genericity.} Fixing a few incident edges should not make the functions $h_v$ affine.
+\end{itemize}
+Neither hypothesis has been made precise, and we state no conjecture.
+\end{openproblem}
+
+\begin{openproblem}[general $W$]
+Find the right parameter when non-linear vertices may sit on hanging trees. It must account for
+stranding (B1, B2), and, by B1, it may depend on how much Gaussian elimination feeds back into
+propagation.
+\end{openproblem}
+
+\begin{openproblem}[encodings]
+Determine how $\sbg$ behaves under auxiliary-variable encodings of the constraints $h_v$, where the bound
+fails in our experiments (Section~\ref{sec:encoding}). The interesting cases are encodings that a solver
+would actually receive.
+\end{openproblem}
+
+\begin{openproblem}[collapse]
+Characterise the functions $h$, and the restrictions of them, that stay affine on at least two free
+variables. This is the exact converse of Lemma~\ref{lem:D}, and it governs collapse.
+\end{openproblem}
+
+\begin{openproblem}[unit propagation alone]
+For pure Tseitin formulas the UP measures are exact graph parameters \cite[Thm.~4.4]{Sin26}. With
+non-linear vertices, our experiments found no clean law for the UP backdoor or for the UP decision depth.
+They did confirm the local mechanism: a non-linear constraint can be insensitive to one of its edges, so
+knowing all other incident edges no longer forces that edge. This was checked exactly against the
+accept-predicate of each constraint, on single vertices. Whether an exact ``linear core plus correction''
+law exists for these measures is open; we registered it as a conjecture, not a result.
+\end{openproblem}
+
+\begin{openproblem}[upstreaming]
+Submit the forest-leaf lemma to Mathlib, and design a $k$-core API for which \texttt{TwoCore} could serve
+as a first instance.
+\end{openproblem}

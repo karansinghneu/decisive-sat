@@ -1,0 +1,128 @@
+\section{Tightness and limits}\label{sec:limits}
+
+All numbers in this section are exact computations on small graphs, reproducible with the command in
+Appendix~\ref{app:exp}. They corroborate the theorem and refute the false strengthenings. They prove
+nothing asymptotic. We report three propagators:
+\begin{itemize}
+\item the Lean model $\Dec$ (Definition~\ref{def:dec});
+\item UP$+$Gauss (Definition~\ref{def:engine});
+\item the \emph{reference} engine of \cite{Sin26}. It detects complete parity classes among the
+\emph{original} clauses, and it feeds literals implied by Gaussian elimination back into UP until nothing
+changes.
+\end{itemize}
+$\Dec$ never decides more than UP$+$Gauss (Lemma~\ref{lem:under}). The reference engine and UP$+$Gauss
+are incomparable: each decides branches that the other does not (B1 and B4 below). The theorem holds for
+all three (Lemma~\ref{lem:under} and Remark~\ref{rem:engines}).
+
+\subsection{One non-linear vertex: the bound was attained in every case we tested}\label{sec:k1}
+
+\begin{observation}[computation, not a theorem]\label{obs:k1}
+We tested eight graphs: $\theta_4$ (two degree-three vertices joined by an edge and by two paths of
+length two), $K_4$, the prism $C_3\times K_2$, $C_6$, the $3\times3$ grid, the wheels with $5$ and $6$
+rim vertices, and the ladder with four rungs. For every vertex $v$ on the $2$-core, we made $v$ the only
+non-linear vertex, with constraint AND or MAJ of charge~$0$ and charge~$1$ placed elsewhere. In all
+$100$ cases,
+\[ \sbg(T(G,\chi,\{v\}))=\min(d_v-1,\,c), \]
+for each of the three propagators. So on these graphs Corollary~\ref{cor:k1} is tight for these
+functions.
+\end{observation}
+
+The equality does depend on the function. We drew $200$ single-vertex instances with uniformly random
+non-affine functions and random charges, on $\theta_4$, $K_4$, the prism and $C_6$. The bound held in
+all of them. It was strict in $4$ instances for $\Dec$, in $41$ for UP$+$Gauss and in $26$ for the
+reference engine; in $26$ instances the backdoor was even $0$. A random constraint often makes the
+formula refutable by Gaussian elimination at the root, or turns affine after one edge is fixed
+(Section~\ref{sec:collapse}). An earlier, larger run in this investigation used a verifier that was not
+archived, so we do not rely on it.
+
+\subsection{\texorpdfstring{The exact law $\sbg=\cov$ is false}{The exact law sb = cov is false}}\label{sec:collapse}
+
+Our first experiments suggested the law $\sbg=\cov(G,W)$, and it is false. Table~\ref{tab:cx} gives the
+witnesses, labelled as in Appendix~\ref{app:exp}.
+
+\begin{table}[ht]\centering\small
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& & & & & \multicolumn{3}{c}{$\sbg$ for} \\
+\cmidrule(l){6-8}
+instance & $W\subseteq\Vcore$? & $c$ & $\cov$ & & $\Dec$ & UP$+$Gauss & reference \\
+\midrule
+B1 two triangles $+$ tail; $v,w$ AND, $\chi=0$ & no & 2 & 1 & & \textbf{2} & \textbf{2} & 1 \\
+B2 path $P_5$; inner vertices AND, $\chi=0$ & no & 0 & 0 & & \textbf{1} & \textbf{1} & \textbf{1} \\
+B3 $C_5$; two MAJ vertices & yes & 1 & 2 & & 1 & 1 & 1 \\
+B4 $\theta_4$; $f=x_a\wedge(x_b\oplus x_c)$, $\chi=0$ & yes & 2 & 2 & & 2 & 1 & 2 \\
+B5 prism; all six vertices random & yes & 4 & 6 & & 5 & 5 & 5 \\
+\bottomrule
+\end{tabular}
+\caption{Exact backdoor sizes. Bold entries exceed $\cov$; they occur only in B1 and B2, where the
+$2$-core hypothesis of Theorem~\ref{thm:main} fails, and show that it cannot be dropped. Rows B3--B5
+satisfy the hypothesis, and all their entries respect $\sbg\le\cov$, as the theorem requires. In B5
+they exceed $c$.}\label{tab:cx}
+\end{table}
+
+\begin{itemize}
+\item \emph{Saturation (B3).} With few independent cycles, fewer fixes than $\cov$ suffice. On $C_5$ with
+two non-linear vertices, fixing one edge leaves a path, which UP finishes.
+\item \emph{Collapse (B4).} A particular function can need fewer fixes, because its restrictions become
+affine or contradictory. Under UP$+$Gauss, fixing $x_a$ decides $\theta_4$. If $x_a=0$, the residual
+clauses at $v$ forbid both parities on $\{x_b,x_c\}$; the two complete classes give inconsistent rows,
+and the answer is \textsc{conflict}. If $x_a=1$, the residual is a parity. $\Dec$ does not accept a group
+holding two classes, and the reference engine detects classes only among original clauses, so both need
+two fixes.
+\end{itemize}
+These failure modes are the reason the theorem is an inequality.
+
+\subsection{\texorpdfstring{The $2$-core hypothesis is necessary}{The 2-core hypothesis is necessary}}
+
+\begin{itemize}
+\item \emph{Stranding on a tree (B2).} On the path $0$--$1$--$2$--$3$--$4$ with the three inner vertices
+AND (charge~$0$), $\cov=0$ because there is no $2$-core, but $\sbg=1$ for every engine.
+\begin{itemize}
+\item The end vertices force their edges to $0$. This makes vertices $1$ and $3$ vacuous, so their inner
+edges are stranded.
+\item Vertex $2$ is left with the residual clause $\neg x_{12}\vee\neg x_{23}$, which is not a parity class.
+\end{itemize}
+\item \emph{Stranding into the core (B1).} Take two triangles $v,s,t$ and $t,x,y$ sharing $t$, with a tail
+$v$--$w$--$z$, and make $v$ and $w$ AND (charge~$0$). Then $\cov=1$, but $\sbg=2$ under $\Dec$ and under
+UP$+$Gauss.
+For example, fix the cover edge $x_{vs}=1$; UP then forces $x_{st}=1$.
+\begin{itemize}
+\item The leaf $z$ forces $x_{wz}=0$. That makes $w$ vacuous, which strands the edge $vw$.
+\item The triangle $t,x,y$ is a free cycle, so UP does not force $vt$.
+\item $v$ keeps the non-parity residual $\neg x_{vt}\vee\neg x_{vw}$, and the answer is \textsc{open}.
+\end{itemize}
+The reference engine answers \textsc{sat} on this branch and needs only one fix. Gaussian elimination
+on the rows of $t$, $x$ and $y$ derives $x_{vt}=1$, and feeding that back into UP resolves $v$. So this
+counterexample depends on the engine, while B2 does not.
+\end{itemize}
+
+\subsection{The cyclomatic bound needs a single non-linear vertex}
+
+Corollary~\ref{cor:k1}(ii) uses $|W|=1$: in the spanning-tree argument, only one vertex may be a leaf of
+the free forest without forcing. With every vertex of the prism non-linear (random non-affine
+functions), we found $\sbg=5>4=c$ for all three engines (B5); the bound $\cov=6$ still holds.
+
+\subsection{Encoding}\label{sec:encoding}
+
+The direct encoding is used in one place: Lemma~\ref{lem:residual}. Because the only variables at a vertex
+are its edges, a vertex of free degree at most one has a unit residual, an empty one, or none. With an
+auxiliary-variable (circuit) encoding of $h_v$, the gate variables stay free, and the residual need not be
+affine. A separate experiment in this investigation encoded $h_v$ as a sum of products with fresh gate
+variables. Counting backdoors of edge variables only, it found $\sbg>\cov$ in $47$ of the $51$ AND rows
+with at least two non-linear vertices, and in $36$ of the $38$ MAJ rows with at least three; for random
+functions the picture was mixed ($21$ of $51$ rows with at least two). For example, MAJ on
+the prism $C_5\times K_2$ with five non-linear vertices gives $9$ when the backdoor uses only edge
+variables, and $8$ when it may also fix gate variables, against $\cov=5$. The single-vertex values
+$d_v-1$ persisted on the graphs tested. That experiment is reported in the investigation and was not
+re-run for this paper. It is empirical, on small graphs.
+
+\subsection{\texorpdfstring{$\cov$ is a solver measure, not a proof-size measure}{cov is a solver measure, not a proof-size measure}}\label{sec:proofsize}
+
+A backdoor bounds the branching of one particular solver, not the length of a proof. In the companion
+paper \cite{Sin26a} the tree-like $\ResX$ size of a lifted Tseitin formula $\Ts_G\circ g$ is
+$2^{\Theta(\gedge(G))}$, where $\gedge$ is the edge-ranking number. In the direct encoding the lift is
+itself a perturbed Tseitin formula on a multigraph. The same paper compares the two parameters
+\cite[Prop.~3.3]{Sin26a}: $\cov(C_n,V)=\lceil n/2\rceil$, while $\gedge(C_n)=1+\lceil\log_2n\rceil$. So
+$\cov$ can be exponentially larger than the tree-like proof-size exponent. Theorem~\ref{thm:main} is a
+statement about decisive information for a solver, and should not be read as a hardness claim in either
+direction.

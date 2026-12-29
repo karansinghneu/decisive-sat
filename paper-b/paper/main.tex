@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\setlist{itemsep=0pt,parsep=0pt,topsep=2pt,partopsep=0pt}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open problem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{observation}[theorem]{Observation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cov}{\mathrm{cov}}
+\newcommand{\sbg}{\mathrm{sb}_{\mathrm{gauss}}}
+\newcommand{\sbd}{\mathrm{sb}_{\mathrm{dec}}}
+\newcommand{\sbup}{\mathrm{sb}_{\mathrm{UP}}}
+\newcommand{\gedge}{g_{\mathrm{edgeless}}}
+\newcommand{\Ts}{\mathrm{Ts}}
+\newcommand{\ResX}{\mathrm{Res}(\oplus)}
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\core}{C}
+\newcommand{\Vcore}{V(\core)}
+\newcommand{\Dec}{\mathsf{Decided}}
+\newcommand{\UP}{\mathrm{UP}}
+\newcommand{\lean}[1]{\texttt{#1}}
+\newcommand{\REBUILDNOTE}{We rebuilt the development from source on 27 December 2026, with Lean and Mathlib \texttt{v4.36.0} and Mathlib compiled from source (18{,}273 build jobs, about two hours). The build reported no \texttt{sorry}. Its only warnings were deprecations and three unused variables, namely the unused hypotheses of \lean{lemmaPeel}. The axiom check reproduced the output above exactly. The same check for \lean{cov\_singleton}, \lean{SimpleGraph.IsAcyclic.exists\_degree\_one} and \lean{sbGauss\_le\_card} also lists only the three standard axioms.}
+
+\title{A Machine-Checked 2-Core Bound\\ on Gaussian-Elimination Backdoors\\
+for Perturbed Tseitin Formulas}
+\author{Karan Singh\\ Independent researcher}
+\date{Draft of 27 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+XOR-aware SAT solvers combine unit propagation with Gaussian elimination over $\F$. On a Tseitin
+formula they need no decisions at all, because the whole formula is a single linear system. We ask
+what happens when the parity constraint at a set $W$ of vertices is replaced by arbitrary Boolean
+constraints. For the resulting perturbed Tseitin formula $T(G,\chi,W)$ in the direct clause encoding,
+we prove the following. If every perturbed vertex lies on the $2$-core of $G$, then the minimum strong
+backdoor of unit propagation plus Gaussian elimination is at most the \emph{$2$-core covering number}
+$\cov(G,W)$. This is the fewest $2$-core edges whose removal leaves every perturbed vertex with at most
+one incident $2$-core edge. For one perturbed vertex $v$ it equals $d_v-1$, where $d_v$ is the
+$2$-core degree of $v$; for one perturbed vertex on a connected graph the backdoor is also at most
+the cyclomatic number.
+The proof is checked in Lean~4 with Mathlib, with no \texttt{sorry} and only the standard axioms.
+The formal propagator under-approximates the informal one, so the checked bound transfers to it.
+The development also proves a graph lemma that Mathlib's file on acyclic graphs states only for trees: a
+finite forest with an edge has a leaf.
+The theorem is only an upper bound. Small counterexamples show that the $2$-core hypothesis cannot
+simply be dropped and that the bound is not an equality in general. On every single-vertex case we tested,
+the backdoor equals $d_v-1$ exactly (capped by the cyclomatic number), but that is an observation, not
+a theorem. Some counterexamples depend on the exact variant of Gaussian elimination, which we report.
+The proof uses the direct encoding. Finally, $\cov$ measures solver effort, not proof size. Extensive
+use of AI tools is disclosed in Section~\ref{sec:intro}.
+\end{abstract}
+
+\input{sec1-intro}
+\input{sec2-defs}
+\input{sec3-theorem}
+\input{sec4-lean}
+\input{sec5-limits}
+\input{sec6-open}
+
+\appendix
+\input{appA-lean}
+\input{appB-experiments}
+
+\input{references}
+
+\end{document}

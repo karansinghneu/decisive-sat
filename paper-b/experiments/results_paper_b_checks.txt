@@ -1,0 +1,30 @@
+Paper B checks (seed 20261227). Engines: lean-model (the Lean `Decided`), residual (the paper's UP+Gauss), reference (experiments/perturb/engine.py 'up+gauss': original-clause parity detection with Gauss-to-UP feedback).
+Corroboration on small graphs only; never a proof.
+[A] Validation: pure Tseitin (W empty, odd charge) has sb_gauss = 0 for all three engines
+  sb_gauss = 0 on all 8 test graphs ['C6', 'K4', 'grid3x3', 'ladder4', 'prism3', 'theta4', 'wheel5', 'wheel6'].
+
+[B] Counterexamples (exact). sb_gauss by brute-force strong-backdoor search, cross-checked by the implicit-hitting-set search; engines: lean-model, residual, reference
+  B1 two triangles sharing t, tail v-w-z; v,w AND; chi = 0: |E|=8, c=2, W in 2-core: False, cov=1; sb_gauss: lean-model=2, residual=2, reference=1
+  B2 path P5; internal vertices AND; chi = 0: |E|=4, c=0, W in 2-core: False, cov=0; sb_gauss: lean-model=1, residual=1, reference=1
+  B3 C5; vertices 0,2 MAJ (= AND at degree 2); chi(4) = 1: |E|=5, c=1, W in 2-core: True, cov=2; sb_gauss: lean-model=1, residual=1, reference=1
+  B4 theta4; vertex 0 (core degree 3) f = x_a & (x_b xor x_c); chi = 0: |E|=5, c=2, W in 2-core: True, cov=2; sb_gauss: lean-model=2, residual=1, reference=2
+  B1 branch x_vs = 1 (the cover edge set to 1): lean-model=OPEN, residual=OPEN, reference=SAT
+  B4 branch x_a = 0: lean-model=OPEN, residual=CONFLICT, reference=OPEN
+  B5 prism3, every vertex nonlinear (random non-affine), engine lean-model: sb_gauss=5 > c=4 found after 2 draws (cov=6)
+  B5 prism3, every vertex nonlinear (random non-affine), engine residual: sb_gauss=5 > c=4 found after 2 draws (cov=6)
+  B5 prism3, every vertex nonlinear (random non-affine), engine reference: sb_gauss=5 > c=4 found after 1 draws (cov=6)
+
+[C] One nonlinear vertex v in the 2-core, AND or MAJ with chi(v) = 0 (charge 1 on one other vertex): sb_gauss vs min(d_v - 1, c), every 2-core vertex of every test graph
+  engine lean-model: 100 cases; sb_gauss <= min(d_v-1, c) in 100/100; equality in 100/100
+  engine residual: 100 cases; sb_gauss <= min(d_v-1, c) in 100/100; equality in 100/100
+  engine reference: 100 cases; sb_gauss <= min(d_v-1, c) in 100/100; equality in 100/100
+
+[D] Random non-affine vertex functions (uniform among non-affine truth tables), random charges
+  every 2-core vertex nonlinear, engine lean-model: sb_gauss <= cov(G, W) in 160/160 instances on ['theta4', 'K4', 'prism3', 'C6']
+  every 2-core vertex nonlinear, engine residual: sb_gauss <= cov(G, W) in 160/160 instances on ['theta4', 'K4', 'prism3', 'C6']
+  every 2-core vertex nonlinear, engine reference: sb_gauss <= cov(G, W) in 160/160 instances on ['theta4', 'K4', 'prism3', 'C6']
+  one nonlinear 2-core vertex, engine lean-model: sb_gauss <= min(d_v-1, c) in 200/200 instances on ['theta4', 'K4', 'prism3', 'C6']; strictly below in 4 (sb_gauss = 0 in 0)
+  one nonlinear 2-core vertex, engine residual: sb_gauss <= min(d_v-1, c) in 200/200 instances on ['theta4', 'K4', 'prism3', 'C6']; strictly below in 41 (sb_gauss = 0 in 26)
+  one nonlinear 2-core vertex, engine reference: sb_gauss <= min(d_v-1, c) in 200/200 instances on ['theta4', 'K4', 'prism3', 'C6']; strictly below in 26 (sb_gauss = 0 in 26)
+
+All assertions passed.

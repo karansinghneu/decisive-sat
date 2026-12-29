@@ -162,6 +162,15 @@
           "date": "2026-12-27",
           "command": "cd ../../decisive_sat/lean && lake build && lake env lean DecisiveSat/Axioms.lean",
           "note": "Lean 4 + Mathlib v4.36.0, theorem1 (sb_dec <= cov for the conservative model Decided, simple graphs; transfers to UP+Gauss by the 3-line Lemma 2.6 of paper B), with lemmaD and lemmaPeel; sorry-free, #print axioms only propext/Classical.choice/Quot.sound. Rebuilt from source by copilot-cli on 2026-12-27 (18,273 jobs, 129 min), axioms output reproduced exactly"
+        },
+        {
+          "kind": "audit",
+          "locator": "github.com/karansinghneu/decisive-sat@c8fca553 paper-b/paper/sec2-defs.tex (Lemma 2.6), sec4-lean.tex (F1-F8)",
+          "date": "2026-12-28",
+          "note": "2026-12-28 re-audit from raw source: Lemma 2.6 transfer sb_gauss <= sb_dec valid given UP confluence (F2, unformalised); Lean Decided operational and matches Dec; F1-F8 accurate; no overclaim. Source read only, Lean not compiled by auditor (rebuilt by drafting session 2026-12-27). First audit withdrawn by auditor: it was based on paraphrased text not in the repo.",
+          "by": "muse",
+          "independent": true,
+          "verdict": "proved"
         }
       ],
       "history": [
@@ -212,6 +221,15 @@
           "date": "2026-12-27",
           "command": "cd ../../decisive_sat/lean && lake build && lake env lean DecisiveSat/Axioms.lean",
           "note": "Lean: cov_singleton (GraphCore.lean), cor2_i, cor2_c_bound (hypothesis G.Connected), cor2_ii; sorry-free, standard axioms only; rebuilt from source 2026-12-27; cov_singleton axioms printed separately (standard only)"
+        },
+        {
+          "kind": "audit",
+          "locator": "github.com/karansinghneu/decisive-sat@c8fca553 paper-b/",
+          "date": "2026-12-28",
+          "note": "2026-12-28: corollary scoping (d_v-1, c-bound with G.Connected) and empirical status of exact law confirmed in abstract/intro.",
+          "by": "muse",
+          "independent": true,
+          "verdict": "proved"
         }
       ],
       "history": [

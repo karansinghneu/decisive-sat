@@ -23,7 +23,7 @@ Write $\core$ for the edge set of the $2$-core of $G$ and $d_v$ for the number o
 $v$. The \emph{$2$-core covering number} $\cov(G,W)$ is the fewest $2$-core edges whose removal leaves
 every vertex of $W$ with at most one incident $2$-core edge.
 
-\begin{theorem}[main result; Theorem~\ref{thm:main} and Corollary~\ref{cor:k1}; machine-checked for the model $\Dec$, Section~\ref{sec:lean}]
+\begin{theorem}[main result; Theorem~\ref{thm:main} and Corollary~\ref{cor:k1}; machine-checked for the model $\Dec$ (Section~\ref{sec:lean}), transferred to UP$+$Gauss by Lemma~\ref{lem:under}]
 \label{thm:intro}
 Let $G$ be a finite simple graph, $\chi$ any charge, $W$ a set of vertices of the $2$-core, and the
 functions at $W$ arbitrary. Then $\sbg(T(G,\chi,W))\le\cov(G,W)$. For $W=\{v\}$ the right-hand side is
@@ -78,7 +78,8 @@ Section~\ref{sec:faithful} examines item by item.
 \begin{itemize}
 \item \emph{Drafting.} AI agents (large language models) carried out the literature search, proposed
 and attempted the proofs, wrote the Lean formalisation, wrote the experiments, and drafted this paper.
-\item \emph{Auditing.} Audits were done by a separate AI system. The Lean development is one such
+\item \emph{Auditing.} The written proofs and the faithfulness of the formal definitions were audited
+by a separate AI system, which re-checked them against the source text. The Lean development is one such
 audit: it was written from the pencil proof and checks it. No human expert has checked the proofs.
 \item \emph{What is machine-checked.} The Lean kernel has checked the formal statements of
 Section~\ref{sec:lean}. The remaining trust is in the faithfulness of the formal definitions to the
